@@ -1,25 +1,22 @@
 # Course Module PDFs
 
-Drop the module PDF files in **this folder** (`modules/`). Once they're here and pushed,
-they serve directly from the site at `https://<site>/modules/<filename>` — replacing the
-old Google Drive download links on `pricing.html`.
+These PDFs serve directly from the site at `https://<site>/modules/<filename>` and back the
+**free-download cards** on `pricing.html` (replacing the old Google Drive links).
 
-## Expected filenames
+## Current files → where they're used
 
-Name the files **exactly** as below so the pricing-page links match. Lowercase, hyphens, no spaces.
+| File | Used by |
+|------|---------|
+| `Evolution Full Module.pdf` | Pricing: "Evolution I — Full Module" |
+| `Evolution Test your knowledge.pdf` | Pricing: "Evolution I — Test Your Knowledge" |
+| `Animal Behavior Full Module.pdf` | Pricing: "Animal Behavior II — Full Module" |
+| `Animal Behavior Test your knowledge.pdf` | Pricing: "Animal Behavior — Test Your Knowledge" |
+| `Ecology Full Module.pdf` | Hosted, **not linked** — Ecology (Module 3) is locked/paid content |
+| `Ecology Test your knowledge.pdf` | Hosted, **not linked** — Ecology (Module 3) is locked/paid content |
 
-| Pricing-page card | Put a file named |
-|-------------------|------------------|
-| Evolution I — Full Module | `evolution-1-full-module.pdf` |
-| Evolution I — Test Your Knowledge | `evolution-1-test.pdf` |
-| Animal Behavior II — Full Module | `animal-behavior-2-full-module.pdf` |
-| Animal Behavior — Test Your Knowledge | `animal-behavior-test.pdf` |
-| Ecology III — Full Module *(currently locked)* | `ecology-3-full-module.pdf` |
-| Ecology — Test Your Knowledge *(currently locked)* | `ecology-3-test.pdf` |
+## Adding or swapping a module
 
-If you'd rather use different names, just tell me the names you used and I'll match the links to them.
+1. Drop the `.pdf` into this folder.
+2. Tell me which pricing card it belongs to (or to unlock Ecology), and I'll point the link here.
 
-## After you add files
-
-Tell me, and I'll switch the `href`s in `pricing.html` from Google Drive to `modules/<filename>`,
-then commit and push.
+Spaces in filenames are URL-encoded as `%20` in the links (e.g. `modules/Evolution%20Full%20Module.pdf`).
