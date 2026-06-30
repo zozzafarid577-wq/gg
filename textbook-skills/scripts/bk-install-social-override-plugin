@@ -1,0 +1,213 @@
+#!/bin/bash
+# bk-install-social-override-plugin
+#
+# Installs the social_override hook for mkdocs-material into the current
+# directory.
+#
+# THE LOGIC (one sentence): the mkdocs-material[imaging] social plugin,
+# when enabled, will always generate a per-page social preview card and
+# crawlers will use that card UNLESS the page's markdown frontmatter
+# declares an `image:` field -- in which case that declared image always
+# wins over the generated card.
+#
+# Implementation: this hook overrides og:image and twitter:image with
+# site_url + image whenever a page declares `image:` in its frontmatter.
+# Pages WITHOUT `image:` are left untouched -- mkdocs-material's default
+# meta tags (and the social plugin's auto-generated /assets/images/social/
+# card, if enabled) pass through unchanged.
+#
+# The cover image (img/cover.png) is therefore used ONLY when a page
+# explicitly declares `image: img/cover.png` in its frontmatter (typically
+# docs/index.md). There is no site-wide fallback to cover.png.
+#
+# This installer uses the mkdocs `hooks:` mechanism (a file-path
+# reference in mkdocs.yml), NOT a Python entry-point plugin. Reason:
+# when multiple sibling MkDocs projects install editable packages that
+# all claim the top-level `plugins` module name (which is what the old
+# setup.py/entry_point approach did), Python's import resolution
+# silently picks whichever project's `plugins/social_override.py`
+# landed first in sys.meta_path — usually the wrong one. The `hooks:`
+# mechanism loads a file by absolute path and sidesteps the collision
+# entirely.
+#
+# See skills/book-installer/references/social-media-preview.md for the
+# canonical reference.
+
+# Colors for output
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+RED='\033[0;31m'
+NC='\033[0m' # No Color
+
+# Check if BK_HOME is set
+if [ -z "$BK_HOME" ]; then
+    echo -e "${RED}Error: BK_HOME environment variable is not set.${NC}"
+    echo "Please set BK_HOME to the root directory of your claude-skills repository."
+    echo "Example: export BK_HOME=$HOME/Documents/ws/claude-skills"
+    exit 1
+fi
+
+# Check if BK_HOME directory exists
+if [ ! -d "$BK_HOME" ]; then
+    echo -e "${RED}Error: BK_HOME directory does not exist: $BK_HOME${NC}"
+    exit 1
+fi
+
+echo -e "${BLUE}════════════════════════════════════════════════════════════════${NC}"
+echo -e "${GREEN}Installing Social Override Hook${NC}"
+echo -e "${BLUE}════════════════════════════════════════════════════════════════${NC}"
+echo -e "BK_HOME:    ${YELLOW}$BK_HOME${NC}"
+echo -e "Target dir: ${YELLOW}$(pwd)${NC}"
+echo ""
+
+# Check if mkdocs.yml exists in current directory
+if [ ! -f "mkdocs.yml" ]; then
+    echo -e "${YELLOW}⚠ Warning: mkdocs.yml not found in current directory${NC}"
+    echo "This script should be run from the root of an MkDocs project."
+    echo ""
+    read -p "Continue anyway? (y/N) " -n 1 -r
+    echo
+    if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+        echo "Installation cancelled."
+        exit 0
+    fi
+fi
+
+# Detect and clean up any old entry-point-plugin install in this project.
+# Older versions of this script created setup.py + egg-info + plugins/__init__.py
+# and ran `pip install -e .`. If we find those artifacts, remove them
+# before writing the hook file, otherwise the stale package can still
+# win at import time.
+cleaned_old=0
+if [ -f "setup.py" ] && grep -q "social_override" setup.py 2>/dev/null; then
+    echo -e "${YELLOW}Removing old entry-point-plugin setup.py...${NC}"
+    rm -f setup.py
+    cleaned_old=1
+fi
+if [ -d "social_override.egg-info" ]; then
+    echo -e "${YELLOW}Removing old social_override.egg-info/...${NC}"
+    rm -rf social_override.egg-info
+    cleaned_old=1
+fi
+if [ -f "plugins/__init__.py" ] && grep -q "SocialOverridePlugin" plugins/__init__.py 2>/dev/null; then
+    echo -e "${YELLOW}Removing old plugins/__init__.py...${NC}"
+    rm -f plugins/__init__.py
+    cleaned_old=1
+fi
+if command -v pip &> /dev/null && pip show social_override &> /dev/null; then
+    echo -e "${YELLOW}Uninstalling old editable social_override package...${NC}"
+    pip uninstall -y social_override
+    cleaned_old=1
+fi
+if [ "$cleaned_old" = "1" ]; then
+    echo ""
+fi
+
+# Create directories
+echo -e "${BLUE}Creating plugins directory...${NC}"
+mkdir -p plugins
+
+# Create the hook file (module-level functions, NOT a BasePlugin subclass)
+echo -e "${GREEN}✓${NC} Creating plugins/social_override.py..."
+cat > plugins/social_override.py << 'EOL'
+"""MkDocs hook that overrides og:image and twitter:image with a page's
+`image:` frontmatter value.
+
+Behavior:
+    - If the page has `image:` in its frontmatter, og:image and
+      twitter:image are set to site_url + image (absolute URL).
+    - If the page has no `image:`, the hook is a no-op. All meta tags
+      emitted by mkdocs-material (and by the social plugin, if enabled)
+      pass through unchanged.
+
+The cover image (img/cover.png) is therefore used ONLY for pages that
+declare it explicitly -- typically docs/index.md. There is no site-wide
+default.
+
+Loaded via the `hooks:` entry in mkdocs.yml, not as a plugin -- this
+avoids collisions with other projects that also install a package
+called `social_override` or a top-level module called `plugins`.
+"""
+
+import re
+
+
+def on_post_page(html, page, config, **kwargs):
+    image = (page.meta or {}).get("image")
+    if not image:
+        return html
+
+    site_url = config.get("site_url") or ""
+    if not site_url:
+        return html
+
+    if image.startswith(("http://", "https://")):
+        image_url = image
+    else:
+        image_url = site_url.rstrip("/") + "/" + image.lstrip("/")
+
+    og_tag = f'<meta property="og:image" content="{image_url}">'
+    og_pattern = re.compile(
+        r'<meta\s+property="og:image"\s+content="[^"]*"[^>]*>'
+    )
+    if og_pattern.search(html):
+        html = og_pattern.sub(og_tag, html, count=1)
+    else:
+        html = html.replace("</head>", f"  {og_tag}\n</head>", 1)
+
+    tw_tag = f'<meta name="twitter:image" content="{image_url}">'
+    tw_pattern = re.compile(
+        r'<meta\s+(?:property|name)="twitter:image"\s+content="[^"]*"[^>]*>'
+    )
+    if tw_pattern.search(html):
+        html = tw_pattern.sub(tw_tag, html, count=1)
+    else:
+        html = html.replace("</head>", f"  {tw_tag}\n</head>", 1)
+
+    return html
+EOL
+
+echo ""
+echo -e "${BLUE}════════════════════════════════════════════════════════════════${NC}"
+echo -e "${GREEN}Installation complete!${NC}"
+echo ""
+echo -e "${YELLOW}Next steps:${NC}"
+echo ""
+echo "1. In mkdocs.yml, add a top-level 'hooks:' block (peer of 'plugins:',"
+echo "   NOT nested under it):"
+echo ""
+echo -e "${BLUE}hooks:${NC}"
+echo -e "  ${GREEN}- plugins/social_override.py${NC}"
+echo ""
+echo "2. Make sure 'site_url:' is set in mkdocs.yml. The hook produces"
+echo "   absolute URLs by joining site_url + the image path."
+echo ""
+echo "3. Add 'image:' frontmatter ONLY to pages that should have a custom"
+echo "   social-preview image. Typically this is docs/index.md:"
+echo ""
+echo -e "${BLUE}---${NC}"
+echo "title: My Book"
+echo -e "${GREEN}image: img/cover.png${NC}"
+echo -e "${BLUE}---${NC}"
+echo ""
+echo "   Pages with NO 'image:' frontmatter are untouched by this hook —"
+echo "   mkdocs-material's defaults (or the social plugin's auto-generated"
+echo "   card, if enabled) pass through unchanged."
+echo ""
+echo "4. Rebuild and verify the override took effect on a page with 'image:'"
+echo "   declared:"
+echo ""
+echo -e "${BLUE}   mkdocs build${NC}"
+echo -e "${BLUE}   grep -E '(og|twitter):image' site/index.html${NC}"
+echo ""
+echo "   Both URLs should be absolute and point at the declared image."
+echo ""
+echo "5. After 'mkdocs gh-deploy', verify the live home page:"
+echo ""
+echo -e "${BLUE}   ~/.local/bin/bk-check-social-cover <project-name>${NC}"
+echo ""
+echo "   The verifier requires the image basename to be exactly 'cover.png'"
+echo "   and HEAD-requests the URL to confirm it returns HTTP 200."
+echo ""
+echo -e "${BLUE}════════════════════════════════════════════════════════════════${NC}"

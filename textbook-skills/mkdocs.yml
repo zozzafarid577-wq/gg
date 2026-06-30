@@ -1,0 +1,329 @@
+site_name: 'Claude Skills for Intelligent Textbooks'
+site_description: 'A collection of skills and techniques for building intelligent textbooks using Claude AI.'
+site_author: 'Dan McCreary'
+repo_name: 'GitHub Repo'
+site_url: 'https://dmccreary.github.io/claude-skills/'
+repo_url: 'https://github.com/dmccreary/claude-skills'
+edit_uri: 'blob/master/docs'
+
+nav:
+  - Home: index.md
+  - About: about.md
+  - Course Description: course-description.md
+  - Getting Started: getting-started.md
+
+  - Chapters:
+    - Overview: chapters/index.md
+    - 1 - Introduction to AI and Intelligent Textbooks:
+      - Content: chapters/01-intro-ai-intelligent-textbooks/index.md
+      - Quiz: chapters/01-intro-ai-intelligent-textbooks/quiz.md
+    - 2 - Getting Started with Claude and Skills:
+      - Content: chapters/02-getting-started-claude-skills/index.md
+      - Quiz: chapters/02-getting-started-claude-skills/quiz.md
+    - 3 - Course Design and Educational Theory:
+      - Content: chapters/03-course-design-educational-theory/index.md
+      - Quiz: chapters/03-course-design-educational-theory/quiz.md
+    - 4 - Introduction to Learning Graphs:
+      - Content: chapters/04-intro-learning-graphs/index.md
+      - Quiz: chapters/04-intro-learning-graphs/quiz.md
+    - 5 - Concept Enumeration and Dependencies:
+      - Content: chapters/05-concept-enumeration-dependencies/index.md
+      - Quiz: chapters/05-concept-enumeration-dependencies/quiz.md
+    - 6 - Learning Graph Quality and Validation:
+      - Content: chapters/06-learning-graph-quality-validation/index.md
+      - Quiz: chapters/06-learning-graph-quality-validation/quiz.md
+    - 7 - Taxonomy and Data Formats:
+      - Content: chapters/07-taxonomy-data-formats/index.md
+      - Quiz: chapters/07-taxonomy-data-formats/quiz.md
+    - 8 - MkDocs Platform and Documentation:
+      - Content: chapters/08-mkdocs-platform-documentation/index.md
+      - Quiz: chapters/08-mkdocs-platform-documentation/quiz.md
+    - 9 - Claude Skills Architecture and Development:
+      - Content: chapters/09-claude-skills-architecture-development/index.md
+      - Quiz: chapters/09-claude-skills-architecture-development/quiz.md
+    - 10 - Content Creation Workflows:
+      - Content: chapters/10-content-creation-workflows/index.md
+      - Quiz: chapters/10-content-creation-workflows/quiz.md
+    - 11 - Educational Resources and Assessment:
+      - Content: chapters/11-educational-resources-assessment/index.md
+      - Quiz: chapters/11-educational-resources-assessment/quiz.md
+    - 12 - Interactive Elements and MicroSims:
+      - Content: chapters/12-interactive-elements-microsims/index.md
+      - Quiz: chapters/12-interactive-elements-microsims/quiz.md
+    - 13 - Development Tools, Version Control, and Deployment:
+      - Content: chapters/13-dev-tools-version-control-deployment/index.md
+      - Quiz: chapters/13-dev-tools-version-control-deployment/quiz.md
+    - 17. Parallel Execution:
+      - Content: chapters/17-parallel-execution/index.md
+
+  - Skill Descriptions:
+    - Overview of Skills: skill-descriptions/index.md
+
+    - Book Generation Skills:
+      - Overview: skill-descriptions/book/index.md
+      - 1 Install MkDocs Template: skill-descriptions/book/install-mkdocs-template.md
+      - 2 Course Description Analyzer: skill-descriptions/book/course-description-analyzer.md
+      - 3 Learning Graph Generator: skill-descriptions/book/learning-graph-generator.md
+      - 4 Install Learning Graph Viewer: skill-descriptions/book/install-learning-graph-viewer.md
+      - 5 Book Chapter Structure Generator: skill-descriptions/book/book-chapter-generator.md
+      - 6 Chapter Content Generator: skill-descriptions/book/chapter-content-generator.md
+      - 7 Glossary Generator: skill-descriptions/book/glossary-generator.md
+      - 8 FAQ Generator: skill-descriptions/book/faq-generator.md
+      - 9 Quiz Generator: skill-descriptions/book/quiz-generator.md
+      - 10 Reference Generator: skill-descriptions/book/reference-generator.md
+      - 11 Book Metrics Generator: skill-descriptions/book/book-metrics-generator.md
+      - 12 Diagram Reports Generator: skill-descriptions/book/diagram-reports-generator.md
+      - 13 README Generator: skill-descriptions/book/readme-generator.md
+      - 14 LinkedIn Announcement Generator: skill-descriptions/book/linkedin-announcement-generator.md
+      - 15 Book Installer: skill-descriptions/book/book-installer.md
+
+    - MicroSim Generation Skills:
+      - Overview: skill-descriptions/microsims/index.md
+      - MicroSims p5 Generator: skill-descriptions/microsims/microsim-p5.md
+      - Chart Generator: skill-descriptions/microsims/chartjs-generator.md
+      - Mermaid: skill-descriptions/microsims/mermaid-generator.md
+      - Vis Network: skill-descriptions/microsims/vis-network.md
+      - Causal Loop Diagram: skill-descriptions/microsims/causal-loop-microsim-generator.md
+      - Math Function Plotter: skill-descriptions/microsims/math-function-plotter-plotly.md
+      - Timeline: skill-descriptions/microsims/timeline-generator.md
+      - Map Generator: skill-descriptions/microsims/map-generator.md
+      - Venn Diagram: skill-descriptions/microsims/venn-diagram-generator.md
+      - Bubble Chart: skill-descriptions/microsims/bubble-chart-generator.md
+      - MicroSim Matcher: skill-descriptions/microsims/microsim-matcher.md
+      - MicroSim Screen Capture: skill-descriptions/microsims/microsim-screen-capture.md
+      - MicroSim Add Icons: skill-descriptions/microsims/microsim-add-icons.md
+      - MicroSim Standardization: skill-descriptions/microsims/microsim-standardization.md
+      - Celebration Generator: skill-descriptions/microsims/celebration-generator.md
+      - Comparison Table: skill-descriptions/microsims/comparison-table-generator.md
+      - Concept Classifier: skill-descriptions/microsims/concept-classifier.md
+
+    - Specialized Skills:
+      - Overview: skill-descriptions/specialized-skills/index.md
+      - Moving Rainbow: skill-descriptions/specialized-skills/moving-rainbow.md
+      - Install Skill Tracker: skill-descriptions/specialized-skills/install-skill-tracker.md
+  
+  - MicroSims:
+    - List of MicroSims: sims/index.md
+    - 4-Hour Token Window Visualization: sims/4-hour-token-window-visualization/index.md
+    - 5-Hour Token Window Visualization: sims/5-hour-token-window-visualization/index.md
+    - Adding Taxonomy to CSV Workflow: sims/adding-taxonomy-workflow/index.md
+    - Admonition Types Interactive Reference: sims/admonition-types-interactive-reference/index.md
+    - Algorithm Visualization with Step Controls MicroSim: sims/algorithm-visualization-with-step-controls-microsim/index.md
+    - Average Dependencies Distribution Bar Chart: sims/average-dependencies-distribution/index.md
+    - Basic MicroSim Template Structure: sims/basic-microsim-template-structure/index.md
+    - Bloom's Taxonomy 1956 vs 2001 Comparison: sims/bloom-s-taxonomy-1956-vs-2001-comparison/index.md
+    - Bloom's Taxonomy Application Distribution in Quality Courses: sims/bloom-s-taxonomy-application-distribution-in-quality-courses/index.md
+    - Bloom's Taxonomy Distribution Analyzer Chart: sims/bloom-s-taxonomy-distribution-analyzer-chart/index.md
+    - Book Build Workflow: sims/book-build-workflow/index.md
+    - Book Levels MicroSim: sims/book-levels/index.md
+    - Certificate of Completion Generator: sims/certificate-generator/index.md
+    - Chapter Content Generation Workflow Timeline: sims/chapter-content-generation-timeline/index.md
+    - Chapter Index File Structure: sims/chapter-index-structure/index.md
+    - Chapter Organization Workflow Diagram: sims/chapter-organization-workflow/index.md
+    - Claude Code Memory Layers: sims/claude-code-memory-layers/index.md
+    - Claude Code T-Shirt Design: sims/claude-code-tshirt-design/index.md
+    - Claude Code Workflow Diagram: sims/claude-code-workflow-diagram/index.md
+    - Color Accessibility Checker MicroSim: sims/color-accessibility-checker-microsim/index.md
+    - Color Wheel with Named Colors: sims/color-wheel-with-named-colors/index.md
+    - Command-Line Interface Basics Interactive Infographic: sims/command-line-interface-basics-interactive-infographic/index.md
+    - Concept Count by Course Duration: sims/concept-count-by-course-duration/index.md
+    - Concept Depth Distribution Analysis: sims/concept-depth-distribution-analysis/index.md
+    - Concept Granularity Spectrum Visualization: sims/concept-granularity-spectrum-visualization/index.md
+    - Concept Label Length Histogram: sims/concept-length-histogram/index.md
+    - Concept Label Length Optimization: sims/concept-label-length-optimization/index.md
+    - Concept Label Quality Checklist: sims/concept-label-quality-checklist/index.md
+    - ConceptID vs ConceptLabel Comparison: sims/conceptid-vs-conceptlabel-comparison/index.md
+    - Course Description Quality Impact on Workflow: sims/course-description-quality-workflow/index.md
+    - Course Description Quality Rubric Visualization: sims/course-description-quality-rubric-visualization/index.md
+    - Cover Image Generation Workflow: sims/cover-image-workflow/index.md
+    - CSV File Format Example with Validation: sims/csv-file-format-example-with-validation/index.md
+    - CSV to JSON Conversion Mapping Diagram: sims/csv-to-json-conversion-mapping-diagram/index.md
+    - DAG vs Cyclic Graph Comparison: sims/dag-vs-cyclic-graph-comparison/index.md
+    - Dependency Mapping Decision Tree: sims/dependency-mapping-decision-tree/index.md
+    - Dependency Mapping Workflow: sims/dependency-mapping-workflow/index.md
+    - Dependency Pattern Examples: sims/dependency-pattern-examples/index.md
+    - Dublin Core Metadata Field Reference Card: sims/dublin-core-metadata-field-reference-card/index.md
+    - Evolution of AI Approaches Timeline: sims/evolution-of-ai-approaches-timeline/index.md
+    - "Evolution of AI: From Neural Networks to Claude Code": sims/claude-code-timeline/index.md
+    - FAQ Question Pattern Analysis Workflow: sims/faq-pattern-analysis/index.md
+    - Five Levels of Textbook Intelligence Visual Model: sims/five-levels-of-textbook-intelligence-visual-model/index.md
+    - Git Branching and Merging Visualization MicroSim: sims/git-branching-and-merging-visualization-microsim/index.md
+    - Git Workflow for Skill Development: sims/git-workflow-skill-development/index.md
+    - Install Book Environment Dependencies: sims/install-book-env/index.md
+    - Interactive Directory Navigation Practice MicroSim: sims/interactive-directory-navigation-practice-microsim/index.md
+    - Interactive Exercise Generator MicroSim: sims/interactive-exercise-generator-microsim/index.md
+    - Interactive Learning Element Types Comparison: sims/interactive-learning-element-types-comparison/index.md
+    - Interactive Quiz Question Constructor MicroSim: sims/interactive-quiz-question-constructor-microsim/index.md
+    - ISO 11179 Principles Comparison Table Infographic: sims/iso-11179-principles-comparison-table-infographic/index.md
+    - Iterative Prompt Refinement Metrics: sims/iterative-prompt-refinement-metrics/index.md
+    - Grid Overlay Test — Textbook Levels: sims/grid-overlay-test/index.md
+    - Learning Graph Color Test: sims/graph-color-test/index.md
+    - Learning Graph JSON Schema: sims/learning-graph-json-schema/index.md
+    - Learning Graph Quality Score Calculator MicroSim: sims/learning-graph-quality-score-calculator-microsim/index.md
+    - Learning Graph Structure Visualization: sims/learning-graph-structure-visualization/index.md
+    - Learning Graph Viewer: sims/graph-viewer/index.md
+    - Linear Chain vs Network Structure Comparison: sims/linear-chain-vs-network/index.md
+    - Lower-Order vs Higher-Order Thinking Skills: sims/lower-order-vs-higher-order-thinking-skills/index.md
+    - Major World Cities: sims/test-world-cities/index.md
+    - Material Theme Features Interactive Comparison: sims/material-theme-features-interactive-comparison/index.md
+    - MicroSim Design Quality Checklist: sims/microsim-design-quality-checklist/index.md
+    - MicroSim File Relationship Diagram: sims/microsim-file-relationship-diagram/index.md
+    - MkDocs Build Process Workflow: sims/mkdocs-build-process/index.md
+    - MkDocs GitHub Pages Deployment Workflow: sims/mkdocs-github-pages-deployment/index.md
+    - Terminal Nodes Identification Chart: sims/orphaned-nodes-identification/index.md
+    - p5.js Architecture and Execution Model: sims/p5js-architecture/index.md
+    - Permission Bits Visual Infographic: sims/permission-bits-visual-infographic/index.md
+    - Prompt Engineering Iterative Refinement Workflow: sims/prompt-engineering-iterative-refinement-workflow/index.md
+    - Python Learning Graph Processing Pipeline: sims/python-learning-graph-processing-pipeline/index.md
+    - Responsive Iframe Embedding MicroSim: sims/responsive-iframe-embedding-microsim/index.md
+    - Security Zones Diagram: sims/security-zones-diagram/index.md
+    - Sine Function Visualization: sims/sine-function-plot/index.md
+    - Skill Context Window: sims/skill-context-window/index.md
+    - Skill Development Priority Matrix Visualization: sims/skill-impact-chart/index.md
+    - Skill Directory Structure: sims/skill-directory-structure/index.md
+    - Skill File Anatomy Diagram: sims/skill-file-anatomy-diagram/index.md
+    - Skill Installation Locations and Priority: sims/skill-installation-locations-and-priority/index.md
+    - Skill Installation Workflow: sims/skill-installation-workflow/index.md
+    - Skill Invocation and Execution Lifecycle: sims/skill-invocation-and-execution-lifecycle/index.md
+    - Skill Package Contents Checklist: sims/skill-package-contents-checklist/index.md
+    - Skill Permission Matrix: sims/skill-permission-matrix/index.md
+    - Skill Testing Workflow Diagram: sims/skill-testing-workflow-diagram/index.md
+    - Skills vs Commands Decision Tree: sims/skills-vs-commands-decision-tree/index.md
+    - Taxonomy Distribution Pie Chart: sims/taxonomy-distribution-pie/index.md
+    - Terminal Workflow for Textbook Development: sims/terminal-workflow-textbook/index.md
+    - Three-Color DFS Cycle Detection: sims/three-color-dfs/index.md
+    - Token Consumption Timeline for Complete Textbook Project: sims/token-consumption-timeline-for-complete-textbook-project/index.md
+    - Topic-to-Concept Expansion Example: sims/topic-to-concept-expansion-example/index.md
+    - Topic-to-Concept Expansion Process: sims/topic-to-concept-expansion-process/index.md
+    - Transformer Architecture Diagram: sims/transformer-architecture-diagram/index.md
+    - VS Code Interface Layout for Textbook Development: sims/vs-code-interface-layout-for-textbook-development/index.md
+    - "Worked Example: Determining Reading Level from Course Description": sims/worked-example-determining-reading-level-from-course-description/index.md
+
+
+
+  - Learning Graph:
+    - Introduction: learning-graph/index.md
+    - Course Description Assessment: learning-graph/course-description-assessment.md
+    - Concept Enumeration: learning-graph/concept-list.md
+    - Graph Quality Analysis: learning-graph/quality-metrics.md
+    - Concept Taxonomy: learning-graph/concept-taxonomy.md
+    - Taxonomy Distribution Report: learning-graph/taxonomy-distribution.md
+    - Glossary Quality Report: learning-graph/glossary-quality-report.md
+    - FAQ Quality Report: learning-graph/faq-quality-report.md
+    - FAQ Coverage Gaps: learning-graph/faq-coverage-gaps.md
+    - Quiz Generation Report: learning-graph/quiz-generation-report.md
+    - Progress Report: learning-graph/progress.md
+    - Usage Limits: claude-usage-limits.md
+    - Book Metrics: learning-graph/book-metrics.md
+    - Metrics: learning-graph/chapter-metrics.md
+    - Diagram Table: learning-graph/diagram-table.md
+    - Diagram Details: learning-graph/diagram-details.md
+    - MicroSim Quality Report: learning-graph/microsim-quality-report.md
+
+  - Prompts:
+    - List of Prompts: prompts/index.md
+    - Run the Course Description Skill: prompts/course-description-skill.md
+    - Run the References Generator Skill: prompts/references-generator-skill.md
+    - Book Chapter Generator: prompts/book-chapter-generator-skill.md
+    - Generator: prompts/chapter-content-generator.md
+    - prompts/create-mermaid-generator-skill.md
+    - prompts/run-glossary-generator-skill.md
+    - prompts/venn-diagram-skill-generator.md
+    - prompts/chapter-content-generator.md
+    - prompts/generate-chapter-10-content.md
+    - prompts/generate-chapter-11-content-log.md
+    - prompts/generate-chapter-8-content.md
+    - prompts/generate-chapter-9-content.md
+    - prompts/generate-chapter-structure.md
+    - prompts/generate-content-for-6-7.md
+    - prompts/generate-content-for-chapters-1-5.md
+    - prompts/quiz-generation.md
+    - prompts/add-events-to-timeline.md
+    - prompts/generate-chapter-12-content-log.md
+    - prompts/generate-claude-skill-timeline.md
+    - prompts/generate-references.md
+    - prompts/generate-timeline-skill.md
+    - prompts/suggest-timeline-placement.md
+    - prompts/course-description-quality-infographic.md
+    - prompts/create-infographic-generator-pi-skill.md
+    - prompts/generate-diagram-skill-priorities.md
+    - prompts/infographic-candidates-list.md
+    - prompts/update-skill-descriptions.md
+    - prompts/create-microsim-standardization-skill.md
+    - prompts/readme-generator-skill.md
+    - prompts/book-metrics-skill-creation.md
+    - prompts/create-microsim-type-selector-skill.md
+    - prompts/microsim-matcher-skill-creation.md
+    - prompts/missing-microsim-generators.md
+    - Using Hooks to Track Activities: prompts/using-hooks-to-track-activities.md
+    - prompts/fix-group-colors.md
+    - prompts/generate-microsim-index-skill.md
+    - prompts/upgrade-the-book-installer-help.md
+
+  - Workshops:
+    - List of Workshops: workshops/index.md
+    - Fast Start with Claude Desktop: workshops/fast-start-with-claude-desktop.md
+    - Two Hour Workshop: workshops/intelligent-textbook-workshop-outline.md
+    - Workshop Cheat Sheet: workshops/intelligent-textbook-cheat-sheet.md
+    - Tips and Tricks: workshops/tips-and-tricks.md
+    - Workshop Prework: workshops/workshop-prework.md
+  - Consolidation Plan: consolidation-plan/index.md
+
+  - Glossary: glossary.md
+  - FAQ: faq.md
+  - References: references.md
+  - License: license.md
+  - Contact: contact.md
+ 
+# Dan's Microsite Standards from here down
+
+theme:
+  name: material
+  logo: img/logo.png
+  favicon: img/favicon.ico
+  palette:
+    # Primary color overridden in css/extra.css with Anthropic brown (RGB: 218, 120, 87)
+    primary: 'custom'
+    accent: 'orange'
+  include_sidebar: true
+  features:
+    - content.code.copy
+    - navigation.expand
+    - navigation.path
+    - navigation.prune
+    - navigation.indexes
+    - toc.follow
+    - navigation.top
+    # this adds the prev and next icons in the footer
+    - navigation.footer
+    - content.action.edit
+plugins:
+  - search
+  - social
+  - glightbox
+
+hooks:
+  - plugins/social_override.py
+
+markdown_extensions:
+  - md_in_html
+  - admonition
+  - attr_list
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      linenums: true
+extra_css:
+   - css/extra.css
+extra_javascript: 
+   - js/extra.js
+copyright: Copyright &copy; 2025, 2026 Dan McCreary. Licensed under <a href="license/">CC BY-NC-SA 4.0</a> for non-commercial use.
+extra:
+  schema: https://dmccreary.github.io/intelligent-textbooks/ns/textbook/v1
+  textbook_name: Claude Skills for Intelligent Textbooks
+  textbook_version: "1.0"
+  generator: false
+  analytics:
+    provider: google
+    # https://analytics.google.com/analytics/web/#/a1420179p349994530/admin/streams/table/4433129821
+    property: G-HPLDD3D3K2
