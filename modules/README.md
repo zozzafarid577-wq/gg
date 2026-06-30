@@ -11,8 +11,8 @@ These PDFs serve directly from the site at `https://<site>/modules/<filename>` a
 | `Evolution Test your knowledge.pdf` | Pricing: "Evolution I — Test Your Knowledge" |
 | `Animal Behavior Full Module.pdf` | Pricing: "Animal Behavior II — Full Module" |
 | `Animal Behavior Test your knowledge.pdf` | Pricing: "Animal Behavior — Test Your Knowledge" |
-| `Ecology Full Module.pdf` | Hosted, **not linked** — Ecology (Module 3) is locked/paid content |
-| `Ecology Test your knowledge.pdf` | Hosted, **not linked** — Ecology (Module 3) is locked/paid content |
+| `Ecology Full Module.pdf` | Pricing: "Ecology III — Full Module" |
+| `Ecology Test your knowledge.pdf` | Pricing: "Ecology III — Test Your Knowledge" |
 
 ## Adding or swapping a module
 
