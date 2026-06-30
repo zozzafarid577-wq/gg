@@ -102,6 +102,7 @@
     .embed{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#1a0d1a;box-shadow:0 14px 44px rgba(59,26,58,.18);margin-bottom:1.2rem}
     .embed iframe,.embed video{position:absolute;inset:0;width:100%;height:100%;border:0}
     .pdfframe{width:100%;height:78vh;border:1px solid var(--line);border-radius:14px;margin-bottom:1.2rem;background:#fff}
+.simframe{width:100%;height:82vh;min-height:560px;border:1px solid var(--line);border-radius:14px;margin-bottom:1rem;background:#fff}
     .richtext{font-size:1rem;line-height:1.75;color:var(--text)}.richtext p{margin:0 0 1rem}.richtext a{word-break:break-word}
     .richtext code{background:var(--blush);padding:.1rem .4rem;border-radius:6px;font-size:.9em}
     .filebar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
@@ -1140,13 +1141,14 @@
       mod.appendChild(ll); list.appendChild(mod);
     });
   }
-  function typeLabel(t){return ({video:'Video',pdf:'PDF',text:'Notes',link:'Link'})[t]||'Notes';}
+  function typeLabel(t){return ({video:'Video',pdf:'PDF',text:'Notes',link:'Link',interactive:'Interactive'})[t]||'Notes';}
   function findLesson(lid){var f=null;state.curriculum.modules.forEach(function(m){(m.lessons||[]).forEach(function(l){if(l.id===lid)f={l:l,m:m};});});return f;}
   function openLesson(lid){
     var hit=findLesson(lid); if(!hit)return; state.current=lid; var l=hit.l,m=hit.m,v=$('#viewer'),body='';
     if(l.type==='video'){var e=embedSrc(l.url);body='<div class="embed">'+(e.type==='video'?'<video src="'+esc(e.src)+'" controls playsinline></video>':'<iframe src="'+esc(e.src)+'" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen></iframe>')+'</div>';}
     else if(l.type==='pdf'){body=l.url?'<iframe class="pdfframe" src="'+esc(pdfSrc(l.url))+'"></iframe><div class="filebar"><a class="btn ghost sm" href="'+esc(l.url)+'" target="_blank" rel="noopener">Open / download PDF ↗</a></div>':'<p class="hint">No PDF attached yet.</p>';}
     else if(l.type==='link'){body='<div class="filebar"><a class="btn" href="'+esc(l.url)+'" target="_blank" rel="noopener">Open resource ↗</a></div>';}
+    else if(l.type==='interactive'){body=l.url?'<iframe class="simframe" src="'+esc(l.url)+'" allow="fullscreen"></iframe><div class="filebar"><a class="btn ghost sm" href="'+esc(l.url)+'" target="_blank" rel="noopener">Open full screen ↗</a></div>':'<p class="hint">No interactive page attached yet.</p>';}
     var notes=l.text?'<div class="richtext">'+renderText(l.text)+'</div>':'';var done=isDone(l.id);
     v.innerHTML='<div class="crumb">'+esc(m.title||'')+'</div><h2>'+esc(l.title||'Untitled')+'</h2>'+(l.description?'<p class="ldesc">'+esc(l.description)+'</p>':'')+body+notes+'<div class="lesson-actions"><button class="btn'+(done?' ghost':'')+'" id="mark-done">'+(done?'✓ Completed — undo':'Mark as complete')+'</button>'+navBtns(lid)+'</div>';
     $('#mark-done').addEventListener('click',function(){var was=isDone(l.id);setDone(l.id,!was);if(!was)onLessonComplete(m);openLesson(l.id);renderSidebar();});
@@ -1199,7 +1201,7 @@
     if(m._open){var body=el('div','ed-mod-body');(m.lessons||[]).forEach(function(l,li){body.appendChild(lessonCard(m,l,li));});var add=el('button','ed-add-lesson','+ Add lesson');add.addEventListener('click',function(){m.lessons=m.lessons||[];m.lessons.push({id:id(),type:'video',title:'New lesson',url:'',text:'',description:''});markDirty();renderEditor();});body.appendChild(add);card.appendChild(body);}
     return card;
   }
-  var LT=[['video','Video'],['pdf','PDF'],['text','Notes'],['link','Link']];
+  var LT=[['video','Video'],['pdf','PDF'],['text','Notes'],['link','Link'],['interactive','Interactive']];
   function lessonCard(m,l,li){
     var box=el('div','ed-les'),top=el('div','ed-les-top');
     var ti=el('input','ed-les-title');ti.value=l.title||'';ti.placeholder='Lesson title';ti.addEventListener('input',function(){l.title=ti.value;markDirty();});
@@ -1213,6 +1215,7 @@
     if(l.type==='video'){box.appendChild(dropzone(l,'video/*','Video','Drop a recording here, or click to browse'));box.appendChild(field('…or paste a link (YouTube, Vimeo, Loom, Drive, .mp4)',inputFor(l,'url','https://youtu.be/…')));box.appendChild(field('Notes shown below (optional)',textareaFor(l,'text')));}
     else if(l.type==='pdf'){box.appendChild(dropzone(l,'application/pdf,.pdf','PDF','Drop a PDF here, or click to browse'));box.appendChild(field('…or paste a link (Drive, Dropbox, .pdf)',inputFor(l,'url','https://…')));box.appendChild(field('Notes shown below (optional)',textareaFor(l,'text')));}
     else if(l.type==='link'){box.appendChild(field('Resource URL',inputFor(l,'url','https://…')));}
+    else if(l.type==='interactive'){box.appendChild(field('Interactive page URL (e.g. /textbook/evolution.html)',inputFor(l,'url','/textbook/evolution.html')));box.appendChild(field('Notes shown below (optional)',textareaFor(l,'text')));}
     else {box.appendChild(field('Notes (supports **bold**, *italics*, `code`, links)',textareaFor(l,'text')));}
     return box;
   }

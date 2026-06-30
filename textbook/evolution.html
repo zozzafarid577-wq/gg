@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Evolution — Interactive Lesson · Gcourses</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+<style>
+  :root{
+    --purple:#a0509f; --lavender:#dab5d5; --blush:#f3e7f3; --deep:#3b1a3a;
+    --muted:#8a6a88; --line:rgba(218,181,213,.45); --ok:#22a745; --bad:#d9434e;
+    --cream:#fbf7fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--deep);
+    background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:1.6rem 1.2rem 4rem}
+  h1{font-size:1.85rem;font-weight:700;margin:.2rem 0 .3rem}
+  .lead{color:var(--muted);font-size:1rem;margin:0 0 1.6rem}
+  h2{font-size:1.25rem;margin:2.2rem 0 .6rem;padding-bottom:.35rem;border-bottom:2px solid var(--blush)}
+  h3{font-size:1.02rem;margin:1.3rem 0 .4rem;color:var(--purple)}
+  p{margin:.5rem 0}
+  ul{margin:.4rem 0 .8rem;padding-left:1.2rem}
+  li{margin:.25rem 0}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--purple);background:var(--blush);border-radius:100px;padding:.2rem .7rem;margin-bottom:.7rem}
+  strong{color:var(--deep)}
+  .key{color:var(--purple);font-weight:600}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;margin:1rem 0;
+    box-shadow:0 8px 30px rgba(59,26,58,.06)}
+  /* MicroSim */
+  .sim{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:1.2rem 0;
+    box-shadow:0 12px 40px rgba(59,26,58,.10)}
+  .sim-canvas{width:100%;display:block;background:#fff}
+  .sim-controls{padding:1rem 1.1rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+  .ctrl{display:flex;flex-direction:column;gap:.25rem;min-width:160px;flex:1}
+  .ctrl label{font-size:.72rem;font-weight:600;color:var(--muted)}
+  .ctrl input[type=range]{accent-color:var(--purple);width:100%}
+  .sim-btns{display:flex;gap:.5rem}
+  button.b{font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;border-radius:100px;padding:.5rem 1.1rem;
+    border:1.5px solid var(--lavender);background:#fff;color:var(--purple);transition:.15s}
+  button.b:hover{background:var(--blush)}
+  button.b.primary{background:var(--purple);color:#fff;border-color:var(--purple)}
+  button.b.primary:hover{filter:brightness(1.08)}
+  .readout{font-size:.78rem;color:var(--muted)}
+  .readout b{color:var(--deep)}
+  /* Quiz */
+  .q{margin:1rem 0;padding:1rem 1.1rem;background:#fff;border:1px solid var(--line);border-radius:14px}
+  .q .qtext{font-weight:600;margin-bottom:.6rem}
+  .opt{display:block;width:100%;text-align:left;font:inherit;font-size:.9rem;margin:.35rem 0;padding:.6rem .8rem;
+    border:1.5px solid var(--line);border-radius:10px;background:var(--cream);cursor:pointer;transition:.12s}
+  .opt:hover{border-color:var(--lavender)}
+  .opt.correct{border-color:var(--ok);background:rgba(34,167,69,.1);color:#197a34}
+  .opt.wrong{border-color:var(--bad);background:rgba(217,67,78,.08);color:#a82d36}
+  .opt:disabled{cursor:default}
+  .explain{margin-top:.5rem;font-size:.83rem;color:var(--muted);display:none}
+  .explain.show{display:block}
+  #score{font-weight:700;color:var(--purple);margin-top:.8rem;font-size:.95rem}
+  /* Glossary */
+  details.g{background:#fff;border:1px solid var(--line);border-radius:12px;margin:.5rem 0;padding:.2rem .9rem}
+  details.g summary{cursor:pointer;font-weight:600;padding:.6rem 0;color:var(--deep);list-style:none}
+  details.g summary::-webkit-details-marker{display:none}
+  details.g summary::before{content:'+';color:var(--purple);font-weight:700;margin-right:.5rem}
+  details.g[open] summary::before{content:'–'}
+  details.g p{font-size:.88rem;color:var(--muted);margin:0 0 .7rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">Chapter 1 · Module 1</span>
+  <h1>Evolution &amp; Adaptation</h1>
+  <p class="lead">Read the concepts, play with the natural-selection simulation, then test yourself — all in one place.</p>
+
+  <h2>1 · What evolution actually is</h2>
+  <p>Evolution is the change in the <span class="key">allele (gene) frequencies</span> of a population over time. A crucial idea for the ACT/EST: <strong>individuals never evolve — only populations do.</strong></p>
+  <ul>
+    <li><strong>Microevolution</strong> — small allele-frequency changes within a species.</li>
+    <li><strong>Macroevolution</strong> — accumulated change that produces new species (<span class="key">speciation</span>).</li>
+  </ul>
+
+  <h2>2 · Evidence for evolution (6 areas)</h2>
+  <ul>
+    <li><strong>Fossil record</strong> — including transitional fossils like <em>Archaeopteryx</em>.</li>
+    <li><strong>Comparative anatomy</strong> — <span class="key">homologous</span> structures (same structure, different function → divergent / common ancestry), <span class="key">analogous</span> structures (same function, different structure → convergent), and <span class="key">vestigial</span> structures (appendix, coccyx).</li>
+    <li><strong>Comparative biochemistry</strong> — common ancestor → shared metabolic pathways.</li>
+    <li><strong>Comparative embryology</strong> — e.g. gill pouches in all vertebrate embryos.</li>
+    <li><strong>Molecular biology</strong> — cytochrome c and DNA-sequence similarity.</li>
+    <li><strong>Biogeography</strong> — Pangaea and continental drift explain species distribution.</li>
+  </ul>
+
+  <h2>3 · Natural selection — try it yourself</h2>
+  <p>Darwin's mechanism: heritable variation + a struggle to survive means the best-adapted alleles become more common each generation. The simulation below models a population carrying a <b>light</b> or <b>dark</b> allele. Drag the <em>environmental pressure</em> toward the colour the environment favours and watch the allele frequency shift over generations.</p>
+
+  <div class="sim" id="sim">
+    <div id="canvas-holder"></div>
+    <div class="sim-controls">
+      <div class="ctrl">
+        <label>Environmental pressure — favours <span id="press-lbl">neutral</span></label>
+        <input type="range" id="press" min="-100" max="100" value="40" />
+      </div>
+      <div class="ctrl">
+        <label>Mutation rate — <span id="mut-lbl">1.0%</span></label>
+        <input type="range" id="mut" min="0" max="100" value="10" />
+      </div>
+      <div class="sim-btns">
+        <button class="b primary" id="play">⏸ Pause</button>
+        <button class="b" id="reset">↺ Reset</button>
+      </div>
+      <div class="readout">Generation <b id="gen">0</b> · dark-allele freq <b id="freq">50%</b></div>
+    </div>
+  </div>
+  <p style="font-size:.85rem;color:var(--muted)">Notice: with steady pressure the favoured allele rises toward fixation, but <strong>mutation keeps the other allele from ever fully disappearing</strong> — that standing variation is what lets a population adapt when the environment flips.</p>
+
+  <h2>4 · Types of selection &amp; speciation</h2>
+  <ul>
+    <li><strong>Directional</strong> — one extreme favoured (the case above).</li>
+    <li><strong>Stabilising</strong> — the average favoured, extremes selected against (e.g. human birth weight).</li>
+    <li><strong>Disruptive</strong> — both extremes favoured over the average.</li>
+  </ul>
+  <p><strong>Speciation</strong> happens when gene flow between populations stops: <span class="key">allopatric</span> (separated by a geographic barrier) or <span class="key">sympatric</span> (reproductively isolated in the same area).</p>
+
+  <h2>5 · Check your understanding</h2>
+  <div id="quiz"></div>
+  <div id="score"></div>
+
+  <h2>6 · Glossary</h2>
+  <details class="g"><summary>Allele frequency</summary><p>How common a particular allele is in a population's gene pool — the thing that changes when a population evolves.</p></details>
+  <details class="g"><summary>Homologous structure</summary><p>Same underlying structure, different function (e.g. a human arm vs a whale flipper) — evidence of <em>divergent</em> evolution from a common ancestor.</p></details>
+  <details class="g"><summary>Analogous structure</summary><p>Same function, different underlying structure (e.g. bird wing vs insect wing) — evidence of <em>convergent</em> evolution.</p></details>
+  <details class="g"><summary>Vestigial structure</summary><p>A reduced, function-lost remnant of a structure that was useful in an ancestor (appendix, coccyx).</p></details>
+  <details class="g"><summary>Speciation</summary><p>The formation of a new species when populations become reproductively isolated and their gene pools diverge.</p></details>
+  <details class="g"><summary>Directional selection</summary><p>Selection that favours one extreme phenotype, shifting the population's average toward it over time.</p></details>
+</div>
+
+<script>
+/* ---------- MicroSim: allele frequency under selection ---------- */
+(function(){
+  var N = 220;                 // population size (dots)
+  var p = 0.5;                 // freq of DARK allele
+  var gen = 0;
+  var running = true;
+  var dots = [];
+  var history = [];            // p over time for the graph
+  var pressEl = document.getElementById('press');
+  var mutEl   = document.getElementById('mut');
+
+  function rebuild(){
+    dots = [];
+    for(var i=0;i<N;i++) dots.push({dark: Math.random() < p});
+  }
+
+  function step(){
+    var s = parseInt(pressEl.value,10)/100;      // -1..1  (positive favours dark)
+    var u = parseInt(mutEl.value,10)/1000;       // mutation rate 0..0.1
+    // fitness of dark vs light from pressure
+    var wDark = 1 + s, wLight = 1 - s;
+    if(wDark<0.02) wDark=0.02; if(wLight<0.02) wLight=0.02;
+    var meanW = p*wDark + (1-p)*wLight;
+    var pNext = (p*wDark)/meanW;                  // selection
+    pNext = pNext*(1-u) + (1-pNext)*u;            // mutation both ways
+    p = pNext;
+    gen++;
+    history.push(p);
+    if(history.length>240) history.shift();
+    rebuild();
+    document.getElementById('gen').textContent = gen;
+    document.getElementById('freq').textContent = Math.round(p*100)+'%';
+  }
+
+  var sketch = function(s){
+    var W, H=300;
+    s.setup = function(){
+      var holder = document.getElementById('canvas-holder');
+      W = holder.clientWidth || 800;
+      var c = s.createCanvas(W, H);
+      c.parent('canvas-holder');
+      c.elt.className = 'sim-canvas';
+      s.frameRate(30);
+      rebuild(); history.push(p);
+    };
+    s.windowResized = function(){
+      var holder = document.getElementById('canvas-holder');
+      W = holder.clientWidth || 800;
+      s.resizeCanvas(W, H);
+    };
+    var acc = 0;
+    s.draw = function(){
+      s.background(255);
+      // ---- left: population grid ----
+      var gridW = W*0.52, pad=16, cols=Math.floor(Math.sqrt(N* (gridW-2*pad)/(H-2*pad))) ;
+      cols = Math.max(12, cols);
+      var rows = Math.ceil(N/cols);
+      var cell = Math.min((gridW-2*pad)/cols, (H-2*pad)/rows);
+      var r = cell*0.34;
+      for(var i=0;i<N;i++){
+        var cx = pad + (i%cols)*cell + cell/2;
+        var cy = pad + Math.floor(i/cols)*cell + cell/2;
+        if(dots[i].dark){ s.fill(74,42,72); } else { s.fill(232,214,230); }
+        s.noStroke(); s.circle(cx, cy, r*2);
+      }
+      // ---- right: frequency line graph ----
+      var gx = gridW+10, gy=24, gw=W-gx-18, gh=H-58;
+      s.stroke(225,205,224); s.strokeWeight(1); s.noFill();
+      s.rect(gx,gy,gw,gh,6);
+      s.noStroke(); s.fill(138,106,136); s.textSize(10);
+      s.text('dark allele frequency', gx+6, gy-8);
+      s.text('100%', gx-2, gy+8); s.text('0%', gx+4, gy+gh-2);
+      // 50% line
+      s.stroke(238,224,237); s.line(gx, gy+gh/2, gx+gw, gy+gh/2);
+      // history curve
+      s.stroke(160,80,159); s.strokeWeight(2); s.noFill(); s.beginShape();
+      for(var k=0;k<history.length;k++){
+        var x = gx + (history.length<2?0:(k/(history.length-1))*gw);
+        var y = gy + gh - history[k]*gh;
+        s.vertex(x,y);
+      }
+      s.endShape();
+      // current point
+      if(history.length){
+        var lx=gx+gw, ly=gy+gh-history[history.length-1]*gh;
+        s.fill(160,80,159); s.noStroke(); s.circle(lx,ly,6);
+      }
+      // advance generations on a timer
+      if(running){ acc++; if(acc>=18){ acc=0; step(); } }
+    };
+  };
+  new p5(sketch);
+
+  // controls
+  document.getElementById('play').addEventListener('click', function(){
+    running = !running; this.textContent = running ? '⏸ Pause' : '▶ Play';
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    p=0.5; gen=0; history=[0.5]; rebuild();
+    document.getElementById('gen').textContent='0';
+    document.getElementById('freq').textContent='50%';
+  });
+  function lbl(){
+    var v=parseInt(pressEl.value,10);
+    document.getElementById('press-lbl').textContent = v>8?'dark': v<-8?'light':'neutral';
+    document.getElementById('mut-lbl').textContent = (parseInt(mutEl.value,10)/10).toFixed(1)+'%';
+  }
+  pressEl.addEventListener('input',lbl); mutEl.addEventListener('input',lbl); lbl();
+})();
+
+/* ---------- Quiz ---------- */
+(function(){
+  var QS = [
+    {q:'Which level can actually "evolve"?',
+     opts:['A single individual','A population','One chromosome','A single gene'],
+     a:1, ex:'Evolution is a change in allele frequencies across a population — individuals do not evolve.'},
+    {q:'A whale flipper and a human arm share the same bone structure but do different jobs. These are:',
+     opts:['Analogous structures','Vestigial structures','Homologous structures','Fossils'],
+     a:2, ex:'Same structure, different function → homologous → divergent evolution from a common ancestor.'},
+    {q:'Selection that favours the average phenotype and works against both extremes is:',
+     opts:['Directional','Disruptive','Stabilising','Artificial'],
+     a:2, ex:'Stabilising selection narrows variation around the mean (e.g. human birth weight).'},
+    {q:'Two populations split by a mountain range slowly become separate species. This is:',
+     opts:['Sympatric speciation','Allopatric speciation','Convergent evolution','Gene flow'],
+     a:1, ex:'A geographic barrier driving speciation is allopatric ("other country").'},
+    {q:'In the simulation, why does the disfavoured allele never reach exactly 0%?',
+     opts:['Rounding error','Mutation reintroduces it','The graph is wrong','Selection stops'],
+     a:1, ex:'Mutation keeps feeding a trickle of both alleles back in — that standing variation is what lets populations adapt later.'}
+  ];
+  var quiz = document.getElementById('quiz'), answered=0, correct=0;
+  QS.forEach(function(item, qi){
+    var box=document.createElement('div'); box.className='q';
+    var h=document.createElement('div'); h.className='qtext'; h.textContent=(qi+1)+'. '+item.q; box.appendChild(h);
+    item.opts.forEach(function(opt, oi){
+      var b=document.createElement('button'); b.className='opt'; b.textContent=opt;
+      b.addEventListener('click', function(){
+        if(box.dataset.done) return; box.dataset.done='1'; answered++;
+        var btns=box.querySelectorAll('.opt');
+        btns.forEach(function(x){ x.disabled=true; });
+        btns[item.a].classList.add('correct');
+        if(oi===item.a){ correct++; } else { b.classList.add('wrong'); }
+        box.querySelector('.explain').classList.add('show');
+        if(answered===QS.length){
+          document.getElementById('score').textContent='You scored '+correct+' / '+QS.length+(correct===QS.length?' — perfect! 🎉':'. Review the explanations above and try the full PDF test bank.');
+        }
+      });
+      box.appendChild(b);
+    });
+    var ex=document.createElement('div'); ex.className='explain'; ex.innerHTML='<strong>Why:</strong> '+item.ex; box.appendChild(ex);
+    quiz.appendChild(box);
+  });
+})();
+</script>
+</body>
+</html>

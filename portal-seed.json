@@ -7,6 +7,14 @@
       "title": "Chapter 1 · Module 1: Evolution",
       "lessons": [
         {
+          "id": "ch1-m1-interactive",
+          "type": "interactive",
+          "title": "Interactive Lesson — Simulation + Quiz",
+          "description": "Explore natural selection live, then check your understanding.",
+          "url": "/textbook/evolution.html",
+          "text": ""
+        },
+        {
           "id": "ch1-m1-notes",
           "type": "text",
           "title": "Lesson & Revision Notes",
