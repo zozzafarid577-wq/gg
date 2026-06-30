@@ -953,8 +953,8 @@
   function countCompletions(){
     var md=0,cd=0;
     (state.courses||[]).forEach(function(c){
-      var mods=(c.data&&c.data.modules)||[],cl=0,cdn=0,has=false;
-      mods.forEach(function(m){var ls=(m.lessons||[]);if(!ls.length)return;var d=ls.filter(function(l){return isDone(l.id);}).length;cl+=ls.length;cdn+=d;has=true;if(d===ls.length)md++;});
+      var cl=0,cdn=0,has=false;
+      toChapters(c.data).forEach(function(ch){(ch.modules||[]).forEach(function(m){var ls=(m.lessons||[]);if(!ls.length)return;var d=ls.filter(function(l){return isDone(l.id);}).length;cl+=ls.length;cdn+=d;has=true;if(d===ls.length)md++;});});
       if(has&&cdn===cl)cd++;
     });
     return {modulesDone:md,coursesDone:cd};
@@ -1003,7 +1003,7 @@
     var queue=[];
     if(li.level>prevLevel)queue.push({ic:'⭐',kicker:'Level up!',title:'Level '+li.level+' · '+esc(li.title),sub:"You're now at "+xp+' XP. Keep the momentum going!'});
     var modLs=(module&&module.lessons)||[],modFull=modLs.length&&modLs.every(function(l){return isDone(l.id);});
-    var courseFull=state.curriculum&&(state.curriculum.modules||[]).length&&allLessons().every(function(l){return isDone(l.id);});
+    var courseFull=allLessons().length&&allLessons().every(function(l){return isDone(l.id);});
     if(courseFull)queue.push({ic:'🏆',kicker:'Course complete!',title:'You finished the course!',sub:'Every single lesson done — outstanding work.'});
     else if(modFull)queue.push({ic:'🧩',kicker:'Module complete!',title:esc((module&&module.title)||'Module')+' done!',sub:"Nice — that whole module is checked off."});
     fresh.forEach(function(b){queue.push({ic:b.ic,kicker:'Badge unlocked',title:esc(b.name),sub:b.desc});});
@@ -1013,7 +1013,23 @@
   function renderText(raw){return String(raw||'').split(/\n{2,}/).map(function(b){var h=esc(b).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*]+)\*/g,'$1<em>$2</em>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g,'<br>');return '<p>'+h+'</p>';}).join('');}
   function embedSrc(url){url=String(url||'').trim();var yt=url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/))([\w-]{6,})/);if(yt)return {type:'iframe',src:'https://www.youtube.com/embed/'+yt[1]};var vm=url.match(/vimeo\.com\/(?:video\/)?(\d+)/);if(vm)return {type:'iframe',src:'https://player.vimeo.com/video/'+vm[1]};var gd=url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);if(gd)return {type:'iframe',src:'https://drive.google.com/file/d/'+gd[1]+'/preview'};var lm=url.match(/loom\.com\/share\/([\w-]+)/);if(lm)return {type:'iframe',src:'https://www.loom.com/embed/'+lm[1]};if(/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url))return {type:'video',src:url};return {type:'iframe',src:url};}
   function pdfSrc(url){url=String(url||'').trim();var gd=url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);return gd?'https://drive.google.com/file/d/'+gd[1]+'/preview':url;}
-  function allLessons(){var o=[];((state.curriculum&&state.curriculum.modules)||[]).forEach(function(m){(m.lessons||[]).forEach(function(l){o.push(l);});});return o;}
+  function chapters(){return (state.curriculum&&state.curriculum.chapters)||[];}
+  function allModules(){var o=[];chapters().forEach(function(ch){(ch.modules||[]).forEach(function(m){o.push(m);});});return o;}
+  function allLessons(){var o=[];chapters().forEach(function(ch){(ch.modules||[]).forEach(function(m){(m.lessons||[]).forEach(function(l){o.push(l);});});});return o;}
+  function toChapters(data){
+    data=data||{};
+    if(Array.isArray(data.chapters))return data.chapters;
+    var mods=data.modules||[],chs=[],by={};
+    mods.forEach(function(m){
+      var mt=m.title||'',cm=mt.match(/Chapter\s+(\d+)/i),num=cm?cm[1]:'1';
+      if(!by[num]){by[num]={id:'ch'+num,title:'Chapter '+num,modules:[],_open:false};chs.push(by[num]);}
+      var modTitle=mt.replace(/^\s*Chapter\s+\d+\s*[\u00b7:.\-]?\s*(Module\s+\d+\s*[:.\-]?\s*)?/i,'').trim()||mt;
+      by[num].modules.push({id:m.id||id(),title:modTitle,lessons:m.lessons||[],_open:m._open});
+    });
+    chs.sort(function(a,b){return (parseInt((a.title.replace(/\D/g,''))||0,10))-(parseInt((b.title.replace(/\D/g,''))||0,10));});
+    return chs;
+  }
+  function courseModuleCount(c){var n=0;toChapters(c&&c.data).forEach(function(ch){n+=(ch.modules||[]).length;});return n;}
   function myEmail(){return (state.user&&state.user.email||'').toLowerCase();}
 
   /* ---------- AUTH ---------- */
@@ -1079,7 +1095,7 @@
   }
   function preloadStarter(){
     var s=window.GC_SEED;
-    return sb.from('courses').insert({title:(s.title||'ACT/EST Biology'),intro:(s.intro||''),data:{modules:(s.modules||[])},sort:0}).select().then(function(r){
+    return sb.from('courses').insert({title:(s.title||'ACT/EST Biology'),intro:(s.intro||''),data:{chapters:toChapters({modules:(s.modules||[])})},sort:0}).select().then(function(r){
       if(r.data&&r.data.length) state.courses=r.data.concat(state.courses);
     });
   }
@@ -1094,7 +1110,7 @@
     $('#manage-back').addEventListener('click',function(){showHome();});
     $('#course-edit').addEventListener('click',enterEdit);
     $('#exit-edit').addEventListener('click',function(){ if(state.dirty&&!confirm('You have unsaved changes. Leave the editor?'))return; document.body.classList.remove('editing'); markClean(); openCourse(state.course); });
-    $('#add-module').addEventListener('click',function(){ state.curriculum.modules.push({id:id(),title:'New module',lessons:[],_open:true}); markDirty(); renderEditor(); });
+    var amBtn=$('#add-module'); if(amBtn){amBtn.textContent='+ Add chapter'; amBtn.addEventListener('click',function(){ state.curriculum.chapters=state.curriculum.chapters||[]; state.curriculum.chapters.push({id:id(),title:'New chapter',modules:[],_open:true}); markDirty(); renderEditor(); });}
     $('#save-btn').addEventListener('click',saveCourse);
     [].forEach.call(document.querySelectorAll('.tab'),function(t){t.addEventListener('click',function(){showManage(t.getAttribute('data-tab'));});});
   }
@@ -1113,7 +1129,7 @@
     }
     $('#home-sub').textContent = state.isAdmin?'Tap a course to view it, or use Manage to edit and enroll students.':'Tap a course to start learning.';
     state.courses.forEach(function(c){
-      var mods=((c.data&&c.data.modules)||[]).length;
+      var mods=courseModuleCount(c);
       var card=el('div','ccard');
       var meta='<span>'+mods+' module'+(mods===1?'':'s')+'</span>';
       if(state.isAdmin) meta+='<span>'+enrolledCount(c.id)+' student'+(enrolledCount(c.id)===1?'':'s')+'</span>';
@@ -1127,7 +1143,7 @@
   /* ---------- COURSE VIEW ---------- */
   function openCourse(c){
     state.course=c; state.dirty=false; document.body.classList.remove('editing');
-    state.curriculum={title:c.title,intro:c.intro,modules:((c.data&&c.data.modules)||[])};
+    state.curriculum={title:c.title,intro:c.intro,chapters:toChapters(c.data)};
     only('course');
     $('#cbar-title').textContent=c.title||'Course';
     $('#course-edit').style.display=state.isAdmin?'inline-block':'none';
@@ -1141,27 +1157,36 @@
     var pct=lessons.length?Math.round(done/lessons.length*100):0;
     $('#progress-fill').style.width=pct+'%'; $('#progress-label').textContent=pct+'% complete · '+done+'/'+lessons.length+' lessons';
     renderGamePanel();
-    if(!c.modules.length){ list.innerHTML='<p class="hint">No lessons yet.'+(state.isAdmin?' Use “Edit content”.':' Check back soon!')+'</p>'; return; }
-    c.modules.forEach(function(m){
-      var mls=(m.lessons||[]),mdone=mls.filter(function(l){return isDone(l.id);}).length,mpct=mls.length?Math.round(mdone/mls.length*100):0,mfull=mls.length&&mdone===mls.length;
-      var mod=el('div','module'+(mfull?' complete':'')),head=el('div','module-head');
-      head.innerHTML='<span class="chev">▾</span><span class="mtitle">'+esc(m.title||'Untitled module')+'</span><span class="mring" style="--pct:'+mpct+'%" title="'+mdone+' of '+mls.length+' done"><i>'+(mfull?'✓':mdone+'/'+mls.length)+'</i></span>';
-      head.addEventListener('click',function(){mod.classList.toggle('collapsed');}); mod.appendChild(head);
-      var ll=el('div','lessons');
-      (m.lessons||[]).forEach(function(l){var it=el('div','lesson'+(isDone(l.id)?' done':'')+(state.current===l.id?' active':''));it.innerHTML='<span class="tick">✓</span><span class="ltype">'+esc(typeLabel(l.type))+'</span><span class="ltitle">'+esc(l.title||'Untitled')+'</span>';it.addEventListener('click',function(){openLesson(l.id);});ll.appendChild(it);});
-      mod.appendChild(ll); list.appendChild(mod);
+    var chs=chapters();
+    if(!chs.length){ list.innerHTML='<p class="hint">No lessons yet.'+(state.isAdmin?' Use “Edit content”.':' Check back soon!')+'</p>'; return; }
+    chs.forEach(function(ch){
+      var cmods=(ch.modules||[]),chl=0,chd=0;
+      cmods.forEach(function(m){(m.lessons||[]).forEach(function(l){chl++;if(isDone(l.id))chd++;});});
+      var chHead=el('div','chapter-head');
+      chHead.style.cssText='display:flex;justify-content:space-between;align-items:center;font-family:Montserrat,sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--purple);padding:.55rem .25rem .35rem;margin-top:.5rem;border-bottom:1px solid var(--line)';
+      chHead.innerHTML='<span>'+esc(ch.title||'Chapter')+'</span><span style="opacity:.65">'+chd+'/'+chl+'</span>';
+      list.appendChild(chHead);
+      cmods.forEach(function(m){
+        var mls=(m.lessons||[]),mdone=mls.filter(function(l){return isDone(l.id);}).length,mpct=mls.length?Math.round(mdone/mls.length*100):0,mfull=mls.length&&mdone===mls.length;
+        var mod=el('div','module'+(mfull?' complete':'')),head=el('div','module-head');
+        head.innerHTML='<span class="chev">▾</span><span class="mtitle">'+esc(m.title||'Untitled module')+'</span><span class="mring" style="--pct:'+mpct+'%" title="'+mdone+' of '+mls.length+' done"><i>'+(mfull?'✓':mdone+'/'+mls.length)+'</i></span>';
+        head.addEventListener('click',function(){mod.classList.toggle('collapsed');}); mod.appendChild(head);
+        var ll=el('div','lessons');
+        (m.lessons||[]).forEach(function(l){var it=el('div','lesson'+(isDone(l.id)?' done':'')+(state.current===l.id?' active':''));it.innerHTML='<span class="tick">✓</span><span class="ltype">'+esc(typeLabel(l.type))+'</span><span class="ltitle">'+esc(l.title||'Untitled')+'</span>';it.addEventListener('click',function(){openLesson(l.id);});ll.appendChild(it);});
+        mod.appendChild(ll); list.appendChild(mod);
+      });
     });
   }
   function typeLabel(t){return ({video:'Video',pdf:'PDF',text:'Notes',link:'Link',interactive:'Interactive'})[t]||'Notes';}
-  function findLesson(lid){var f=null;state.curriculum.modules.forEach(function(m){(m.lessons||[]).forEach(function(l){if(l.id===lid)f={l:l,m:m};});});return f;}
+  function findLesson(lid){var f=null;chapters().forEach(function(ch){(ch.modules||[]).forEach(function(m){(m.lessons||[]).forEach(function(l){if(l.id===lid)f={l:l,m:m,ch:ch};});});});return f;}
   function openLesson(lid){
-    var hit=findLesson(lid); if(!hit)return; state.current=lid; var l=hit.l,m=hit.m,v=$('#viewer'),body='';
+    var hit=findLesson(lid); if(!hit)return; state.current=lid; var l=hit.l,m=hit.m,ch=hit.ch,v=$('#viewer'),body='';
     if(l.type==='video'){var e=embedSrc(l.url);body='<div class="embed">'+(e.type==='video'?'<video src="'+esc(e.src)+'" controls playsinline></video>':'<iframe src="'+esc(e.src)+'" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen></iframe>')+'</div>';}
     else if(l.type==='pdf'){body=l.url?'<iframe class="pdfframe" src="'+esc(pdfSrc(l.url))+'"></iframe><div class="filebar"><a class="btn ghost sm" href="'+esc(l.url)+'" target="_blank" rel="noopener">Open / download PDF ↗</a></div>':'<p class="hint">No PDF attached yet.</p>';}
     else if(l.type==='link'){body='<div class="filebar"><a class="btn" href="'+esc(l.url)+'" target="_blank" rel="noopener">Open resource ↗</a></div>';}
     else if(l.type==='interactive'){body=l.url?'<iframe class="simframe" src="'+esc(l.url)+'" allow="fullscreen"></iframe><div class="filebar"><a class="btn ghost sm" href="'+esc(l.url)+'" target="_blank" rel="noopener">Open full screen ↗</a></div>':'<p class="hint">No interactive page attached yet.</p>';}
     var notes=l.text?'<div class="richtext">'+renderText(l.text)+'</div>':'';var done=isDone(l.id);
-    v.innerHTML='<div class="crumb">'+esc(m.title||'')+'</div><h2>'+esc(l.title||'Untitled')+'</h2>'+(l.description?'<p class="ldesc">'+esc(l.description)+'</p>':'')+body+notes+'<div class="lesson-actions"><button class="btn'+(done?' ghost':'')+'" id="mark-done">'+(done?'✓ Completed — undo':'Mark as complete')+'</button>'+navBtns(lid)+'</div>';
+    v.innerHTML='<div class="crumb">'+(ch&&ch.title?esc(ch.title)+' › ':'')+esc(m.title||'')+'</div><h2>'+esc(l.title||'Untitled')+'</h2>'+(l.description?'<p class="ldesc">'+esc(l.description)+'</p>':'')+body+notes+'<div class="lesson-actions"><button class="btn'+(done?' ghost':'')+'" id="mark-done">'+(done?'✓ Completed — undo':'Mark as complete')+'</button>'+navBtns(lid)+'</div>';
     $('#mark-done').addEventListener('click',function(){var was=isDone(l.id);setDone(l.id,!was);if(!was)onLessonComplete(m);openLesson(l.id);renderSidebar();});
     var pv=$('#prev-l'),nx=$('#next-l');if(pv)pv.addEventListener('click',function(){openLesson(pv.dataset.id);});if(nx)nx.addEventListener('click',function(){openLesson(nx.dataset.id);});
     renderSidebar(); $('.main').scrollTop=0;
@@ -1172,7 +1197,7 @@
     if(state.isAdmin){
       v.innerHTML='<div class="empty"><p>This course has no lessons yet.</p><div style="margin-top:1.1rem;display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap"><button class="btn" id="ce-edit">Edit content</button>'+(window.GC_SEED?'<button class="btn ghost" id="ce-load">Load the ACT/EST starter (19 modules)</button>':'')+'</div></div>';
       $('#ce-edit').addEventListener('click',enterEdit);
-      var lb=$('#ce-load'); if(lb)lb.addEventListener('click',function(){state.curriculum.modules=JSON.parse(JSON.stringify(window.GC_SEED.modules||[]));if(!state.curriculum.title||/^new course$/i.test(state.curriculum.title))state.curriculum.title=window.GC_SEED.title;markDirty();enterEdit();toast('Loaded — hit “Save changes” to keep it.');});
+      var lb=$('#ce-load'); if(lb)lb.addEventListener('click',function(){state.curriculum.chapters=toChapters({modules:JSON.parse(JSON.stringify(window.GC_SEED.modules||[]))});if(!state.curriculum.title||/^new course$/i.test(state.curriculum.title))state.curriculum.title=window.GC_SEED.title;markDirty();enterEdit();toast('Loaded — hit “Save changes” to keep it.');});
     } else { v.innerHTML='<div class="empty"><p>Your tutor is still setting this course up.</p></div>'; }
   }
 
@@ -1183,7 +1208,7 @@
   function saveCourse(){
     var btn=$('#save-btn');btn.disabled=true;btn.textContent='Saving…';
     if($('#ed-title')){state.curriculum.title=$('#ed-title').value.trim()||'Untitled course';state.curriculum.intro=$('#ed-intro').value.trim();}
-    var payload={title:state.curriculum.title,intro:state.curriculum.intro,data:{modules:state.curriculum.modules},updated_at:new Date().toISOString()};
+    var payload={title:state.curriculum.title,intro:state.curriculum.intro,data:{chapters:state.curriculum.chapters},updated_at:new Date().toISOString()};
     sb.from('courses').update(payload).eq('id',state.course.id).then(function(res){
       btn.disabled=false;btn.textContent='Save changes';
       if(res.error){toast(res.error.message||'Could not save',true);return;}
@@ -1192,22 +1217,36 @@
     });
   }
   function renderEditor(){
-    var c=state.curriculum,ed=$('#editor');ed.innerHTML='';
+    var c=state.curriculum,ed=$('#editor');ed.innerHTML='';c.chapters=c.chapters||[];
     var head=el('div','ed-head');
     head.innerHTML='<div class="ed-head-row"><div class="ed-field"><label>Course title</label><input id="ed-title" value="'+esc(c.title||'')+'"></div><div class="ed-field"><label>Intro / welcome</label><input id="ed-intro" value="'+esc(c.intro||'')+'"></div></div>';
     ed.appendChild(head); $('#ed-title').addEventListener('input',markDirty); $('#ed-intro').addEventListener('input',markDirty);
-    c.modules.forEach(function(m,mi){ed.appendChild(moduleCard(m,mi));});
-    var add=el('button','ed-add-lesson','+ Add module');add.style.borderStyle='solid';add.addEventListener('click',function(){c.modules.push({id:id(),title:'New module',lessons:[],_open:true});markDirty();renderEditor();});ed.appendChild(add);
+    c.chapters.forEach(function(ch,ci){ed.appendChild(chapterCard(ch,ci));});
+    var add=el('button','ed-add-lesson','+ Add chapter');add.style.borderStyle='solid';add.addEventListener('click',function(){c.chapters.push({id:id(),title:'New chapter',modules:[],_open:true});markDirty();renderEditor();});ed.appendChild(add);
   }
-  function moduleCard(m,mi){
+  function chapterCard(ch,ci){
+    var card=el('div','ed-mod'+(ch._open?' open':''));card.style.borderLeft='3px solid var(--purple)';
+    var head=el('div','ed-mod-head');
+    var tog=el('button','ed-mod-toggle');tog.type='button';tog.innerHTML='<span class="ed-chev">▸</span><span class="ed-mod-num">'+(ci+1)+'</span>';tog.addEventListener('click',function(){ch._open=!ch._open;renderEditor();});
+    var ti=el('input','ed-mod-title');ti.value=ch.title||'';ti.placeholder='Chapter title';ti.style.fontWeight='600';ti.addEventListener('input',function(){ch.title=ti.value;markDirty();});
+    var n=(ch.modules||[]).length,pill=el('span','ed-pill',n+' module'+(n===1?'':'s'));
+    var acts=el('div','ed-actions');
+    acts.appendChild(iconBtn('↑','Up',function(){move(state.curriculum.chapters,ci,-1);renderEditor();}));
+    acts.appendChild(iconBtn('↓','Down',function(){move(state.curriculum.chapters,ci,1);renderEditor();}));
+    acts.appendChild(iconBtn('✕','Delete chapter',function(){if(confirm('Delete this chapter and all its modules?')){state.curriculum.chapters.splice(ci,1);markDirty();renderEditor();}},'del'));
+    head.appendChild(tog);head.appendChild(ti);head.appendChild(pill);head.appendChild(acts);card.appendChild(head);
+    if(ch._open){var body=el('div','ed-mod-body');ch.modules=ch.modules||[];ch.modules.forEach(function(m,mi){body.appendChild(moduleCard(ch,m,mi));});var add=el('button','ed-add-lesson','+ Add module');add.addEventListener('click',function(){ch.modules.push({id:id(),title:'New module',lessons:[],_open:true});markDirty();renderEditor();});body.appendChild(add);card.appendChild(body);}
+    return card;
+  }
+  function moduleCard(ch,m,mi){
     var card=el('div','ed-mod'+(m._open?' open':'')),head=el('div','ed-mod-head');
     var tog=el('button','ed-mod-toggle');tog.type='button';tog.innerHTML='<span class="ed-chev">▸</span><span class="ed-mod-num">'+(mi+1)+'</span>';tog.addEventListener('click',function(){m._open=!m._open;renderEditor();});
     var ti=el('input','ed-mod-title');ti.value=m.title||'';ti.placeholder='Module title';ti.addEventListener('input',function(){m.title=ti.value;markDirty();});
     var n=(m.lessons||[]).length,pill=el('span','ed-pill',n+' lesson'+(n===1?'':'s'));
     var acts=el('div','ed-actions');
-    acts.appendChild(iconBtn('↑','Up',function(){move(state.curriculum.modules,mi,-1);renderEditor();}));
-    acts.appendChild(iconBtn('↓','Down',function(){move(state.curriculum.modules,mi,1);renderEditor();}));
-    acts.appendChild(iconBtn('✕','Delete module',function(){if(confirm('Delete this module?')){state.curriculum.modules.splice(mi,1);markDirty();renderEditor();}},'del'));
+    acts.appendChild(iconBtn('↑','Up',function(){move(ch.modules,mi,-1);renderEditor();}));
+    acts.appendChild(iconBtn('↓','Down',function(){move(ch.modules,mi,1);renderEditor();}));
+    acts.appendChild(iconBtn('✕','Delete module',function(){if(confirm('Delete this module?')){ch.modules.splice(mi,1);markDirty();renderEditor();}},'del'));
     head.appendChild(tog);head.appendChild(ti);head.appendChild(pill);head.appendChild(acts);card.appendChild(head);
     if(m._open){var body=el('div','ed-mod-body');(m.lessons||[]).forEach(function(l,li){body.appendChild(lessonCard(m,l,li));});var add=el('button','ed-add-lesson','+ Add lesson');add.addEventListener('click',function(){m.lessons=m.lessons||[];m.lessons.push({id:id(),type:'video',title:'New lesson',url:'',text:'',description:''});markDirty();renderEditor();});body.appendChild(add);card.appendChild(body);}
     return card;
@@ -1263,7 +1302,7 @@
     head.appendChild(nb);w.appendChild(head);
     if(!state.courses.length){w.appendChild(el('p','hint','No courses yet — click “+ New course”.'));return;}
     state.courses.forEach(function(c,i){
-      var mods=((c.data&&c.data.modules)||[]).length, st=enrolledCount(c.id);
+      var mods=courseModuleCount(c), st=enrolledCount(c.id);
       var card=el('div','acard');
       card.innerHTML='<div class="acard-num">'+(i+1)+'</div><div class="acard-main"><strong>'+esc(c.title||'Untitled')+'</strong><span>'+mods+' module'+(mods===1?'':'s')+' · '+st+' student'+(st===1?'':'s')+'</span></div>';
       var a=el('div','acard-actions');
