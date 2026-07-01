@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Ecology — Interactive Lesson · Gcourses</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+<style>
+  :root{--purple:#a0509f;--lavender:#dab5d5;--blush:#f3e7f3;--deep:#3b1a3a;--muted:#8a6a88;--line:rgba(218,181,213,.45);--ok:#22a745;--bad:#d9434e;--cream:#fbf7fb}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--deep);background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:1.6rem 1.2rem 4rem}
+  h1{font-size:1.85rem;font-weight:700;margin:.2rem 0 .3rem}
+  .lead{color:var(--muted);font-size:1rem;margin:0 0 1.4rem}
+  h2{font-size:1.25rem;margin:0;padding:0}h3{font-size:1.02rem;margin:1.3rem 0 .4rem;color:var(--purple)}
+  p{margin:.5rem 0}ul{margin:.4rem 0 .8rem;padding-left:1.2rem}li{margin:.25rem 0}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--purple);background:var(--blush);border-radius:100px;padding:.2rem .7rem;margin-bottom:.7rem}
+  strong{color:var(--deep)}.key{color:var(--purple);font-weight:600}
+  details.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:.8rem 0;box-shadow:0 6px 22px rgba(59,26,58,.05);overflow:hidden}
+  details.sec>summary{cursor:pointer;list-style:none;padding:.95rem 1.15rem;font-size:1.1rem;font-weight:700;display:flex;align-items:center;gap:.6rem;color:var(--deep)}
+  details.sec>summary::-webkit-details-marker{display:none}
+  details.sec>summary::before{content:'▸';color:var(--purple);font-size:.9rem;transition:transform .2s}
+  details.sec[open]>summary::before{transform:rotate(90deg)}
+  details.sec>summary:hover{background:var(--blush)}
+  .sec-body{padding:0 1.15rem 1.1rem}
+  .callout{background:var(--blush);border-left:3px solid var(--purple);border-radius:8px;padding:.6rem .9rem;margin:.8rem 0;font-size:.92rem}
+  table.cmp{width:100%;border-collapse:collapse;margin:.7rem 0;font-size:.88rem}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+  table.cmp th{background:var(--blush);color:var(--deep)}
+  .sim{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:1.2rem 0;box-shadow:0 12px 40px rgba(59,26,58,.10)}
+  .sim-controls{padding:1rem 1.1rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+  .ctrl{display:flex;flex-direction:column;gap:.25rem;min-width:150px;flex:1}
+  .ctrl label{font-size:.72rem;font-weight:600;color:var(--muted)}
+  .ctrl input[type=range]{accent-color:var(--purple);width:100%}
+  .sim-btns{display:flex;gap:.5rem}
+  button.b{font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;border-radius:100px;padding:.5rem 1.1rem;border:1.5px solid var(--lavender);background:#fff;color:var(--purple);transition:.15s}
+  button.b:hover{background:var(--blush)}button.b.primary{background:var(--purple);color:#fff;border-color:var(--purple)}
+  .readout{font-size:.78rem;color:var(--muted)}.readout b{color:var(--deep)}
+  .q{margin:1rem 0;padding:1rem 1.1rem;background:#fff;border:1px solid var(--line);border-radius:14px}
+  .q .qtext{font-weight:600;margin-bottom:.6rem}
+  .opt{display:block;width:100%;text-align:left;font:inherit;font-size:.9rem;margin:.35rem 0;padding:.6rem .8rem;border:1.5px solid var(--line);border-radius:10px;background:var(--cream);cursor:pointer;transition:.12s}
+  .opt:hover{border-color:var(--lavender)}.opt.correct{border-color:var(--ok);background:rgba(34,167,69,.1);color:#197a34}
+  .opt.wrong{border-color:var(--bad);background:rgba(217,67,78,.08);color:#a82d36}.opt:disabled{cursor:default}
+  .explain{margin-top:.5rem;font-size:.83rem;color:var(--muted);display:none}.explain.show{display:block}
+  #score{font-weight:700;color:var(--purple);margin-top:.8rem;font-size:.95rem}
+  .gloss-search{width:100%;padding:.6rem .8rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:.9rem;margin:.4rem 0 .8rem}
+  details.g{background:#fff;border:1px solid var(--line);border-radius:12px;margin:.4rem 0;padding:.1rem .9rem}
+  details.g summary{cursor:pointer;font-weight:600;padding:.55rem 0;color:var(--deep);list-style:none;font-size:.92rem}
+  details.g summary::-webkit-details-marker{display:none}
+  details.g summary::before{content:'+';color:var(--purple);font-weight:700;margin-right:.5rem}
+  details.g[open] summary::before{content:'–'}
+  details.g p{font-size:.86rem;color:var(--muted);margin:0 0 .65rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">Chapter 1 · Module 3</span>
+  <h1>Ecology</h1>
+  <p class="lead">The full module — read each section, explore the population-growth simulation, test yourself, and use the glossary. Sections are collapsible, so open them one at a time.</p>
+
+  <details class="sec" open><summary>1 · General terms &amp; ecological levels</summary><div class="sec-body">
+    <table class="cmp">
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td><strong>Population</strong></td><td>Individuals of one species in one area that can interbreed (defined by size, density, dispersion).</td></tr>
+      <tr><td><strong>Community</strong></td><td>All organisms living in one area.</td></tr>
+      <tr><td><strong>Ecosystem</strong></td><td>All organisms in an area PLUS the abiotic factors they interact with.</td></tr>
+      <tr><td><strong>Abiotic factors</strong></td><td>Non-living components: temperature, water, sunlight, wind, rocks, soil.</td></tr>
+      <tr><td><strong>Biotic factors</strong></td><td>Living things an organism interacts with: predators, prey, parasites.</td></tr>
+      <tr><td><strong>Biome</strong></td><td>A very large region of many ecosystems, classified by climate.</td></tr>
+      <tr><td><strong>Biosphere</strong></td><td>The global ecosystem — all life on Earth and its environment.</td></tr>
+      <tr><td><strong>Niche</strong></td><td>An organism's full ecological role — what it eats and everything it needs.</td></tr>
+    </table>
+    <p><strong>Ecological levels (small → large):</strong> Organism → Population → Community → Ecosystem → Biome → Biosphere.</p>
+  </div></details>
+
+  <details class="sec"><summary>2 · Populations &amp; growth — try the simulation</summary><div class="sec-body">
+    <p>Population <strong>size</strong> is set by four variables: <strong>births (natality)</strong>, <strong>deaths (mortality)</strong>, <strong>immigration</strong>, and <strong>emigration</strong>. <strong>Density</strong> = size ÷ area. <strong>Dispersion</strong> patterns: clumped, uniform, random.</p>
+    <ul>
+      <li><strong>Exponential growth</strong> — no limiting factor; population grows faster and faster → a <strong>J-shaped curve</strong> (e.g. bacteria in a lab).</li>
+      <li><strong>Logistic growth</strong> — limiting factors present; growth slows near the environment's <span class="key">carrying capacity (K)</span> → an <strong>S-shaped curve</strong>.</li>
+    </ul>
+    <p>Set the growth rate and carrying capacity, then switch between the two models:</p>
+    <div class="sim" id="sim">
+      <div id="canvas-holder"></div>
+      <div class="sim-controls">
+        <div class="ctrl"><label>Growth rate — <span id="r-lbl">0.10</span></label><input type="range" id="rate" min="1" max="30" value="10" /></div>
+        <div class="ctrl"><label>Carrying capacity (K)</label><input type="range" id="cap" min="20" max="95" value="70" /></div>
+        <div class="sim-btns"><button class="b primary" id="model">Logistic (S-curve)</button><button class="b" id="reset">↺ Restart</button></div>
+      </div>
+    </div>
+    <p><strong>Limiting factors:</strong> <em>density-dependent</em> (rise with density — competition, disease, predation, waste toxins) and <em>density-independent</em> (unrelated to density — earthquakes, storms, fire, drought).</p>
+  </div></details>
+
+  <details class="sec"><summary>3 · Species interactions</summary><div class="sec-body">
+    <h3>Symbiosis (long-term relationships)</h3>
+    <table class="cmp">
+      <tr><th>Type</th><th>Effect</th><th>Example</th></tr>
+      <tr><td>Mutualism</td><td>+ / +</td><td>E. coli &amp; human</td></tr>
+      <tr><td>Commensalism</td><td>+ / 0</td><td>Remora fish &amp; shark</td></tr>
+      <tr><td>Parasitism</td><td>+ / –</td><td>Parasite &amp; host</td></tr>
+    </table>
+    <p><strong>Predation</strong> — one organism eats another (short-term). Predator adaptations: fast, strong, canines, front-facing eyes. Prey adaptations: fast, camouflage, lateral eyes, mimicry.</p>
+    <p><strong>Competition</strong> — sharing a niche; <em>intraspecific</em> (same species) or <em>interspecific</em> (different). <span class="key">Competitive exclusion</span>: two species can't occupy the exact same niche indefinitely — the better competitor wins. <strong>Gause</strong> showed <em>P. aurelia</em> outcompeted <em>P. caudatum</em>.</p>
+    <p><strong>Survivorship curves:</strong> Type I (K-selected, most survive to old age), Type II (constant death rate), Type III (r-selected, most die young).</p>
+  </div></details>
+
+  <details class="sec"><summary>4 · Energy transfer &amp; food chains</summary><div class="sec-body">
+    <p><strong>Producers (autotrophs)</strong> make their own food: <em>photoautotrophs</em> (light — plants, algae) and <em>chemoautotrophs</em> (oxidizing chemicals — vent bacteria using H₂S). <strong>Consumers (heterotrophs)</strong> eat others. <strong>Decomposers</strong>: <em>detritivores</em> (eat &amp; digest dead matter internally — worms, insects) and <em>saprotrophs</em> (secrete enzymes, absorb nutrients — bacteria, fungi).</p>
+    <ul>
+      <li>Every food chain starts with a <strong>producer</strong>; chains rarely exceed <strong>4–5 trophic levels</strong>.</li>
+      <li>As trophic level rises, <strong>energy and biomass decrease</strong>.</li>
+      <li>A <strong>food web</strong> is many interconnected food chains ("who eats whom").</li>
+    </ul>
+    <div class="callout"><strong>The 10% rule:</strong> Producers (100%) → 1st consumer (10%) → 2nd (1%) → 3rd (0.1%) → 4th (0.01%). Only ~10% of energy passes to the next level.</div>
+    <p><strong>Biological magnification:</strong> a non-degradable substance (e.g. <strong>DDT</strong>) becomes more concentrated at each higher trophic level, reaching toxic levels in top consumers.</p>
+  </div></details>
+
+  <details class="sec"><summary>5 · Biogeochemical cycles</summary><div class="sec-body">
+    <p>Cycles recycle elements between organisms and the environment (matter is conserved).</p>
+    <ul>
+      <li><strong>Water cycle</strong> — powered by the Sun: evaporation + transpiration up; precipitation down.</li>
+      <li><strong>Carbon cycle</strong> — CO₂ <em>in</em> via respiration, combustion, decay; CO₂ <em>out</em> via photosynthesis. Excess from fossil fuels → greenhouse effect.</li>
+      <li><strong>Nitrogen cycle</strong> — N₂ is 78% of air but unusable directly; converted by bacteria.</li>
+      <li><strong>Phosphorus cycle</strong> — in DNA/RNA and phospholipids; from calcium phosphate in rock; <strong>no gas phase</strong>.</li>
+    </ul>
+  </div></details>
+
+  <details class="sec"><summary>6 · Biomes</summary><div class="sec-body">
+    <p>Biomes are large regions classified by <strong>climate</strong> (rainfall &amp; temperature). Going up in altitude ≈ going toward the poles in latitude. Equator → poles: Tropical Rainforest → Desert → Grasslands → Shrubs → Temperate Deciduous Forest → Taiga → Tundra.</p>
+    <ul>
+      <li><strong>Marine</strong> — largest biome (70% of Earth); most stable temperature; provides most food &amp; oxygen.</li>
+      <li><strong>Freshwater / Estuary</strong> — estuaries (fresh meets salt) are among the most productive ecosystems.</li>
+      <li><strong>Tundra</strong> — permafrost, very cold, low diversity, "frozen desert".</li>
+      <li><strong>Taiga</strong> — largest terrestrial biome; conifers.</li>
+      <li><strong>Tropical rainforest</strong> — only 4% of Earth but greatest diversity; poor soil.</li>
+      <li><strong>Grasslands</strong> — low rainfall; supply the most human food (prairies &amp; savanna).</li>
+      <li><strong>Desert</strong> — extreme dryness &amp; temperature swings; mostly nocturnal animals.</li>
+    </ul>
+  </div></details>
+
+  <details class="sec"><summary>7 · Human effects on the biosphere</summary><div class="sec-body">
+    <ul>
+      <li><strong>Eutrophication</strong> — nutrient runoff (N, P) → algal blooms → die-off → decomposers use up oxygen → fish die → lake fills in.</li>
+      <li><strong>Acid rain</strong> — SO₂/NO₂ from fossil fuels form acids; rain pH &lt; 5.6; harms aquatic life and stone monuments.</li>
+      <li><strong>Global warming</strong> — CO₂, CH₄, water vapour trap infrared (greenhouse effect) → melting ice, rising seas.</li>
+      <li><strong>Ozone depletion</strong> — CFCs damage the ozone layer → more UV → more skin cancer.</li>
+      <li><strong>Toxins</strong> — carcinogens (cause cancer) and teratogens (cause birth defects) accumulate in fatty tissue.</li>
+      <li><strong>Biological control</strong> — managing pests without heavy chemicals: crop rotation, natural predators, plant toxins, sterilising male insects with radiation.</li>
+    </ul>
+  </div></details>
+
+  <h2 style="margin:2rem 0 .3rem">Check your understanding</h2>
+  <div id="quiz"></div>
+  <div id="score"></div>
+
+  <h2 style="margin:2rem 0 .3rem">Glossary</h2>
+  <input class="gloss-search" id="gloss-search" placeholder="Search terms…" />
+  <div id="glossary"></div>
+</div>
+
+<script>
+/* ---------- MicroSim: population growth (exponential vs logistic) ---------- */
+(function(){
+  var logistic=true,W,H=300,t=0,pop=2,hist=[];
+  var rateEl=document.getElementById('rate'),capEl=document.getElementById('cap');
+  function reset(){t=0;pop=2;hist=[];}
+  var sketch=function(s){
+    s.setup=function(){var h=document.getElementById('canvas-holder');W=h.clientWidth||700;var c=s.createCanvas(W,H);c.parent('canvas-holder');c.elt.style.display='block';reset();};
+    s.windowResized=function(){var h=document.getElementById('canvas-holder');W=h.clientWidth||700;s.resizeCanvas(W,H);};
+    var acc=0;
+    s.draw=function(){
+      s.background(255);
+      var pad=34,gw=W-pad-14,gh=H-pad-18,gx=pad,gy=10;
+      var K=parseInt(capEl.value,10),r=parseInt(rateEl.value,10)/100;
+      // axes
+      s.stroke(225,205,224);s.strokeWeight(1);s.line(gx,gy,gx,gy+gh);s.line(gx,gy+gh,gx+gw,gy+gh);
+      s.noStroke();s.fill(138,106,136);s.textSize(10);s.text('population',gx-28,gy+8);s.text('time →',gx+gw-34,gy+gh+14);
+      // carrying capacity line (logistic only)
+      if(logistic){var ky=gy+gh-(K/100)*gh;s.stroke(217,67,78);s.strokeWeight(1);s.drawingContext.setLineDash([4,4]);s.line(gx,ky,gx+gw,ky);s.drawingContext.setLineDash([]);s.noStroke();s.fill(217,67,78);s.textSize(9);s.text('K',gx+gw-8,ky-3);}
+      // advance model
+      if(acc++>2){acc=0;
+        if(logistic)pop=pop+r*pop*(1-pop/K); else pop=pop*(1+r*0.35);
+        if(pop>200)pop=200; hist.push(pop); if(hist.length> (gw)) hist.shift(); t++;
+      }
+      // draw curve
+      s.stroke(160,80,159);s.strokeWeight(2.5);s.noFill();s.beginShape();
+      for(var i=0;i<hist.length;i++){var x=gx+(hist.length<2?0:(i/(hist.length-1))*gw);var y=gy+gh-Math.min(hist[i],100)/100*gh;s.vertex(x,y);}
+      s.endShape();
+      s.noStroke();s.fill(59,26,58);s.textSize(11);s.text((logistic?'Logistic — approaches K':'Exponential — J-curve, unbounded'),gx+6,gy+14);
+    };
+  };
+  new p5(sketch);
+  document.getElementById('model').addEventListener('click',function(){logistic=!logistic;this.textContent=logistic?'Logistic (S-curve)':'Exponential (J-curve)';this.classList.toggle('primary',true);reset();});
+  document.getElementById('reset').addEventListener('click',reset);
+  function lbl(){document.getElementById('r-lbl').textContent=(parseInt(rateEl.value,10)/100).toFixed(2);}
+  rateEl.addEventListener('input',function(){lbl();reset();});capEl.addEventListener('input',reset);lbl();
+})();
+
+/* ---------- Quiz ---------- */
+(function(){
+  var QS=[
+    {q:'A population growing with unlimited resources produces a:',opts:['S-shaped curve','J-shaped curve','Flat line','Bell curve'],a:1,ex:'Exponential growth (no limiting factor) gives a J-shaped curve.'},
+    {q:'The maximum number of individuals an environment can support is the:',opts:['Density','Carrying capacity','Biomass','Niche'],a:1,ex:'Carrying capacity (K) — logistic growth levels off there, forming the S-curve.'},
+    {q:'Competition, disease, and predation are examples of:',opts:['Density-independent factors','Abiotic factors','Density-dependent factors','Biomes'],a:2,ex:'They intensify as population density rises → density-dependent limiting factors.'},
+    {q:'Roughly how much energy passes from one trophic level to the next?',opts:['1%','10%','50%','90%'],a:1,ex:'The 10% rule: only ~10% of energy transfers up; the rest is lost (mostly as heat).'},
+    {q:'Remora fish riding a shark (fish benefits, shark unaffected) is:',opts:['Mutualism','Parasitism','Commensalism','Predation'],a:2,ex:'One benefits, the other is unaffected (+/0) = commensalism.'},
+    {q:'Two species cannot share the exact same niche indefinitely. This is:',opts:['Competitive exclusion','Mutualism','Succession','Biomagnification'],a:0,ex:'Competitive exclusion — Gause showed P. aurelia drove out P. caudatum.'},
+    {q:'DDT becoming more concentrated in top predators is:',opts:['Eutrophication','Biological magnification','The 10% rule','Chemotaxis'],a:1,ex:'Biological magnification — a non-degradable toxin concentrates up the food chain.'},
+    {q:'Which biome covers ~70% of Earth and supplies most of its oxygen?',opts:['Tropical rainforest','Tundra','Marine','Taiga'],a:2,ex:'The marine biome — largest of all, with the most stable temperature.'}
+  ];
+  var quiz=document.getElementById('quiz'),answered=0,correct=0;
+  QS.forEach(function(item,qi){
+    var box=document.createElement('div');box.className='q';
+    var h=document.createElement('div');h.className='qtext';h.textContent=(qi+1)+'. '+item.q;box.appendChild(h);
+    item.opts.forEach(function(opt,oi){
+      var b=document.createElement('button');b.className='opt';b.textContent=opt;
+      b.addEventListener('click',function(){
+        if(box.dataset.done)return;box.dataset.done='1';answered++;
+        var btns=box.querySelectorAll('.opt');btns.forEach(function(x){x.disabled=true;});
+        btns[item.a].classList.add('correct');if(oi===item.a){correct++;}else{b.classList.add('wrong');}
+        box.querySelector('.explain').classList.add('show');
+        if(answered===QS.length)document.getElementById('score').textContent='You scored '+correct+' / '+QS.length+(correct===QS.length?' — perfect! 🎉':'. Review the explanations, then try the full PDF test bank.');
+      });
+      box.appendChild(b);
+    });
+    var ex=document.createElement('div');ex.className='explain';ex.innerHTML='<strong>Why:</strong> '+item.ex;box.appendChild(ex);
+    quiz.appendChild(box);
+  });
+})();
+
+/* ---------- Glossary ---------- */
+(function(){
+  var TERMS=[
+    ['Population','Individuals of one species in one area that can interbreed.'],
+    ['Community','All the organisms living in one area.'],
+    ['Ecosystem','All organisms in an area plus the abiotic factors they interact with.'],
+    ['Abiotic factors','Non-living components: temperature, water, sunlight, wind, soil.'],
+    ['Biotic factors','Living things an organism interacts with (predators, prey, parasites).'],
+    ['Biome','A large region of many ecosystems, classified by climate.'],
+    ['Biosphere','The global ecosystem — all life on Earth and its environment.'],
+    ['Niche','An organism’s full ecological role — what it eats and needs.'],
+    ['Population density','Population size divided by area or volume.'],
+    ['Dispersion','The spatial pattern of individuals: clumped, uniform, or random.'],
+    ['Exponential growth','Unlimited-resource growth producing a J-shaped curve.'],
+    ['Logistic growth','Growth that slows near carrying capacity, forming an S-shaped curve.'],
+    ['Carrying capacity (K)','The maximum population an environment can support.'],
+    ['Density-dependent factor','A limiting factor that intensifies as density rises (competition, disease, predation).'],
+    ['Density-independent factor','A limiting factor unrelated to density (fire, storm, drought).'],
+    ['Predation','One organism eating another (a short-term relationship).'],
+    ['Mutualism','Symbiosis benefiting both partners (+/+).'],
+    ['Commensalism','Symbiosis where one benefits and the other is unaffected (+/0).'],
+    ['Parasitism','Symbiosis where one benefits at the other’s expense (+/–).'],
+    ['Competitive exclusion','Two species cannot occupy the exact same niche indefinitely.'],
+    ['Survivorship curve','A graph of how many individuals survive over their lifespan (Type I/II/III).'],
+    ['Autotroph','A producer that makes its own food (photo- or chemo-).'],
+    ['Heterotroph','A consumer that eats other organisms for energy.'],
+    ['Detritivore','A decomposer that ingests and digests dead matter internally (worms, insects).'],
+    ['Saprotroph','A decomposer that secretes enzymes and absorbs nutrients (bacteria, fungi).'],
+    ['Trophic level','A feeding position in a food chain (producer, 1st consumer, etc.).'],
+    ['10% rule','Only ~10% of energy passes from one trophic level to the next.'],
+    ['Food web','An interconnected network of many food chains.'],
+    ['Biological magnification','A non-degradable toxin concentrating up the food chain (e.g. DDT).'],
+    ['Ecological succession','The gradual replacement of one community by another over time.'],
+    ['Eutrophication','Nutrient runoff causing algal blooms, oxygen depletion, and fish death.'],
+    ['Greenhouse effect','Gases (CO₂, CH₄, water vapour) trapping infrared radiation, warming Earth.'],
+    ['Biological control','Managing pests without heavy chemicals (predators, crop rotation, sterile insects).']
+  ];
+  var host=document.getElementById('glossary');
+  function render(filter){
+    host.innerHTML='';filter=(filter||'').toLowerCase();var shown=0;
+    TERMS.forEach(function(t){
+      if(filter&&t[0].toLowerCase().indexOf(filter)<0&&t[1].toLowerCase().indexOf(filter)<0)return;
+      shown++;var d=document.createElement('details');d.className='g';d.innerHTML='<summary>'+t[0]+'</summary><p>'+t[1]+'</p>';host.appendChild(d);
+    });
+    if(!shown)host.innerHTML='<p style="color:var(--muted);font-size:.88rem">No terms match.</p>';
+  }
+  render('');
+  document.getElementById('gloss-search').addEventListener('input',function(){render(this.value);});
+})();
+</script>
+</body>
+</html>

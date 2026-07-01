@@ -45,6 +45,14 @@
       "title": "Chapter 1 · Module 2: Animal Behavior",
       "lessons": [
         {
+          "id": "ch1-m2-interactive",
+          "type": "interactive",
+          "title": "Interactive Lesson — Simulation + Quiz",
+          "description": "Explore taxis & learning live, then check your understanding.",
+          "url": "/textbook/animal-behavior.html",
+          "text": ""
+        },
+        {
           "id": "ch1-m2-notes",
           "type": "text",
           "title": "Lesson & Revision Notes",
@@ -74,6 +82,14 @@
       "id": "ch1-m3",
       "title": "Chapter 1 · Module 3: Ecology",
       "lessons": [
+        {
+          "id": "ch1-m3-interactive",
+          "type": "interactive",
+          "title": "Interactive Lesson — Simulation + Quiz",
+          "description": "Explore population growth live, then check your understanding.",
+          "url": "/textbook/ecology.html",
+          "text": ""
+        },
         {
           "id": "ch1-m3-notes",
           "type": "text",
