@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Revision Test · Gcourses</title>
+<style>
+  :root{--purple:#a0509f;--lavender:#dab5d5;--blush:#f3e7f3;--deep:#3b1a3a;--muted:#8a6a88;--line:rgba(218,181,213,.45);--ok:#22a745;--bad:#d9434e;--cream:#fbf7fb}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--deep);background:var(--cream);line-height:1.6}
+  .wrap{max-width:820px;margin:0 auto;padding:1.4rem 1.1rem 5rem}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--purple);background:var(--blush);border-radius:100px;padding:.2rem .7rem}
+  h1{font-size:1.6rem;margin:.5rem 0 .2rem}
+  .sub{color:var(--muted);font-size:.92rem;margin:0 0 1rem}
+  .bar{position:sticky;top:0;z-index:5;background:rgba(251,247,251,.95);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line);margin-bottom:1rem}
+  .timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--purple)}
+  .prog{font-size:.8rem;color:var(--muted)}
+  .q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin:.8rem 0}
+  .q .qh{font-weight:600;margin-bottom:.6rem}
+  .q .qn{color:var(--purple);margin-right:.35rem}
+  label.opt{display:flex;gap:.6rem;align-items:flex-start;font-size:.92rem;margin:.3rem 0;padding:.55rem .75rem;border:1.5px solid var(--line);border-radius:10px;background:var(--cream);cursor:pointer;transition:.12s}
+  label.opt:hover{border-color:var(--lavender)}
+  label.opt input{margin-top:.2rem;accent-color:var(--purple)}
+  label.opt.correct{border-color:var(--ok);background:rgba(34,167,69,.1)}
+  label.opt.wrong{border-color:var(--bad);background:rgba(217,67,78,.08)}
+  .exp{margin-top:.5rem;font-size:.83rem;color:var(--muted);display:none}
+  .exp.show{display:block}
+  .btn{font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;border-radius:100px;padding:.7rem 1.6rem;border:none;background:var(--purple);color:#fff;transition:.15s}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:#fff;color:var(--purple);border:1.5px solid var(--lavender)}
+  .actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem}
+  .result{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.3rem;margin:1rem 0;text-align:center;box-shadow:0 12px 40px rgba(59,26,58,.1)}
+  .result .big{font-size:2.4rem;font-weight:800;color:var(--purple)}
+  .result .pct{font-size:.95rem;color:var(--muted)}
+  .flag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:100px;padding:.15rem .6rem;margin-left:.4rem}
+  .flag.c{color:#197a34;background:rgba(34,167,69,.12)}
+  .flag.w{color:#a82d36;background:rgba(217,67,78,.1)}
+  .flag.u{color:var(--muted);background:rgba(138,106,136,.12)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <span class="prog" id="prog">0 / 0 answered</span>
+    <span class="timer" id="timer">00:00</span>
+  </div>
+  <span class="tag" id="tag">Revision Test</span>
+  <h1 id="title">Test</h1>
+  <p class="sub" id="sub">Answer every question, then submit to see your score, the correct answers, and explanations. Timed — work at exam pace.</p>
+  <div id="result"></div>
+  <form id="quiz"></form>
+  <div class="actions">
+    <button class="btn" id="submit" type="button">Submit test</button>
+    <button class="btn ghost" id="retry" type="button" style="display:none">Retry</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ---- shared option sets ---- */
+  var O={
+    ecoTerms:['community','population','species','ecotype','detritivore'],
+    chain:['Herbivore','Producer','Primary consumer','Secondary consumer','Decomposer'],
+    biomes:['Tropical rain forest','Taiga','Temperate grasslands','Marine','Tundra'],
+    symb:['Mutualism','Parasitism','Commensalism','None of the above','A, B, and C'],
+    bact:['Nitrogen-fixing bacteria','Denitrifying bacteria','Nitrifying bacteria'],
+    ppl:['Niko Tinbergen','Karl von Frisch','B. F. Skinner','Konrad Lorenz','Ivan Pavlov'],
+    l5:['Imprinting','Classical conditioning','Fixed action pattern','Altruism','Operant conditioning'],
+    l5b:['Reasoning/insight','Imprinting','Classical conditioning','Habituation','Instinct'],
+    fap5:['Fixed action pattern','Habituation','Classical conditioning','Imprinting','Operant conditioning']
+  };
+  function q(text,opts,a,ex){return {q:text,o:opts,a:a,ex:ex};}
+
+  var TESTS={
+   'evolution':{title:'Evolution — Revision Test',qs:[
+     q('Evolution is best defined as a change over time in a population’s:',['Allele (gene) frequencies','Individual body sizes','Habitat','Number of chromosomes'],0,'Evolution is a change in allele frequencies in a population over time.'),
+     q('Which of these never evolves?',['A population','A gene pool','An individual','A species'],2,'Individuals never evolve — only populations do.'),
+     q('Archaeopteryx, showing traits of both dinosaurs and birds, is a:',['Vestigial structure','Transitional fossil','Analogous structure','Living fossil'],1,'A transitional fossil bridges two groups — here dinosaurs and modern birds.'),
+     q('A whale’s flipper and a human arm share bone structure but do different jobs. They are:',['Analogous','Vestigial','Homologous','Convergent'],2,'Same structure, different function → homologous → divergent evolution from a common ancestor.'),
+     q('A bird’s wing and an insect’s wing do the same job but are built differently. They are:',['Homologous','Analogous','Vestigial','Transitional'],1,'Same function, different structure → analogous → convergent evolution.'),
+     q('The human appendix and coccyx are examples of:',['Homologous structures','Analogous structures','Vestigial structures','Transitional fossils'],2,'Reduced, function-lost remnants of ancestral structures = vestigial.'),
+     q('Comparing the cytochrome c sequence across species is evidence from:',['Biogeography','Comparative embryology','Molecular biology','The fossil record'],2,'Comparing protein/DNA sequences (like cytochrome c) is molecular evidence.'),
+     q('The mechanism Darwin proposed for evolution is:',['Use and disuse','Natural selection','Inheritance of acquired traits','Genetic drift'],1,'Darwin proposed natural selection; Lamarck proposed inheritance of acquired traits.'),
+     q('After pollution darkened the trees, dark peppered moths increased. This is:',['Stabilizing selection','Directional selection','Disruptive selection','Artificial selection'],1,'One extreme (dark) is favoured, shifting the curve → directional selection.'),
+     q('Selection that favours the average phenotype and removes extremes is:',['Directional','Disruptive','Stabilizing','Sexual'],2,'Stabilizing selection narrows variation around the mean.'),
+     q('A flood wipes out most of a population by chance, reducing variation. This is the:',['Founder effect','Bottleneck effect','Gene flow','Adaptive radiation'],1,'A disaster slashing population size and variation = the bottleneck effect (genetic drift).'),
+     q('Two populations separated by a mountain range gradually become separate species:',['Temporal isolation','Behavioral isolation','Geographic isolation','Polyploidy'],2,'A physical barrier driving speciation = geographic isolation.'),
+     q('The Miller–Urey experiment demonstrated that:',['Life arises from decaying meat','Organic molecules can form under early-Earth conditions','Mitochondria were once bacteria','Tail length is inherited'],1,'They produced organic molecules from CH₄/NH₃/H₂O/H₂ with energy — supporting Oparin–Haldane.'),
+     q('According to Hardy–Weinberg, allele frequencies stay constant only when there is:',['Strong natural selection','A small population','No selection, drift, mutation, gene flow, and random mating','Frequent migration'],2,'All six conditions must hold (large, isolated, random mating, no mutation/drift/selection) for no evolution.')
+   ]},
+   'animal-behavior':{title:'Animal Behavior — Revision Test',qs:[
+     q('This scientist is known for extensive study on imprinting:',O.ppl,3,'Konrad Lorenz — famous for imprinting in geese.'),
+     q('An example of a fixed action pattern is:',['A person shutting their ears at lightning','Ducklings following their mother','A turtle stops retreating after taps','Stickleback fish attack only red-bellied males','Training dogs with treats'],3,'Stickleback attacking a red belly is an FAP triggered by a sign stimulus.'),
+     q('Training a dog to sit using rewards refers to:',['Operant conditioning','Classical conditioning','Imprinting','Fixed action pattern','Habituation'],0,'Behaviour shaped by reinforcement = operant conditioning.'),
+     q('Geese hatchlings follow the first thing they see. This is:',['Imprinting','Classical conditioning','Fixed action pattern','Altruism','Operant conditioning'],0,'Rapid learning during a critical period = imprinting.'),
+     q('Birds stop flying off as harmless cars keep passing. This is:',['Classical conditioning','Operant conditioning','Imprinting','Habituation','Insight learning'],3,'Ceasing to respond to a repeated harmless stimulus = habituation.'),
+     q('Young birds follow the first moving object they see. This is:',['Classical conditioning','Operant conditioning','Imprinting','Insight learning','Habituation'],2,'Classic imprinting.'),
+     q('Learning during a critical early period that cannot be reversed is:',['Habituation','Operant conditioning','Trial and error','Imprinting','Classical conditioning'],3,'Lorenz described this irreversible critical-period learning as imprinting.'),
+     q('Geese following the first thing they see (choose the term):',O.l5,0,'Imprinting.'),
+     q('Innate, highly stereotyped behavior continued to completion no matter how useless:',O.l5,2,'Fixed action pattern.'),
+     q('Trial-and-error learning (choose the term):',O.l5,4,'Operant conditioning.'),
+     q('A simple learning involving loss of sensitivity to unimportant stimuli:',['Reasoning/insight','Imprinting','Classical conditioning','Habituation','Instinct'],3,'Habituation.'),
+     q('Geese recognize a ticking clock as “mother” if exposed during a critical period:',O.l5b,1,'Imprinting.'),
+     q('Fish learn to approach when a tap sounds after tap+food pairing:',O.l5b,2,'Associating a neutral stimulus with food = classical conditioning.'),
+     q('Described the waggle dance in honeybees:',O.ppl,1,'Karl von Frisch.'),
+     q('Studied imprinting:',O.ppl,3,'Konrad Lorenz.'),
+     q('Trained dogs to salivate at the sound of a bell:',O.ppl,4,'Ivan Pavlov.'),
+     q('Associated with classical conditioning:',O.ppl,4,'Ivan Pavlov.'),
+     q('Taught rats to depress a lever to release food:',O.ppl,2,'B. F. Skinner (operant conditioning).'),
+     q('Baby geese followed him everywhere:',O.ppl,3,'Konrad Lorenz.'),
+     q('Explained the fixed action pattern:',O.ppl,0,'Niko Tinbergen.'),
+     q('Innate, highly stereotyped behavior that must continue until completed:',O.fap5,0,'Fixed action pattern.'),
+     q('Trial-and-error learning shaped by reward/punishment:',O.fap5,4,'Operant conditioning.'),
+     q('A sequence of behaviors that is unchangeable and carried to completion once initiated:',O.fap5,0,'Fixed action pattern.'),
+     q('An amoeba stops reacting to a repeated harmless light. This is:',O.fap5,1,'Habituation.'),
+     q('The way dogs are trained with rewards:',O.fap5,4,'Operant conditioning.'),
+     q('A sophisticated process where responses are modified by experience is called:',['Fixed action pattern','Habituation','Imprinting','Classical conditioning','Learning'],4,'Modification of behaviour through experience = learning.'),
+     q('A behavior that reduces one’s own fitness but increases the family’s fitness:',['Altruism','Agonistic behavior','Territoriality','Cooperation','Imprinting'],0,'Altruism (explained by kin selection).'),
+     q('Giving a puppy a treat each time it waits at the curb trains it via:',['Operant conditioning','Classical conditioning','Imprinting','Fixed action pattern','Habituation'],0,'Positive reinforcement = operant conditioning.'),
+     q('Irreversible learning during a sensitive early-life period is:',['Habituation','Operant conditioning','Trial and error','Imprinting','Classical conditioning'],3,'Imprinting.'),
+     q('“The lamb was sure to go” wherever Mary went. The lamb’s behavior is:',['Habituation','Imprinting','Operant conditioning','Classical conditioning','Fixed action pattern'],1,'The lamb imprinted on Mary.'),
+     q('Fixed action patterns are initiated by external cues called:',['Fixed action patterns','Sign stimuli','Agonistic behavior','Dominance hierarchies','Sensitive periods'],1,'Sign stimuli trigger FAPs.'),
+     q('Animals that help other animals are expected to be:',['Stronger than others','Related to the animals they help','Male','Female','Disabled'],1,'Altruism usually targets relatives (kin selection / inclusive fitness).'),
+     q('An animal that sacrifices itself for its relatives is exhibiting:',['Operant conditioning','Kin selection','Classical conditioning','Imprinting','Habituation'],1,'Kin selection.'),
+     q('A slow weevil with the same markings as a hard-to-catch fly is an example of:',['The founder principle','Allopatric speciation','Adaptive radiation','Directional selection','Mimicry'],4,'A harmless species copying a dangerous one = mimicry.')
+   ]},
+   'ecology':{title:'Ecology — Revision Test',qs:[
+     q('All the organisms of one species living in one area are a(n):',O.ecoTerms,1,'Population — same species, same area.'),
+     q('All the organisms living in one area are a(n):',O.ecoTerms,0,'Community — all species in an area.'),
+     q('Converts solar energy to chemical bond energy:',O.chain,1,'Producer — via photosynthesis.'),
+     q('Has the greatest mass in any food chain:',O.chain,1,'Producer — the base has the greatest biomass.'),
+     q('Fungi are an example of this:',O.chain,4,'Decomposer.'),
+     q('Contains the most pesticides of any organism on the list:',O.chain,3,'Secondary consumer — biomagnification concentrates toxins higher up.'),
+     q('A primary consumer is also this:',O.chain,0,'Herbivore.'),
+     q('Has the least biomass in a food chain:',O.chain,3,'Secondary consumer — higher trophic levels have less biomass.'),
+     q('All are correct about the food chain EXCEPT:',['Bacteria and fungi recycle nutrients','Producers are at the bottom of any food chain','Energy is lost at each trophic level','Food chains rarely exceed 4–5 levels','Pesticides concentrate at the producer level because producers have the largest mass'],4,'Pesticides concentrate at HIGHER trophic levels (biomagnification), not at producers.'),
+     q('Called the permafrost:',O.biomes,4,'Tundra.'),
+     q('Large mammals (bear/elk) and conifer forests:',O.biomes,1,'Taiga.'),
+     q('Smallest number of species:',O.biomes,4,'Tundra.'),
+     q('Covers <4% of land but produces ~20% of Earth’s food:',O.biomes,2,'Temperate grasslands.'),
+     q('The largest biome:',O.biomes,3,'Marine — oceans cover most of Earth.'),
+     q('Most diversity of species:',O.biomes,0,'Tropical rain forest.'),
+     q('Rapidly decreasing due to human interaction:',O.biomes,0,'Tropical rain forest (deforestation).'),
+     q('The most stable biome:',O.biomes,3,'Marine — water changes temperature slowly.'),
+     q('Provides most of Earth’s oxygen:',O.biomes,3,'Marine — phytoplankton produce most oxygen.'),
+     q('Epiphytes are:',['A desert climax community','Photosynthetic plants that grow on trees for support','Grassland vegetation','Decomposers in the taiga','Tundra animals'],1,'Epiphytes grow on trees for support while photosynthesizing.'),
+     q('Eutrophication refers to:',['Ozone depletion','Global warming','A lake absorbing too many nutrients','Invasive species damage','One species outcompeting another'],2,'Excess nutrients cause algal blooms and oxygen depletion in a lake.'),
+     q('Both organisms benefit:',O.symb,0,'Mutualism (+/+).'),
+     q('One benefits; the other is unaffected:',O.symb,2,'Commensalism (+/0).'),
+     q('An example of symbiosis:',O.symb,4,'Mutualism, parasitism, and commensalism are all symbiosis → A, B, and C.'),
+     q('An example of Batesian mimicry:',O.symb,3,'Mimicry is protective resemblance, not symbiosis → none of the above.'),
+     q('The result of the action of decomposers is:',['Decrease in ammonia','Increase in transpiration','Nitrogen fixation','Decrease in oxygen','Increase in oxygen'],4,'Decomposers recycle nutrients back to the ecosystem.'),
+     q('These live in the roots of legumes:',O.bact,0,'Nitrogen-fixing bacteria (root nodules).'),
+     q('Convert the ammonium ion into nitrates:',O.bact,2,'Nitrifying bacteria.'),
+     q('Convert nitrates into free nitrogen in the atmosphere:',O.bact,1,'Denitrifying bacteria.'),
+     q('Convert free atmospheric nitrogen into the ammonium ion:',O.bact,0,'Nitrogen-fixing bacteria.'),
+     q('Correct order of biomes from the equator to the North Pole:',['Tropical rain forest → desert → temperate forest → taiga → tundra','Tundra → taiga → temperate deciduous → desert → tropical rain forest','Desert → taiga → tundra → temperate deciduous → tropical rain forest','Tundra → temperate deciduous → taiga → desert → tropical rain forest','Desert → tropical rain forest → temperate deciduous → taiga → tundra'],0,'Equator → pole: tropical rain forest → desert → temperate → taiga → tundra.')
+   ]}
+  };
+
+  function param(n){var m=new RegExp('[?&]'+n+'=([^&]+)').exec(location.search);return m?decodeURIComponent(m[1]):'';}
+  var key=param('t')||'evolution'; if(!TESTS[key])key='evolution';
+  var T=TESTS[key], qs=T.qs, graded=false, startTime=Date.now();
+  document.getElementById('title').textContent=T.title;
+  document.getElementById('tag').textContent='Revision · '+qs.length+' questions';
+
+  var form=document.getElementById('quiz');
+  qs.forEach(function(item,qi){
+    var box=document.createElement('div');box.className='q';box.id='q'+qi;
+    var h=document.createElement('div');h.className='qh';h.innerHTML='<span class="qn">'+(qi+1)+'.</span>'+item.q;box.appendChild(h);
+    item.o.forEach(function(opt,oi){
+      var lab=document.createElement('label');lab.className='opt';
+      var inp=document.createElement('input');inp.type='radio';inp.name='q'+qi;inp.value=oi;
+      inp.addEventListener('change',updateProg);
+      lab.appendChild(inp);lab.appendChild(document.createTextNode(opt));box.appendChild(lab);
+    });
+    var ex=document.createElement('div');ex.className='exp';ex.innerHTML='<strong>Why:</strong> '+item.ex;box.appendChild(ex);
+    form.appendChild(box);
+  });
+
+  function answeredCount(){var n=0;qs.forEach(function(_,qi){if(form.querySelector('input[name="q'+qi+'"]:checked'))n++;});return n;}
+  function updateProg(){document.getElementById('prog').textContent=answeredCount()+' / '+qs.length+' answered';}
+  updateProg();
+
+  var timerEl=document.getElementById('timer');
+  var timer=setInterval(function(){
+    var s=Math.floor((Date.now()-startTime)/1000);
+    timerEl.textContent=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+(s%60)).slice(-2);
+  },1000);
+
+  document.getElementById('submit').addEventListener('click',function(){
+    if(graded)return;
+    var miss=answeredCount()<qs.length;
+    if(miss && !confirm((qs.length-answeredCount())+' question(s) unanswered. Submit anyway?'))return;
+    graded=true;clearInterval(timer);
+    var correct=0;
+    qs.forEach(function(item,qi){
+      var box=document.getElementById('q'+qi);
+      var chosen=form.querySelector('input[name="q'+qi+'"]:checked');
+      var ci=chosen?parseInt(chosen.value,10):-1;
+      var labels=box.querySelectorAll('label.opt');
+      labels.forEach(function(l){l.querySelector('input').disabled=true;});
+      labels[item.a].classList.add('correct');
+      if(ci===item.a){correct++;}
+      else if(ci>=0){labels[ci].classList.add('wrong');}
+      var flag=document.createElement('span');
+      flag.className='flag '+(ci===item.a?'c':ci<0?'u':'w');
+      flag.textContent=ci===item.a?'Correct':ci<0?'Skipped':'Incorrect';
+      box.querySelector('.qh').appendChild(flag);
+      box.querySelector('.exp').classList.add('show');
+    });
+    var pct=Math.round(correct/qs.length*100);
+    var secs=Math.floor((Date.now()-startTime)/1000);
+    var mm=('0'+Math.floor(secs/60)).slice(-2)+':'+('0'+(secs%60)).slice(-2);
+    var res=document.getElementById('result');
+    res.innerHTML='<div class="result"><div class="big">'+correct+' / '+qs.length+'</div>'+
+      '<div class="pct">'+pct+'%  ·  time '+mm+(pct>=80?'  ·  strong pass 🎉':pct>=60?'  ·  keep pushing':'  ·  review and retry')+'</div></div>';
+    document.getElementById('submit').style.display='none';
+    document.getElementById('retry').style.display='inline-block';
+    res.scrollIntoView({behavior:'smooth'});
+  });
+  document.getElementById('retry').addEventListener('click',function(){location.reload();});
+})();
+</script>
+</body>
+</html>
