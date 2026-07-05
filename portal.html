@@ -1304,7 +1304,7 @@
         head.innerHTML='<span class="chev">▾</span><span class="mtitle">'+(locked?'🔒 ':'')+esc(m.title||'Untitled module')+'</span><span class="mring" style="--pct:'+mpct+'%" title="'+mdone+' of '+mls.length+' done"><i>'+(mfull?'✓':mdone+'/'+mls.length)+'</i></span><span class="mstate" style="flex-basis:100%;margin:.35rem 0 0 1.55rem">'+stateChip(mSt)+'</span>';
         head.addEventListener('click',function(){mod.classList.toggle('collapsed');}); mod.appendChild(head);
         var ll=el('div','lessons');
-        (m.lessons||[]).forEach(function(l){var it=el('div','lesson'+(isDone(l.id)?' done':'')+(state.current===l.id?' active':''));it.innerHTML='<span class="tick">✓</span><span class="ltype">'+esc(typeLabel(l.type))+'</span><span class="ltitle">'+esc(l.title||'Untitled')+'</span>';it.addEventListener('click',function(){
+        (m.lessons||[]).forEach(function(l){var it=el('div','lesson'+(isDone(l.id)?' done':'')+(state.current===l.id?' active':''));it.innerHTML='<span class="tick">✓</span><span class="ltitle">'+esc(cleanTitle(l.title))+'</span>';it.addEventListener('click',function(){
           if(locked){ if(mode==='strict'){toast('Finish the earlier modules to unlock this one.');return;} toast('Tip: completing earlier modules first gives you the smoothest path.'); }
           openLesson(l.id);
         });ll.appendChild(it);});
@@ -1315,6 +1315,8 @@
     });
   }
   function typeLabel(t){return ({video:'Video',pdf:'PDF',text:'Notes',link:'Link',interactive:'Interactive'})[t]||'Notes';}
+  /* Drop a redundant trailing type tag from a lesson title, e.g. "… (PDF)". */
+  function cleanTitle(t){return String(t||'Untitled').replace(/\s*\((?:pdf|video|notes?|link|interactive)\)\s*$/i,'').trim()||'Untitled';}
   function findLesson(lid){var f=null;chapters().forEach(function(ch){(ch.modules||[]).forEach(function(m){(m.lessons||[]).forEach(function(l){if(l.id===lid)f={l:l,m:m,ch:ch};});});});return f;}
   function openLesson(lid){
     var hit=findLesson(lid); if(!hit)return; state.current=lid; var l=hit.l,m=hit.m,ch=hit.ch,v=$('#viewer'),body='';
@@ -1323,7 +1325,7 @@
     else if(l.type==='link'){body='<div class="filebar"><a class="btn" href="'+esc(l.url)+'" target="_blank" rel="noopener">Open resource ↗</a></div>';}
     else if(l.type==='interactive'){body=l.url?'<iframe class="simframe" src="'+esc(l.url)+'" allow="fullscreen"></iframe><div class="filebar"><a class="btn ghost sm" href="'+esc(l.url)+'" target="_blank" rel="noopener">Open full screen ↗</a></div>':'<p class="hint">No interactive page attached yet.</p>';}
     var notes=l.text?'<div class="richtext">'+renderText(l.text)+'</div>':'';var done=isDone(l.id);
-    v.innerHTML='<div class="crumb">'+(ch&&ch.title?esc(ch.title)+' › ':'')+esc(m.title||'')+'</div><h2>'+esc(l.title||'Untitled')+'</h2>'+(l.description?'<p class="ldesc">'+esc(l.description)+'</p>':'')+body+notes+'<div class="lesson-actions"><button class="btn'+(done?' ghost':'')+'" id="mark-done">'+(done?'✓ Completed — undo':'Mark as complete')+'</button>'+navBtns(lid)+'</div>';
+    v.innerHTML='<div class="crumb">'+(ch&&ch.title?esc(ch.title)+' › ':'')+esc(m.title||'')+'</div><h2>'+esc(cleanTitle(l.title))+'</h2>'+(l.description?'<p class="ldesc">'+esc(l.description)+'</p>':'')+body+notes+'<div class="lesson-actions"><button class="btn'+(done?' ghost':'')+'" id="mark-done">'+(done?'✓ Completed — undo':'Mark as complete')+'</button>'+navBtns(lid)+'</div>';
     $('#mark-done').addEventListener('click',function(){var was=isDone(l.id);setDone(l.id,!was);if(!was)onLessonComplete(m);openLesson(l.id);renderSidebar();});
     var pv=$('#prev-l'),nx=$('#next-l');if(pv)pv.addEventListener('click',function(){openLesson(pv.dataset.id);});if(nx)nx.addEventListener('click',function(){openLesson(nx.dataset.id);});
     renderSidebar(); $('.main').scrollTop=0;
