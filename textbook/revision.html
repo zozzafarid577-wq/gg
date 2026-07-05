@@ -54,6 +54,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>try{var t=localStorage.getItem('gc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="stylesheet" href="/gc-tokens.css" />
+  <link rel="stylesheet" href="/gc-annotate.css" />
 </head>
 <body>
 <div class="wrap">
@@ -367,5 +368,7 @@
 })();
 </script>
   <script defer src="/gc-theme.js"></script>
+  <script defer src="/gc-annotate.js"></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){try{var q=new URLSearchParams(location.search);if(!q.get("explain")&&window.GCAnnotate)GCAnnotate.mount({surfaceId:"test:"+(q.get("t")||"revision")});}catch(e){}});</script>
 </body>
 </html>

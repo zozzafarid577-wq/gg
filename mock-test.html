@@ -215,6 +215,7 @@
   <link rel="stylesheet" href="/gc-experience.css" />
   <script>try{var t=localStorage.getItem('gc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="stylesheet" href="/gc-tokens.css" />
+  <link rel="stylesheet" href="/gc-annotate.css" />
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -714,5 +715,7 @@ $('retake-btn').addEventListener('click', () => {
 </script>
 <script src="/gc-experience.js" defer></script>
   <script defer src="/gc-theme.js"></script>
+  <script defer src="/gc-annotate.js"></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){try{if(window.GCAnnotate)GCAnnotate.mount({surfaceId:"mock-test"});}catch(e){}});</script>
 </body>
 </html>
