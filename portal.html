@@ -73,6 +73,36 @@
     /* home / course grid */
     .home-h{font-family:'Lato',serif;font-size:1.7rem;font-weight:600;color:var(--deep);margin-bottom:.2rem}
     .home-sub{color:var(--muted);font-size:.9rem;margin-bottom:1.4rem}
+    /* ---- student dashboard (command center) ---- */
+    #dashboard{margin-bottom:1.6rem} #dashboard:empty{display:none}
+    .dash-hero{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:linear-gradient(135deg,var(--purple),var(--mid));color:#fff;border-radius:20px;padding:1.2rem 1.3rem;box-shadow:0 14px 40px rgba(160,80,159,.24)}
+    :root[data-theme="dark"] .dash-hero{color:#f6eef7}
+    .dash-hero .dh-txt{min-width:0}
+    .dash-hero .dh-k{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+    .dash-hero .dh-t{font-family:'Lato',serif;font-size:1.3rem;font-weight:600;margin-top:.15rem}
+    .dash-hero .dh-sub{font-size:.82rem;opacity:.92;margin-top:.15rem}
+    .dash-hero .dh-go{margin-left:auto;background:#fff;color:var(--purple);border:none;border-radius:100px;padding:.65rem 1.3rem;font:700 .85rem/1 'Montserrat',sans-serif;cursor:pointer;white-space:nowrap}
+    .dash-hero .dh-go:hover{background:var(--blush)}
+    .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:.7rem;margin-top:.9rem}
+    .stat{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:.85rem .95rem}
+    .stat .s-n{font-size:1.45rem;font-weight:700;color:var(--deep);font-variant-numeric:tabular-nums;line-height:1}
+    .stat .s-l{font-size:.7rem;color:var(--muted);margin-top:.35rem;text-transform:uppercase;letter-spacing:.05em}
+    .dbar{margin-top:.7rem}
+    .dbar .db-top{display:flex;justify-content:space-between;gap:.6rem;font-size:.82rem;margin-bottom:.3rem}
+    .dbar .db-top b{color:var(--deep);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .dbar .db-top span{color:var(--muted);flex:none;font-variant-numeric:tabular-nums}
+    .dbar .db-track{height:8px;background:var(--blush);border:1px solid var(--line);border-radius:100px;overflow:hidden}
+    .dbar .db-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--lavender));border-radius:100px;transition:width .5s}
+    .dash-cols{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.9rem}
+    @media(max-width:560px){.dash-cols{grid-template-columns:1fr}}
+    .dcard{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:.95rem 1.05rem}
+    .dcard h4{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--purple);margin-bottom:.5rem}
+    .dcard .empty-mini{font-size:.82rem;color:var(--muted)}
+    .drow{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.32rem 0;font-size:.86rem;color:var(--text);border-bottom:1px dashed var(--line)}
+    .drow:last-child{border-bottom:none}
+    .drow .pct{font-weight:700;font-variant-numeric:tabular-nums;flex:none}
+    .drow .pct.good{color:var(--ok)} .drow .pct.bad{color:var(--err)}
+    .dsec-h{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:1.3rem 0 .3rem}
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
     .ccard{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:1.2rem;cursor:pointer;transition:.18s;box-shadow:0 4px 18px rgba(160,80,159,.05)}
     .ccard:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(160,80,159,.13);border-color:var(--lavender)}
@@ -288,6 +318,7 @@
   <div id="home" class="wrap">
     <h1 class="home-h" id="home-h">Your courses</h1>
     <p class="home-sub" id="home-sub"></p>
+    <div id="dashboard"></div>
     <div class="grid" id="course-grid"></div>
   </div>
 
@@ -1101,12 +1132,12 @@
       state.isAdmin=!!(p.data&&p.data.is_admin);
       var jobs=[ sb.from('courses').select('*').order('sort',{ascending:true}).order('id',{ascending:true}) ];
       if(state.isAdmin){ jobs.push(sb.from('profiles').select('email,is_admin')); jobs.push(sb.from('enrollments').select('*')); }
-      else { jobs.push(sb.from('enrollments').select('*')); }
+      else { jobs.push(sb.from('enrollments').select('*')); jobs.push(sb.from('test_results').select('test_key,percent,total,taken_at').eq('user_id',state.user.id)); }
       return Promise.all(jobs).then(function(r){
         state.coursesError=r[0].error||null;
         state.courses=(r[0].data)||[];
         if(state.isAdmin){ state.students=(r[1].data)||[]; state.enrollments=(r[2].data)||[]; }
-        else { state.enrollments=(r[1].data)||[]; }
+        else { state.enrollments=(r[1].data)||[]; state.testScores=buildScores(r[2]&&r[2].data); }
       });
     });
   }
@@ -1161,10 +1192,56 @@
   function only(showId){ ['home','course','manage'].forEach(function(v){ $('#'+v).style.display=(v===showId?(v==='home'?'block':'block'):'none'); }); }
 
   /* ---------- HOME (course list) ---------- */
+  /* ---------- STUDENT DASHBOARD (command center) ---------- */
+  function buildScores(rows){var o={};(rows||[]).forEach(function(r){var k=r.test_key;if(!k)return;var e=o[k]||{best:0,count:0,last:null};var p=+r.percent||0;if(p>e.best)e.best=p;e.count++;if(!e.last||(r.taken_at>e.last))e.last=r.taken_at;o[k]=e;});return o;}
+  function labelize(k){return String(k||'').replace(/^ch\d+-m\d+-/i,'').replace(/[-_]+/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}).trim()||'Test';}
+  function courseStats(c){var L=0,D=0,M=0,MD=0;toChapters(c&&c.data).forEach(function(ch){(ch.modules||[]).forEach(function(m){M++;var ls=(m.lessons||[]);var d=ls.filter(function(l){return isDone(l.id);}).length;L+=ls.length;D+=d;if(ls.length&&d===ls.length)MD++;});});return {lessons:L,done:D,mods:M,mDone:MD,pct:L?Math.round(D/L*100):0,incomplete:L-D};}
+  function courseLessons(c){var o=[];toChapters(c&&c.data).forEach(function(ch){(ch.modules||[]).forEach(function(m){(m.lessons||[]).forEach(function(l){o.push(l);});});});return o;}
+  function nextLessonOf(c){var a=courseLessons(c);for(var i=0;i<a.length;i++)if(!isDone(a[i].id))return a[i];return a[0];}
+  function fmtTime(min){if(min<=0)return '—';if(min<60)return min+'m';var h=Math.floor(min/60),m=min%60;return h+'h'+(m?(' '+m+'m'):'');}
+  function cap(s){return String(s||'').charAt(0).toUpperCase()+String(s||'').slice(1);}
+  function statTile(n,l){return '<div class="stat"><div class="s-n">'+n+'</div><div class="s-l">'+l+'</div></div>';}
+  function dRow(name,val,cls){return '<div class="drow"><span>'+esc(name)+'</span><span class="pct '+(cls||'')+'">'+val+'</span></div>';}
+  function fallbackStrong(){var names=[];state.courses.forEach(function(c){toChapters(c.data).forEach(function(ch){(ch.modules||[]).forEach(function(m){var ls=(m.lessons||[]);if(ls.length&&ls.every(function(l){return isDone(l.id);}))names.push(m.title);});});});
+    if(!names.length)return '<div class="empty-mini">Complete a module to see your strengths here.</div>';
+    return names.slice(0,4).map(function(n){return dRow(n,'✓','good');}).join('');}
+  function fallbackWeak(primary){var names=[];toChapters(primary&&primary.data).forEach(function(ch){(ch.modules||[]).forEach(function(m){var ls=(m.lessons||[]);var d=ls.filter(function(l){return isDone(l.id);}).length;if(m.review===true||(ls.length&&d<ls.length))names.push(m.title);});});
+    if(!names.length)return '<div class="empty-mini">Nothing flagged — you’re on track.</div>';
+    return names.slice(0,4).map(function(n){return dRow(n,'·','bad');}).join('');}
+  function renderDashboard(){
+    var host=$('#dashboard'); if(!host)return; host.innerHTML='';
+    if(state.isAdmin||!state.courses.length)return;               /* students only */
+    var totL=0,totD=0,totM=0,totMD=0,primary=null;
+    state.courses.forEach(function(c){var s=courseStats(c);totL+=s.lessons;totD+=s.done;totM+=s.mods;totMD+=s.mDone;if(!primary&&s.incomplete>0)primary=c;});
+    if(!primary)primary=state.courses[0];
+    var pct=totL?Math.round(totD/totL*100):0, incomplete=totL-totD;
+    var streak=currentStreak(), best=(getGame().best||0), nx=nextLessonOf(primary);
+    var name=cap((myEmail().split('@')[0]||'there').replace(/[._]+/g,' '));
+    var hero='<div class="dash-hero"><div class="dh-txt"><div class="dh-k">'+(totD?'Welcome back':'Welcome')+'</div>'+
+      '<div class="dh-t">'+esc(name)+'</div><div class="dh-sub">'+
+      (incomplete>0?('Continue '+esc(primary.title||'your course')+(nx?(' — '+esc(nx.title||'next lesson')):'')):'You’re all caught up — great work! 🎉')+
+      '</div></div>'+(incomplete>0?'<button class="dh-go" id="dash-continue">Continue learning →</button>':'')+'</div>';
+    var stats='<div class="stat-grid">'+statTile(pct+'%','Overall progress')+statTile(totMD+'/'+totM,'Modules done')+
+      statTile((streak||0)+(streak?' 🔥':''),'Day streak'+(best?(' · best '+best):''))+statTile(fmtTime(incomplete*10),'Est. time left')+'</div>';
+    var bars='<div class="dsec-h">Your courses</div>';
+    state.courses.forEach(function(c){var s=courseStats(c);bars+='<div class="dbar"><div class="db-top"><b>'+esc(c.title||'Course')+'</b><span>'+s.pct+'% · '+s.done+'/'+s.lessons+' lessons</span></div><div class="db-track"><div class="db-fill" style="width:'+s.pct+'%"></div></div></div>';});
+    var sc=Object.keys(state.testScores||{}).map(function(k){return {k:k,p:state.testScores[k].best};});
+    sc.sort(function(a,b){return b.p-a.p;});
+    var strong=sc.filter(function(x){return x.p>=75;}).slice(0,4);
+    var weak=sc.filter(function(x){return x.p<75;}).sort(function(a,b){return a.p-b.p;}).slice(0,4);
+    var cols='<div class="dash-cols"><div class="dcard"><h4>💪 Your strengths</h4>'+
+      (strong.length?strong.map(function(x){return dRow(labelize(x.k),Math.round(x.p)+'%','good');}).join(''):fallbackStrong())+'</div>'+
+      '<div class="dcard"><h4>🎯 Focus next</h4>'+
+      (weak.length?weak.map(function(x){return dRow(labelize(x.k),Math.round(x.p)+'%','bad');}).join(''):fallbackWeak(primary))+'</div></div>';
+    host.innerHTML=hero+stats+bars+cols;
+    var cb=$('#dash-continue'); if(cb)cb.addEventListener('click',function(){openCourse(primary);});
+  }
+
   function showHome(){
     document.body.classList.remove('editing'); state.course=null; state.curriculum=null;
     only('home');
     $('#home-h').textContent = state.isAdmin?'All courses':'Your courses';
+    renderDashboard();
     var g=$('#course-grid'); g.innerHTML='';
     if(!state.courses.length){
       $('#home-sub').textContent='';
