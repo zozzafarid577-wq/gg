@@ -19,11 +19,15 @@ All scripts are idempotent (safe to re-run).
 3. **`supabase-seed-questions.sql`** — loads **all 16 module question banks
    (567 verified questions)** for Chapters 1–7. Answers come from the book's own
    answer keys plus the answer-keyed "248 questions" bank.
-4. **`supabase-study-course-lessons.sql`** — adds the interactive lesson + timed
-   test into every module of the main **Full Course**.
-5. **`supabase-revision-course-v2.sql`** — builds the **Revision (Tests)** course:
-   16 timed tests grouped into 7 chapters.
-6. *(optional)* **`supabase-seed-questions-REVIEW.sql`** — 20 diagram-dependent
+4. **`supabase-basics-course.sql`** — builds the **Full Course**: 19 modules, each
+   laid out as *Revision Notes → Real Test PDF → Walkthrough Video*. Idempotent and
+   order-independent (creates the course row if missing, then fills it).
+5. **`supabase-revision-course-v2.sql`** — builds the **Revision** course:
+   9 real ACT Biology exam papers, one viewable PDF per test (upload each via
+   admin ▸ upload).
+6. **`supabase-cleanup-courses.sql`** — removes any leftover/duplicate courses,
+   keeping only the two above (**Full Course** + **Revision**). Run this last.
+7. *(optional)* **`supabase-seed-questions-REVIEW.sql`** — 20 diagram-dependent
    questions whose options are meaningless without the missing figure (e.g.
    "label part 1/2/3"). Kept out of the graded tests. Only load these if you
    re-attach the figures / rewrite the options.
