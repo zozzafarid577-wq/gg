@@ -115,6 +115,27 @@
   }
 }
 
+/* ---- 3b. Learning-journey state chip (reusable component) -----------------
+   One vocabulary for chapter/module progress, shared by the course sidebar
+   and the dashboard: Locked · Available · In progress · Completed · Needs review.
+   Uses color-mix so a single rule themes correctly in light and dark. -------*/
+.gc-state{
+  display:inline-flex; align-items:center; gap:.35rem; white-space:nowrap; line-height:1;
+  font-size:.64rem; font-weight:700; letter-spacing:.02em;
+  padding:.22rem .5rem .22rem .42rem; border-radius:100px; border:1px solid transparent;
+}
+.gc-state .gc-dot{ width:7px; height:7px; border-radius:50%; flex:none; }
+.gc-state.s-locked   { background:color-mix(in srgb,var(--muted) 14%,transparent); color:var(--muted); border-color:var(--line); }
+.gc-state.s-available{ background:color-mix(in srgb,var(--purple) 10%,transparent); color:var(--purple); border-color:color-mix(in srgb,var(--purple) 28%,transparent); }
+.gc-state.s-progress { background:color-mix(in srgb,var(--purple) 16%,transparent); color:var(--purple); border-color:color-mix(in srgb,var(--purple) 44%,transparent); }
+.gc-state.s-completed{ background:color-mix(in srgb,var(--ok) 15%,transparent);    color:var(--ok);     border-color:color-mix(in srgb,var(--ok) 38%,transparent); }
+.gc-state.s-review   { background:color-mix(in srgb,var(--err) 14%,transparent);   color:var(--err);    border-color:color-mix(in srgb,var(--err) 38%,transparent); }
+.gc-state.s-locked   .gc-dot{ background:var(--muted); }
+.gc-state.s-available .gc-dot{ background:var(--purple); box-shadow:0 0 0 3px color-mix(in srgb,var(--purple) 20%,transparent); }
+.gc-state.s-progress .gc-dot{ background:var(--purple); }
+.gc-state.s-completed .gc-dot{ background:var(--ok); }
+.gc-state.s-review   .gc-dot{ background:var(--err); }
+
 /* ---- 4. Floating theme toggle (auto-injected by gc-theme.js) ------------- */
 .gc-theme-toggle{
   position:fixed;top:14px;right:14px;z-index:var(--gc-z-toast);
