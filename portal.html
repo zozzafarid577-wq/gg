@@ -305,7 +305,6 @@
       <aside class="side">
         <h1 id="course-title"></h1>
         <p class="intro" id="course-intro"></p>
-        <div id="game-panel" class="game-panel"></div>
         <div class="progress-wrap"><div class="progress-bar"><span id="progress-fill"></span></div><div class="progress-label" id="progress-label"></div></div>
         <div id="module-list"></div>
       </aside>
@@ -1012,23 +1011,8 @@
     })();
   }
   function onLessonComplete(module){
-    /* called right after setDone(true); totalXp() already includes this lesson */
-    var prevLevel=levelInfo(Math.max(0,totalXp()-XP_PER)).level;
-    bumpStreak();
-    var xp=totalXp(),li=levelInfo(xp),comp=countCompletions();
-    var ctx={done:doneCount(),level:li.level,streak:currentStreak(),today:todayCount(),modulesDone:comp.modulesDone,coursesDone:comp.coursesDone};
-    var gb=getGame();gb.badges=gb.badges||{};var fresh=[];
-    BADGES.forEach(function(b){if(!gb.badges[b.id]&&b.test(ctx)){gb.badges[b.id]=Date.now();fresh.push(b);}});
-    saveGame(gb);
-    var queue=[];
-    if(li.level>prevLevel)queue.push({ic:'⭐',kicker:'Level up!',title:'Level '+li.level+' · '+esc(li.title),sub:"You're now at "+xp+' XP. Keep the momentum going!'});
-    var modLs=(module&&module.lessons)||[],modFull=modLs.length&&modLs.every(function(l){return isDone(l.id);});
-    var courseFull=allLessons().length&&allLessons().every(function(l){return isDone(l.id);});
-    if(courseFull)queue.push({ic:'🏆',kicker:'Course complete!',title:'You finished the course!',sub:'Every single lesson done — outstanding work.'});
-    else if(modFull)queue.push({ic:'🧩',kicker:'Module complete!',title:esc((module&&module.title)||'Module')+' done!',sub:"Nice — that whole module is checked off."});
-    fresh.forEach(function(b){queue.push({ic:b.ic,kicker:'Badge unlocked',title:esc(b.name),sub:b.desc});});
-    toast('+'+XP_PER+' XP'+(ctx.streak>1?' · '+ctx.streak+'-day streak 🔥':''));
-    if(queue.length)showCelebrations(queue);
+    /* gamification removed — keep the portal simple. Just a quiet confirmation. */
+    toast('Marked complete ✓');
   }
   function renderText(raw){return String(raw||'').split(/\n{2,}/).map(function(b){var h=esc(b).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*]+)\*/g,'$1<em>$2</em>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g,'<br>');return '<p>'+h+'</p>';}).join('');}
   function embedSrc(url){url=String(url||'').trim();var yt=url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/))([\w-]{6,})/);if(yt)return {type:'iframe',src:'https://www.youtube.com/embed/'+yt[1]};var vm=url.match(/vimeo\.com\/(?:video\/)?(\d+)/);if(vm)return {type:'iframe',src:'https://player.vimeo.com/video/'+vm[1]};var gd=url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);if(gd)return {type:'iframe',src:'https://drive.google.com/file/d/'+gd[1]+'/preview'};var lm=url.match(/loom\.com\/share\/([\w-]+)/);if(lm)return {type:'iframe',src:'https://www.loom.com/embed/'+lm[1]};if(/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url))return {type:'video',src:url};return {type:'iframe',src:url};}
