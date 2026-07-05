@@ -1095,7 +1095,8 @@
     return 'available';
   }
   var STATE_LABEL={locked:'Locked',available:'Available',progress:'In progress',completed:'Completed',review:'Needs review'};
-  function stateChip(s){return '<span class="gc-state s-'+s+'"><span class="gc-dot"></span>'+(STATE_LABEL[s]||'')+'</span>';}
+  /* Only surface the states that need attention; 'available'/'progress' stay quiet. */
+  function stateChip(s){if(s==='progress'||s==='available')return '';return '<span class="gc-state s-'+s+'"><span class="gc-dot"></span>'+(STATE_LABEL[s]||'')+'</span>';}
   function firstIncompleteLesson(){var a=allLessons();for(var i=0;i<a.length;i++)if(!isDone(a[i].id))return a[i];return a[0];}
   function myEmail(){return (state.user&&state.user.email||'').toLowerCase();}
 
@@ -1287,7 +1288,7 @@
       var cstates=cmods.map(function(m,i){return moduleStateAt(m,flatBase+i);});
       var chSt=chapterStateFrom(cstates);
       var chHasActive=cmods.some(function(m){return (m.lessons||[]).some(function(l){return l.id===state.current;});});
-      var chFull=chl&&chd===chl, chCollapsed=!chHasActive;
+      var chFull=chl&&chd===chl, chCollapsed=true;   /* all chapters start collapsed */
       var chHead=el('div','chapter-head');
       chHead.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:.4rem;cursor:pointer;user-select:none;font-family:Montserrat,sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--purple);padding:.6rem .25rem;margin-top:.5rem;border-bottom:1px solid var(--line)';
       chHead.innerHTML='<span style="display:flex;align-items:center;gap:.35rem;min-width:0"><span class="ch-chev" style="display:inline-block;transition:transform .2s;'+(chCollapsed?'transform:rotate(-90deg);':'')+'">▾</span> <span style="overflow:hidden;text-overflow:ellipsis">'+esc(ch.title||'Chapter')+'</span></span><span style="display:flex;align-items:center;gap:.4rem;flex:none">'+stateChip(chSt)+'<span style="opacity:.6;font-variant-numeric:tabular-nums">'+chd+'/'+chl+'</span></span>';
@@ -1298,10 +1299,11 @@
         var mSt=cstates[mi], locked=(mSt==='locked');
         var mls=(m.lessons||[]),mdone=mls.filter(function(l){return isDone(l.id);}).length,mpct=mls.length?Math.round(mdone/mls.length*100):0,mfull=mls.length&&mdone===mls.length;
         var modActive=mls.some(function(l){return l.id===state.current;});
-        var mod=el('div','module'+(mfull?' complete':'')+(modActive?'':' collapsed')),head=el('div','module-head');
+        var mod=el('div','module'+(mfull?' complete':'')+' collapsed'),head=el('div','module-head');   /* start collapsed until opened */
         if(locked)mod.style.opacity='.72';
         head.style.flexWrap='wrap';
-        head.innerHTML='<span class="chev">▾</span><span class="mtitle">'+(locked?'🔒 ':'')+esc(m.title||'Untitled module')+'</span><span class="mring" style="--pct:'+mpct+'%" title="'+mdone+' of '+mls.length+' done"><i>'+(mfull?'✓':mdone+'/'+mls.length)+'</i></span><span class="mstate" style="flex-basis:100%;margin:.35rem 0 0 1.55rem">'+stateChip(mSt)+'</span>';
+        var mchip=stateChip(mSt);
+        head.innerHTML='<span class="chev">▾</span><span class="mtitle">'+(locked?'🔒 ':'')+esc(m.title||'Untitled module')+'</span><span class="mring" style="--pct:'+mpct+'%" title="'+mdone+' of '+mls.length+' done"><i>'+(mfull?'✓':mdone+'/'+mls.length)+'</i></span>'+(mchip?'<span class="mstate" style="flex-basis:100%;margin:.35rem 0 0 1.55rem">'+mchip+'</span>':'');
         head.addEventListener('click',function(){mod.classList.toggle('collapsed');}); mod.appendChild(head);
         var ll=el('div','lessons');
         (m.lessons||[]).forEach(function(l){var it=el('div','lesson'+(isDone(l.id)?' done':'')+(state.current===l.id?' active':''));it.innerHTML='<span class="tick">✓</span><span class="ltitle">'+esc(cleanTitle(l.title))+'</span>';it.addEventListener('click',function(){
