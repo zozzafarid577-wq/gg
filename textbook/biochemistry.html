@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Biochemistry &amp; Enzymes — Interactive Lesson · Gcourses</title>
+<style>
+  :root{
+    --purple:#a0509f; --lavender:#dab5d5; --blush:#f3e7f3; --deep:#3b1a3a;
+    --muted:#8a6a88; --line:rgba(218,181,213,.45); --ok:#22a745; --bad:#d9434e;
+    --cream:#fbf7fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--deep);
+    background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:1.6rem 1.2rem 4rem}
+  h1{font-size:1.85rem;font-weight:700;margin:.2rem 0 .3rem}
+  .lead{color:var(--muted);font-size:1rem;margin:0 0 1.4rem}
+  h2{font-size:1.25rem;margin:0;padding:0}
+  h3{font-size:1.02rem;margin:1.3rem 0 .4rem;color:var(--purple)}
+  p{margin:.5rem 0}
+  ul{margin:.4rem 0 .8rem;padding-left:1.2rem}
+  li{margin:.25rem 0}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--purple);background:var(--blush);border-radius:100px;padding:.2rem .7rem;margin-bottom:.7rem}
+  strong{color:var(--deep)}
+  .key{color:var(--purple);font-weight:600}
+  details.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:.8rem 0;
+    box-shadow:0 6px 22px rgba(59,26,58,.05);overflow:hidden}
+  details.sec>summary{cursor:pointer;list-style:none;padding:.95rem 1.15rem;font-size:1.1rem;font-weight:700;
+    display:flex;align-items:center;gap:.6rem;color:var(--deep)}
+  details.sec>summary::-webkit-details-marker{display:none}
+  details.sec>summary::before{content:'▸';color:var(--purple);font-size:.9rem;transition:transform .2s}
+  details.sec[open]>summary::before{transform:rotate(90deg)}
+  details.sec>summary:hover{background:var(--blush)}
+  .sec-body{padding:0 1.15rem 1.1rem}
+  .callout{background:var(--blush);border-left:3px solid var(--purple);border-radius:8px;padding:.6rem .9rem;margin:.8rem 0;font-size:.92rem}
+  .qa{background:var(--cream);border:1px dashed var(--lavender);border-radius:10px;padding:.7rem .9rem;margin:.7rem 0;font-size:.92rem}
+  table.cmp{width:100%;border-collapse:collapse;margin:.7rem 0;font-size:.88rem}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+  table.cmp th{background:var(--blush);color:var(--deep)}
+  .q{margin:1rem 0;padding:1rem 1.1rem;background:#fff;border:1px solid var(--line);border-radius:14px}
+  .q .qtext{font-weight:600;margin-bottom:.6rem}
+  .opt{display:block;width:100%;text-align:left;font:inherit;font-size:.9rem;margin:.35rem 0;padding:.6rem .8rem;
+    border:1.5px solid var(--line);border-radius:10px;background:var(--cream);cursor:pointer;transition:.12s}
+  .opt:hover{border-color:var(--lavender)}
+  .opt.correct{border-color:var(--ok);background:rgba(34,167,69,.1);color:#197a34}
+  .opt.wrong{border-color:var(--bad);background:rgba(217,67,78,.08);color:#a82d36}
+  .opt:disabled{cursor:default}
+  .explain{margin-top:.5rem;font-size:.83rem;color:var(--muted);display:none}
+  .explain.show{display:block}
+  #score{font-weight:700;color:var(--purple);margin-top:.8rem;font-size:.95rem}
+  .gloss-search{width:100%;padding:.6rem .8rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:.9rem;margin:.4rem 0 .8rem}
+  details.g{background:#fff;border:1px solid var(--line);border-radius:12px;margin:.4rem 0;padding:.1rem .9rem}
+  details.g summary{cursor:pointer;font-weight:600;padding:.55rem 0;color:var(--deep);list-style:none;font-size:.92rem}
+  details.g summary::-webkit-details-marker{display:none}
+  details.g summary::before{content:'+';color:var(--purple);font-weight:700;margin-right:.5rem}
+  details.g[open] summary::before{content:'–'}
+  details.g p{font-size:.86rem;color:var(--muted);margin:0 0 .65rem}
+  .test-btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--purple);color:#fff;text-decoration:none;
+    font-weight:600;font-size:.95rem;border-radius:100px;padding:.7rem 1.4rem;margin:.4rem 0 1rem}
+  .test-btn:hover{background:#8c4489}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">Chapter 3 · Module 1</span>
+  <h1>Biochemistry &amp; Enzymes</h1>
+  <p class="lead">The full module — the biological molecules of life (carbohydrates, lipids, proteins, nucleic acids, vitamins), water and pH, and how enzymes work. Read each section, test yourself, and use the glossary for fast revision. Sections are collapsible, so open them one at a time.</p>
+
+  <details class="sec" open><summary>1 · Organic vs inorganic molecules</summary><div class="sec-body">
+    <p><strong>Organic compounds</strong> contain carbon and hydrogen atoms linked by covalent bonds, and are made in the cells of living organisms. <strong>Inorganic molecules</strong> — such as water and minerals — existed even before life on Earth.</p>
+    <p>There are five classes of organic compounds:</p>
+    <ul>
+      <li>Carbohydrates</li>
+      <li>Lipids</li>
+      <li>Proteins</li>
+      <li>Nucleic acids</li>
+      <li>Vitamins</li>
+    </ul>
+    <div class="callout"><strong>Key idea:</strong> the defining feature of an organic compound is that it <strong>contains carbon</strong>. Carbon skeletons can vary greatly in arrangement (linear, cyclic or branched), which is why organic molecules are so diverse.</div>
+  </div></details>
+
+  <details class="sec"><summary>2 · Carbohydrates</summary><div class="sec-body">
+    <p><span class="key">Carbohydrates</span> are organic molecules made of carbon, hydrogen and oxygen, usually in the ratio (CH₂O)ₙ. They are the body's <strong>primary and fastest source of energy</strong>.</p>
+    <ul>
+      <li>They contain a minimum of 3 carbon atoms; their basic building blocks are sugar units.</li>
+      <li>Broken down (especially into glucose), they are used in cellular respiration to produce ATP.</li>
+      <li>Each gram releases about <strong>4 calories</strong> of energy.</li>
+    </ul>
+    <h3>Simple vs complex carbohydrates</h3>
+    <p><strong>Simple carbohydrates:</strong></p>
+    <ul>
+      <li><strong>Monosaccharides</strong> (single sugar units) — glucose, fructose, galactose. Small, easily absorbed and quickly raise blood-sugar levels. All monosaccharides are <span class="key">isomers</span> (same molecular formula, different structural formula).</li>
+      <li><strong>Disaccharides</strong> (two sugar units joined by a glycosidic bond) — sucrose (glucose + fructose), lactose (glucose + galactose), maltose (glucose + glucose). They must be broken into monosaccharides before absorption.</li>
+    </ul>
+    <p><strong>Complex carbohydrates:</strong></p>
+    <ul>
+      <li><strong>Polysaccharides</strong> — long chains of glucose. Examples: <strong>starch</strong> (plant storage form of glucose), <strong>glycogen</strong> (animal storage form, in liver and muscles), <strong>cellulose</strong> (structural component of plant cell walls; indigestible in humans, acts as fibre).</li>
+    </ul>
+  </div></details>
+
+  <details class="sec"><summary>3 · Types of carbohydrate (in detail)</summary><div class="sec-body">
+    <h3>Monosaccharides (CₙH₂ₙOₙ)</h3>
+    <p>The simplest sugars, classified by carbon number:</p>
+    <ul>
+      <li><strong>Trioses (C₃H₆O₃)</strong> — 3 carbons. Example: PGAL / G3P (glyceraldehyde-3-phosphate), the first sugar formed during photosynthesis.</li>
+      <li><strong>Pentoses (5 carbons)</strong> — ribulose bisphosphate (important in the light-independent reactions of photosynthesis); ribose (C₅H₁₀O₅, part of ATP and RNA); deoxyribose (C₅H₁₀O₄, part of DNA).</li>
+      <li><strong>Hexoses (C₆H₁₂O₆)</strong> — 6 carbons. Glucose (main cellular energy source), fructose (fruit sugar), galactose (milk sugar). These three are isomers — same formula, different structural arrangement.</li>
+    </ul>
+    <h3>Disaccharides (C₁₂H₂₂O₁₁)</h3>
+    <p>Formed from two monosaccharides joined by a <span class="key">dehydration</span> reaction (removal of water). The reverse — adding water to break the bond — is <span class="key">hydrolysis</span>, which occurs during digestion.</p>
+    <h3>Polysaccharides</h3>
+    <p>Large molecules formed from many glucose units joined by dehydration. The building block is glucose. Examples:</p>
+    <ul>
+      <li><strong>Cellulose</strong> — plant cell wall.</li>
+      <li><strong>Starch</strong> — how plants store carbohydrate.</li>
+      <li><strong>Chitin</strong> — arthropod exoskeletons and fungal cell walls.</li>
+      <li><strong>Glycogen</strong> — "animal starch", stored in human liver and skeletal muscle.</li>
+    </ul>
+    <p><strong>Oligosaccharides</strong> are short chains of 3–10 sugar units.</p>
+  </div></details>
+
+  <details class="sec"><summary>4 · Lipids</summary><div class="sec-body">
+    <p><span class="key">Lipids</span> are composed of carbon, hydrogen and oxygen (and sometimes phosphorus), containing much more hydrogen than oxygen. Each gram releases <strong>9 calories</strong> — a high-energy storage molecule. They are less dense than water.</p>
+    <p><strong>Types:</strong> triglycerides, phospholipids (main component of cell membranes), cholesterol, waxes (protect plant leaves), steroids (some hormones).</p>
+    <p>A <strong>triglyceride</strong> consists of 1 glycerol + 3 fatty acids (saturated or unsaturated). Triglycerides are <strong>not polymers</strong>. Lipids are broken down into fatty acids and glycerol by hydrolysis.</p>
+    <table class="cmp">
+      <tr><th>Fat type</th><th>Source &amp; state</th><th>Structure</th></tr>
+      <tr><td><strong>Saturated</strong></td><td>Animals; solid at room temperature; may cause heart disease (e.g. butter, cream)</td><td>No double bonds between carbons</td></tr>
+      <tr><td><strong>Unsaturated (oils)</strong></td><td>Plants; liquid at room temperature; healthier (e.g. olive oil)</td><td>One or more double bonds between carbons</td></tr>
+    </table>
+    <p><strong>Cholesterol</strong> is an important steroid in animal cells, used to make sex hormones (estrogen, progesterone, testosterone). Excess fat can lead to arteriosclerosis, raising the risk of heart attack.</p>
+    <h3>Functions of lipids</h3>
+    <ul>
+      <li>Energy storage</li>
+      <li>Cell-membrane structure (phospholipids)</li>
+      <li>Cushioning of organs</li>
+      <li>Heat insulation</li>
+      <li>Buoyancy in aquatic animals</li>
+      <li>Hormones (steroid sex hormones)</li>
+      <li>Water repellent (e.g. ear wax)</li>
+    </ul>
+  </div></details>
+
+  <details class="sec"><summary>5 · Proteins</summary><div class="sec-body">
+    <p><span class="key">Proteins</span> are made of carbon, hydrogen, oxygen and nitrogen. Each gram releases <strong>4 calories</strong>. They are polymers of <strong>amino acids</strong> joined by <strong>peptide bonds</strong> (polypeptides), synthesized in the <strong>ribosomes</strong>. They are broken down into amino acids by hydrolysis and formed by dehydration.</p>
+    <p>Every amino acid has an amino group, a carboxyl group, a hydrogen atom, and a variable <strong>R group</strong> (which differs among the 20 amino acids).</p>
+    <h3>Levels of protein structure</h3>
+    <ul>
+      <li><strong>Primary</strong> — the sequence of amino acids.</li>
+      <li><strong>Secondary</strong> — hydrogen bonding forms helices.</li>
+      <li><strong>Tertiary</strong> — the 3D shape formed by hydrogen bonds, ionic bonds and disulfide bonds. <strong>This level determines protein function.</strong> High temperature or extreme pH causes <span class="key">denaturation</span> (loss of shape and function).</li>
+      <li><strong>Quaternary</strong> — more than one polypeptide chain (e.g. hemoglobin).</li>
+    </ul>
+    <h3>Functions of proteins</h3>
+    <ul>
+      <li>Enzymes</li>
+      <li>Hormones</li>
+      <li>Muscle proteins (actin and myosin)</li>
+      <li>Structural proteins (keratin in hair and nails)</li>
+      <li>Antibodies</li>
+      <li>Hemoglobin (oxygen transport)</li>
+      <li>Membrane transport proteins</li>
+      <li>Growth and repair</li>
+    </ul>
+    <div class="callout"><strong>Remember:</strong> proteins are responsible for determining cell function.</div>
+  </div></details>
+
+  <details class="sec"><summary>6 · Nucleic acids (DNA, RNA, ATP)</summary><div class="sec-body">
+    <p><span class="key">Nucleic acids</span> are composed of carbon, hydrogen, oxygen, nitrogen and phosphorus. The three types are <strong>DNA, RNA and ATP</strong>. Each is built from repeating <strong>nucleotides</strong>, and a nucleotide = phosphate group + pentose sugar + nitrogenous base.</p>
+    <ul>
+      <li><strong>DNA</strong> is double-stranded; it carries the genetic material passed to offspring. Bases: adenine, thymine, cytosine, guanine.</li>
+      <li><strong>RNA</strong> is single-stranded. Bases: adenine, uracil, cytosine, guanine.</li>
+      <li><strong>ATP</strong> is a nucleotide made of adenine + a ribose sugar + <strong>three phosphate groups</strong> — the only nucleic acid with three phosphates.</li>
+    </ul>
+    <h3>Base pairing &amp; bonds</h3>
+    <ul>
+      <li><strong>A–T</strong> is held by 2 hydrogen bonds; <strong>G–C</strong> by 3 hydrogen bonds. (Bonds between paired bases across the strands are hydrogen bonds.)</li>
+      <li>The backbone is formed by phosphate–sugar bonds (<strong>phosphodiester bonds</strong>) — these are covalent, joining a base to the one beside it along a strand.</li>
+    </ul>
+    <div class="callout"><strong>ATP energy:</strong> the bond broken to release energy is between the <strong>2nd and 3rd phosphates</strong>. When ATP has only 2 phosphates it becomes <strong>ADP</strong>.</div>
+  </div></details>
+
+  <details class="sec"><summary>7 · Vitamins</summary><div class="sec-body">
+    <p><span class="key">Vitamins</span> are organic molecules needed in small amounts but essential for metabolism, where they act as <strong>coenzymes</strong>. They are not synthesized in the animal cell and must come from the diet; they are not digested but absorbed directly.</p>
+    <ul>
+      <li><strong>Water-soluble vitamins</strong> (dissolve in water) — not stored in the body, so must be taken daily. Examples: vitamins B and C.</li>
+      <li><strong>Fat-soluble vitamins</strong> (dissolve in fats) — stored in the liver and fat tissue, so need not be taken daily. Examples: vitamins A, D, E and K.</li>
+    </ul>
+  </div></details>
+
+  <details class="sec"><summary>8 · Chemical bonds &amp; isotopes</summary><div class="sec-body">
+    <h3>Intramolecular forces (strong bonds within a molecule)</h3>
+    <ul>
+      <li><strong>Ionic bond</strong> — one atom loses one or more electrons (becoming a positive ion) and another gains them (becoming a negative ion).</li>
+      <li><strong>Covalent bond</strong> — an attraction between two atoms that <em>share</em> one or more electrons.</li>
+    </ul>
+    <h3>Intermolecular forces (between different molecules)</h3>
+    <p>Weaker attractions such as hydrogen bonds and van der Waals forces.</p>
+    <h3>Subatomic particles</h3>
+    <ul>
+      <li>Positive: <strong>proton</strong></li>
+      <li>Negative: <strong>electron</strong></li>
+      <li>Neutral: <strong>neutron</strong></li>
+    </ul>
+    <h3>Isotopes</h3>
+    <p><span class="key">Isotopes</span> are atoms of the same element with the same number of protons but a different number of neutrons — so the same atomic number but different mass numbers.</p>
+  </div></details>
+
+  <details class="sec"><summary>9 · Water &amp; its properties</summary><div class="sec-body">
+    <p>A water molecule is <strong>polar</strong>: an oxygen atom with two hydrogen atoms attached at an angle by covalent bonds. Oxygen pulls the shared electrons toward itself (partial negative charge) while the hydrogens are partially positive. The bent shape gives one end a positive and the other a negative charge, making water a <strong>polar covalent molecule</strong>. Water molecules attract one another through <span class="key">hydrogen bonds</span>.</p>
+    <h3>Characteristics of water</h3>
+    <ul>
+      <li><strong>High specific heat</strong> — specific heat is the heat needed to raise 1 g of a substance by 1 °C. Water resists temperature change, giving marine organisms a stable environment and helping bodies keep a constant temperature.</li>
+      <li><strong>High adhesion and cohesion</strong> — <span class="key">adhesion</span> is clinging to another substance (attraction between a water molecule and a surface → capillary action); <span class="key">cohesion</span> is sticking to the same substance (attraction between water molecules → surface tension, letting insects walk on water). Together they let water rise from roots to leaves without energy.</li>
+      <li><strong>Ice is less dense than liquid water</strong> — water is densest at 4 °C; below that its volume increases, so ice floats. Lakes freeze on top first, insulating the water below and letting life survive.</li>
+      <li><strong>High heat of vaporization</strong> — much heat is needed to evaporate water, making it a good coolant (sweat evaporating cools the body).</li>
+      <li><strong>Universal (polar) solvent</strong> — its high polarity dissolves polar and ionic substances; non-polar substances do not dissolve in water.</li>
+    </ul>
+  </div></details>
+
+  <details class="sec"><summary>10 · pH &amp; buffers</summary><div class="sec-body">
+    <p><span class="key">pH</span> measures how acidic or basic a solution is, on a scale of 0–14:</p>
+    <ul>
+      <li><strong>7</strong> = neutral</li>
+      <li><strong>&lt; 7</strong> = acidic (more free H⁺ ions)</li>
+      <li><strong>&gt; 7</strong> = basic (more free OH⁻ / hydroxyl ions)</li>
+    </ul>
+    <div class="callout"><strong>Each pH unit is a 10× change</strong> in acid or base strength. A change of 2 units is 100×. (Example: pH 4 is 10× more acidic than pH 5; pH 2 is 100× more acidic than pH 4.)</div>
+    <h3>Buffers</h3>
+    <p><span class="key">Buffers</span> resist changes in pH when acids or bases are added. They consist of a <strong>weak acid + its salt</strong>, or a <strong>weak base + its salt</strong>. Example: the carbonic-acid buffer system in blood and intestines.</p>
+  </div></details>
+
+  <details class="sec"><summary>11 · Enzymes</summary><div class="sec-body">
+    <p><span class="key">Enzymes</span> are large proteins with a tertiary structure. They are <strong>biological catalysts</strong>: they speed up reactions by <strong>lowering the activation energy</strong> (the energy needed to begin a reaction — the input that changes bonds in the reactants and builds new bonds in the products).</p>
+    <ul>
+      <li>The <strong>substrate</strong> is the substance an enzyme works on (e.g. lipase works on lipids; maltase works on maltose).</li>
+      <li>Enzymes are <strong>reused</strong> after the reaction, not consumed.</li>
+      <li>They function with the help of <strong>cofactors</strong> (minerals) and <strong>coenzymes</strong> (vitamins).</li>
+      <li><span class="key">Denaturation</span> is the permanent, irreversible loss of enzyme function caused by destruction of the tertiary structure through high temperature or adverse pH.</li>
+    </ul>
+    <h3>The active site &amp; the induced-fit model</h3>
+    <p>The <strong>active site</strong> is the region of an enzyme where the substrate binds and undergoes reaction. Enzymes are highly specific — each active site fits a specific substrate. In the <span class="key">induced-fit model</span>, the enzyme alters its shape slightly so the substrate fits better. The older "lock and key" model was abandoned because it implied the enzyme never changes shape.</p>
+    <h3>Types of reaction enzymes catalyse</h3>
+    <ul>
+      <li><strong>Synthesis</strong> — combines simpler substances into a complex product (A + B → AB); done by dehydration.</li>
+      <li><strong>Decomposition</strong> — breaks a compound into simpler parts (AB → A + B); done by hydrolysis.</li>
+    </ul>
+  </div></details>
+
+  <details class="sec"><summary>12 · Factors affecting enzyme activity</summary><div class="sec-body">
+    <h3>pH</h3>
+    <p>Most enzymes work best at an optimum pH around 7 (e.g. salivary amylase). Others differ: <strong>pepsin</strong> in the stomach works best at pH 2 (acidic); <strong>trypsin</strong> in the small intestine works best at pH 8.5 (basic).</p>
+    <h3>Temperature</h3>
+    <ul>
+      <li>Lowering temperature below the optimum only <strong>deactivates or slows</strong> the enzyme (molecules move less); it can reactivate on returning to optimum.</li>
+      <li>Raising temperature speeds molecular movement and activates the enzyme up to the optimum; beyond that the enzyme <strong>denatures</strong> and never works again.</li>
+      <li>Human intracellular enzymes work at 37 °C.</li>
+    </ul>
+    <h3>Enzyme &amp; substrate concentration</h3>
+    <p>If substrate increases while enzyme stays constant, the reaction rate rises until a <strong>saturation point</strong> (every enzyme molecule is busy). Likewise, increasing enzyme while substrate is constant raises the rate up to a limiting point.</p>
+    <h3>Activators &amp; inhibitors</h3>
+    <ul>
+      <li><strong>Activators</strong> increase enzyme activity — e.g. coenzymes (vitamins) and cofactors (minerals).</li>
+      <li><strong>Inhibitors</strong> decrease enzyme activity — e.g. toxins and some heavy metals. Two kinds:
+        <ul>
+          <li><strong>Competitive inhibitor</strong> — binds the active site and blocks the substrate; can be overcome by raising substrate concentration.</li>
+          <li><strong>Non-competitive inhibitor</strong> — binds a different (allosteric) site; it doesn't block the substrate directly but changes the enzyme so it can no longer catalyse efficiently.</li>
+        </ul>
+      </li>
+    </ul>
+  </div></details>
+
+  <h2 style="margin:2rem 0 .3rem">Check your understanding</h2>
+  <p class="lead" style="margin:.2rem 0 .6rem">A quick self-check drawn from this module. For the full graded test, use the button below.</p>
+  <div id="quiz"></div>
+  <div id="score"></div>
+
+  <h2 style="margin:2rem 0 .3rem">Practice test</h2>
+  <p style="margin:.3rem 0 .6rem">Ready for the full question bank? This module has 45 exam-style questions.</p>
+  <a class="test-btn" href="/textbook/revision.html?t=ch3-m1-biochemistry-enzymes">📝 Start the practice test (45 questions)</a>
+
+  <h2 style="margin:2rem 0 .3rem">Glossary</h2>
+  <input class="gloss-search" id="gloss-search" placeholder="Search terms…" />
+  <div id="glossary"></div>
+</div>
+
+<script>
+/* ---------- Self-check quiz (drawn directly from the module) ---------- */
+(function(){
+  var QS=[
+    {q:'How do enzymes speed up chemical reactions?',opts:['By increasing the activation energy','By lowering the activation energy','By raising the reaction temperature','By being consumed in the reaction'],a:1,ex:'Enzymes are biological catalysts that lower the activation energy needed to begin a reaction.'},
+    {q:'What key feature distinguishes an organic compound from an inorganic one?',opts:['It contains carbon','It contains oxygen','It dissolves in water','It provides energy'],a:0,ex:'Organic compounds are defined by containing carbon (with hydrogen, covalently bonded).'},
+    {q:'Which molecule is the only nucleic acid with three phosphate groups?',opts:['DNA','RNA','ATP','Glucose'],a:2,ex:'ATP is made of adenine, ribose and three phosphate groups.'},
+    {q:'Pepsin, a protein-digesting enzyme, works best at:',opts:['pH 7 (neutral)','pH 2 (acidic)','pH 8.5 (basic)','pH 14'],a:1,ex:'Pepsin in the stomach has optimum activity at pH 2; trypsin works best at pH 8.5.'},
+    {q:'In the induced-fit model of enzyme action:',opts:['The active site never changes shape','The substrate changes shape to fit the enzyme','The enzyme changes shape slightly so the substrate fits better','The enzyme is destroyed after one use'],a:2,ex:'The enzyme alters its shape slightly around the substrate; the old lock-and-key model was abandoned because it implied no change.'},
+    {q:'When stomach pH rises from 2 to 4, the hydrogen-ion concentration:',opts:['Increases by 2×','Increases by 100×','Decreases by 100×','Stays the same'],a:2,ex:'Each pH unit is a 10× change, so 2 units is 100×; a higher pH means fewer H⁺, so it decreases by 100×.'},
+    {q:'Each gram of lipid releases how much energy?',opts:['4 calories','9 calories','2 calories','7 calories'],a:1,ex:'Lipids release 9 calories per gram; carbohydrates and proteins release about 4.'},
+    {q:'Which level of protein structure determines the protein’s function?',opts:['Primary','Secondary','Tertiary','None of these'],a:2,ex:'The tertiary (3D) structure determines function; high temperature or extreme pH denatures it.'}
+  ];
+  var quiz=document.getElementById('quiz'),answered=0,correct=0;
+  QS.forEach(function(item,qi){
+    var box=document.createElement('div');box.className='q';
+    var h=document.createElement('div');h.className='qtext';h.textContent=(qi+1)+'. '+item.q;box.appendChild(h);
+    item.opts.forEach(function(opt,oi){
+      var b=document.createElement('button');b.className='opt';b.textContent=opt;
+      b.addEventListener('click',function(){
+        if(box.dataset.done)return;box.dataset.done='1';answered++;
+        var btns=box.querySelectorAll('.opt');btns.forEach(function(x){x.disabled=true;});
+        btns[item.a].classList.add('correct');if(oi===item.a){correct++;}else{b.classList.add('wrong');}
+        box.querySelector('.explain').classList.add('show');
+        if(answered===QS.length)document.getElementById('score').textContent='You scored '+correct+' / '+QS.length+(correct===QS.length?' — perfect! 🎉':'. Review the explanations, then try the full practice test.');
+      });
+      box.appendChild(b);
+    });
+    var ex=document.createElement('div');ex.className='explain';ex.innerHTML='<strong>Why:</strong> '+item.ex;box.appendChild(ex);
+    quiz.appendChild(box);
+  });
+})();
+
+/* ---------- Glossary (searchable) ---------- */
+(function(){
+  var TERMS=[
+    ['Organic compound','A compound containing carbon and hydrogen linked by covalent bonds, made in living cells.'],
+    ['Inorganic molecule','A molecule such as water or minerals that existed even before life on Earth.'],
+    ['Carbohydrate','An organic molecule of C, H and O (ratio (CH₂O)ₙ); the body’s fastest energy source, ~4 cal/g.'],
+    ['Monosaccharide','A single sugar unit (glucose, fructose, galactose); small and easily absorbed.'],
+    ['Disaccharide','Two sugar units joined by a glycosidic bond (sucrose, lactose, maltose).'],
+    ['Polysaccharide','A long chain of glucose units (starch, glycogen, cellulose, chitin).'],
+    ['Isomers','Molecules with the same molecular formula but a different structural formula.'],
+    ['Dehydration reaction','Joining subunits by removing water; builds disaccharides, polysaccharides, proteins.'],
+    ['Hydrolysis','Breaking a bond by adding water; occurs during digestion.'],
+    ['Starch','The plant storage form of glucose.'],
+    ['Glycogen','The animal storage form of glucose, stored in liver and skeletal muscle ("animal starch").'],
+    ['Cellulose','Structural polysaccharide of plant cell walls; indigestible fibre in humans.'],
+    ['Chitin','Polysaccharide of arthropod exoskeletons and fungal cell walls.'],
+    ['Lipid','A molecule of C, H, O (sometimes P) with much more H than O; ~9 cal/g; less dense than water.'],
+    ['Triglyceride','A lipid of 1 glycerol + 3 fatty acids; not a polymer.'],
+    ['Phospholipid','A lipid that is the main component of cell membranes.'],
+    ['Saturated fat','Animal fat with no C–C double bonds; solid at room temperature; may cause heart disease.'],
+    ['Unsaturated fat','Plant oil with one or more C–C double bonds; liquid at room temperature; healthier.'],
+    ['Cholesterol','A steroid in animal cells, used to make sex hormones (estrogen, progesterone, testosterone).'],
+    ['Protein','A polymer of amino acids joined by peptide bonds; contains C, H, O, N; ~4 cal/g.'],
+    ['Amino acid','The building block of proteins; has an amino group, carboxyl group, H, and variable R group.'],
+    ['Peptide bond','The bond joining amino acids into a polypeptide.'],
+    ['Denaturation','Permanent, irreversible loss of a protein/enzyme’s shape and function from heat or extreme pH.'],
+    ['Nucleic acid','A molecule of C, H, O, N, P built from nucleotides — DNA, RNA or ATP.'],
+    ['Nucleotide','Phosphate group + pentose sugar + nitrogenous base; the unit of nucleic acids.'],
+    ['DNA','Double-stranded nucleic acid carrying genetic material; bases A, T, C, G.'],
+    ['RNA','Single-stranded nucleic acid; bases A, U, C, G.'],
+    ['ATP','A nucleotide of adenine + ribose + three phosphates; the cell’s immediate energy currency.'],
+    ['Phosphodiester bond','The covalent phosphate–sugar bond forming the backbone of a nucleic acid strand.'],
+    ['Vitamin','An organic molecule needed in small amounts as a coenzyme; obtained from the diet.'],
+    ['Ionic bond','A bond where one atom loses electrons (positive ion) and another gains them (negative ion).'],
+    ['Covalent bond','A bond where two atoms share one or more electrons.'],
+    ['Hydrogen bond','A weak intermolecular attraction, e.g. between water molecules or paired DNA bases.'],
+    ['Isotopes','Atoms of one element with the same protons but a different number of neutrons.'],
+    ['Specific heat','The heat needed to raise the temperature of 1 g of a substance by 1 °C; water’s is high.'],
+    ['Cohesion','Attraction between molecules of the same substance (water–water); causes surface tension.'],
+    ['Adhesion','Attraction between a substance and a surface (water–surface); causes capillary action.'],
+    ['pH','A 0–14 measure of acidity/alkalinity: 7 neutral, &lt;7 acidic, &gt;7 basic; each unit is a 10× change.'],
+    ['Buffer','A weak acid (or base) plus its salt that resists changes in pH.'],
+    ['Enzyme','A protein biological catalyst that speeds reactions by lowering activation energy; reused, not consumed.'],
+    ['Activation energy','The energy input needed to start a chemical reaction.'],
+    ['Substrate','The substance an enzyme acts upon (e.g. lipase acts on lipids).'],
+    ['Active site','The region of an enzyme where the substrate binds and reacts.'],
+    ['Induced-fit model','Model in which the enzyme changes shape slightly so the substrate fits better.'],
+    ['Cofactor','A mineral that assists enzyme activity (an activator).'],
+    ['Coenzyme','A vitamin-derived helper that assists enzyme activity.'],
+    ['Competitive inhibitor','A substance that binds the active site, blocking the substrate; overcome by more substrate.'],
+    ['Non-competitive inhibitor','A substance that binds an allosteric site, changing the enzyme so it cannot catalyse efficiently.']
+  ];
+  var host=document.getElementById('glossary');
+  function render(filter){
+    host.innerHTML='';filter=(filter||'').toLowerCase();
+    var shown=0;
+    TERMS.forEach(function(t){
+      if(filter && t[0].toLowerCase().indexOf(filter)<0 && t[1].toLowerCase().indexOf(filter)<0)return;
+      shown++;
+      var d=document.createElement('details');d.className='g';
+      d.innerHTML='<summary>'+t[0]+'</summary><p>'+t[1]+'</p>';
+      host.appendChild(d);
+    });
+    if(!shown)host.innerHTML='<p style="color:var(--muted);font-size:.88rem">No terms match “'+filter+'”.</p>';
+  }
+  render('');
+  document.getElementById('gloss-search').addEventListener('input',function(){render(this.value);});
+})();
+</script>
+</body>
+</html>

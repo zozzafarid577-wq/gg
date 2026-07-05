@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Pedigrees &amp; Practice — Interactive Lesson · Gcourses</title>
+<style>
+  :root{
+    --purple:#a0509f; --lavender:#dab5d5; --blush:#f3e7f3; --deep:#3b1a3a;
+    --muted:#8a6a88; --line:rgba(218,181,213,.45); --ok:#22a745; --bad:#d9434e;
+    --cream:#fbf7fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--deep);
+    background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:1.6rem 1.2rem 4rem}
+  h1{font-size:1.85rem;font-weight:700;margin:.2rem 0 .3rem}
+  .lead{color:var(--muted);font-size:1rem;margin:0 0 1.4rem}
+  h2{font-size:1.25rem;margin:0;padding:0}
+  h3{font-size:1.02rem;margin:1.3rem 0 .4rem;color:var(--purple)}
+  p{margin:.5rem 0}
+  ul{margin:.4rem 0 .8rem;padding-left:1.2rem}
+  li{margin:.25rem 0}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--purple);background:var(--blush);border-radius:100px;padding:.2rem .7rem;margin-bottom:.7rem}
+  strong{color:var(--deep)}
+  .key{color:var(--purple);font-weight:600}
+  /* collapsible sections */
+  details.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:.8rem 0;
+    box-shadow:0 6px 22px rgba(59,26,58,.05);overflow:hidden}
+  details.sec>summary{cursor:pointer;list-style:none;padding:.95rem 1.15rem;font-size:1.1rem;font-weight:700;
+    display:flex;align-items:center;gap:.6rem;color:var(--deep)}
+  details.sec>summary::-webkit-details-marker{display:none}
+  details.sec>summary::before{content:'▸';color:var(--purple);font-size:.9rem;transition:transform .2s}
+  details.sec[open]>summary::before{transform:rotate(90deg)}
+  details.sec>summary:hover{background:var(--blush)}
+  .sec-body{padding:0 1.15rem 1.1rem}
+  .callout{background:var(--blush);border-left:3px solid var(--purple);border-radius:8px;padding:.6rem .9rem;margin:.8rem 0;font-size:.92rem}
+  .qa{background:var(--cream);border:1px dashed var(--lavender);border-radius:10px;padding:.7rem .9rem;margin:.7rem 0;font-size:.92rem}
+  table.cmp{width:100%;border-collapse:collapse;margin:.7rem 0;font-size:.88rem}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+  table.cmp th{background:var(--blush);color:var(--deep)}
+  .note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1rem 0;font-size:.9rem;color:var(--muted)}
+  /* Punnett square */
+  table.pun{border-collapse:collapse;margin:.8rem 0;font-size:.95rem}
+  table.pun td,table.pun th{border:1.5px solid var(--lavender);width:3.2rem;height:3.2rem;text-align:center;vertical-align:middle;font-weight:700}
+  table.pun th{background:var(--blush);color:var(--purple)}
+  table.pun td.cell{background:#fff;color:var(--deep)}
+  table.pun td.corner{border:none;background:transparent}
+  /* Quiz */
+  .q{margin:1rem 0;padding:1rem 1.1rem;background:#fff;border:1px solid var(--line);border-radius:14px}
+  .q .qtext{font-weight:600;margin-bottom:.6rem}
+  .opt{display:block;width:100%;text-align:left;font:inherit;font-size:.9rem;margin:.35rem 0;padding:.6rem .8rem;
+    border:1.5px solid var(--line);border-radius:10px;background:var(--cream);cursor:pointer;transition:.12s}
+  .opt:hover{border-color:var(--lavender)}
+  .opt.correct{border-color:var(--ok);background:rgba(34,167,69,.1);color:#197a34}
+  .opt.wrong{border-color:var(--bad);background:rgba(217,67,78,.08);color:#a82d36}
+  .opt:disabled{cursor:default}
+  .explain{margin-top:.5rem;font-size:.83rem;color:var(--muted);display:none}
+  .explain.show{display:block}
+  #score{font-weight:700;color:var(--purple);margin-top:.8rem;font-size:.95rem}
+  /* Glossary */
+  .gloss-search{width:100%;padding:.6rem .8rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:.9rem;margin:.4rem 0 .8rem}
+  details.g{background:#fff;border:1px solid var(--line);border-radius:12px;margin:.4rem 0;padding:.1rem .9rem}
+  details.g summary{cursor:pointer;font-weight:600;padding:.55rem 0;color:var(--deep);list-style:none;font-size:.92rem}
+  details.g summary::-webkit-details-marker{display:none}
+  details.g summary::before{content:'+';color:var(--purple);font-weight:700;margin-right:.5rem}
+  details.g[open] summary::before{content:'–'}
+  details.g p{font-size:.86rem;color:var(--muted);margin:0 0 .65rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">Chapter 4 · Patterns of Inheritance</span>
+  <h1>Pedigrees &amp; Practice</h1>
+  <p class="lead">Worked Mendelian problems built with Punnett squares, plus how to read a pedigree — all applying the rules from the Classical Genetics module. Open each section, work the square yourself, then check your answer.</p>
+
+  <div class="note">📝 <strong>Practice questions for this module are coming soon.</strong> Meanwhile, the worked examples below apply the crosses and ratios stated in the Classical Genetics source. <strong>A note on scope:</strong> the source module introduces the pedigree only briefly (a family tree that shows the phenotype of a trait), so this page focuses on <strong>worked genetics practice</strong> from the source's crosses rather than on extended pedigree analysis.</p>
+
+  <details class="sec" open><summary>1 · How to set up a Punnett square</summary><div class="sec-body">
+    <p>A <span class="key">Punnett square</span> predicts the offspring of a cross. The steps:</p>
+    <ol>
+      <li>Write each parent's <strong>genotype</strong> and split it into the alleles each puts into its gametes — remember the <strong>Law of Segregation</strong>: each gamete carries only one allele.</li>
+      <li>Put one parent's gametes across the top and the other's down the side.</li>
+      <li>Fill each box by combining the row and column allele — these are the possible offspring genotypes.</li>
+      <li>Count the genotypes and read off the <strong>phenotype ratio</strong> using the dominance rules.</li>
+    </ol>
+    <div class="callout">Convention used here: a capital letter is the <strong>dominant</strong> allele, a lowercase letter the <strong>recessive</strong> one.</div>
+  </div></details>
+
+  <details class="sec"><summary>2 · Law of Dominance cross (AA × aa)</summary><div class="sec-body">
+    <p>From the source: crossing a <strong>homozygous dominant</strong> organism with a <strong>homozygous recessive</strong> one gives offspring that are all hybrid but show only the dominant trait.</p>
+    <p><strong>Parents:</strong> AA × aa</p>
+    <table class="pun">
+      <tr><td class="corner"></td><th>A</th><th>A</th></tr>
+      <tr><th>a</th><td class="cell">Aa</td><td class="cell">Aa</td></tr>
+      <tr><th>a</th><td class="cell">Aa</td><td class="cell">Aa</td></tr>
+    </table>
+    <p><strong>Result:</strong> 100% <strong>Aa</strong> — every offspring is a hybrid, and every one shows the <strong>dominant</strong> phenotype. This confirms the Law of Dominance.</p>
+  </div></details>
+
+  <details class="sec"><summary>3 · Monohybrid cross of two hybrids (Aa × Aa)</summary><div class="sec-body">
+    <p>The source states that in a monohybrid cross <strong>both alleles are expressed in the F2 generation without any blending</strong>, because each gamete carries only one allele (Law of Segregation). Crossing two F1 hybrids gives the F2:</p>
+    <p><strong>Parents:</strong> Aa × Aa</p>
+    <table class="pun">
+      <tr><td class="corner"></td><th>A</th><th>a</th></tr>
+      <tr><th>A</th><td class="cell">AA</td><td class="cell">Aa</td></tr>
+      <tr><th>a</th><td class="cell">Aa</td><td class="cell">aa</td></tr>
+    </table>
+    <p><strong>Genotypes:</strong> 1 AA : 2 Aa : 1 aa. <strong>Phenotypes:</strong> 3 show the dominant trait : 1 shows the recessive trait. The recessive trait <strong>reappears unblended</strong> in the F2 — exactly what the Law of Segregation predicts.</p>
+  </div></details>
+
+  <details class="sec"><summary>4 · The test cross (revealing an unknown genotype)</summary><div class="sec-body">
+    <p>The source gives the test-cross outcomes directly: a dominant-phenotype organism is crossed with a recessive one to find out whether it is homozygous or heterozygous.</p>
+    <h3>Case A — unknown is homozygous (AA × aa)</h3>
+    <table class="pun">
+      <tr><td class="corner"></td><th>A</th><th>A</th></tr>
+      <tr><th>a</th><td class="cell">Aa</td><td class="cell">Aa</td></tr>
+      <tr><th>a</th><td class="cell">Aa</td><td class="cell">Aa</td></tr>
+    </table>
+    <p><strong>100% hybrid dominant</strong> offspring — no recessive offspring appear.</p>
+    <h3>Case B — unknown is heterozygous (Aa × aa)</h3>
+    <table class="pun">
+      <tr><td class="corner"></td><th>A</th><th>a</th></tr>
+      <tr><th>a</th><td class="cell">Aa</td><td class="cell">aa</td></tr>
+      <tr><th>a</th><td class="cell">Aa</td><td class="cell">aa</td></tr>
+    </table>
+    <p><strong>50% hybrid dominant : 50% recessive.</strong></p>
+    <div class="callout"><strong>Reading the result:</strong> if even one recessive offspring appears, the unknown parent must have been <strong>heterozygous</strong>; an all-dominant litter points to a <strong>homozygous</strong> parent.</div>
+  </div></details>
+
+  <details class="sec"><summary>5 · Codominance — blood group cross</summary><div class="sec-body">
+    <p>From the source: human blood type has three alleles — dominant <strong>A</strong>, dominant <strong>B</strong>, and recessive <strong>O</strong> — and the <strong>A and B alleles are codominant</strong> (both fully expressed, no blending).</p>
+    <p><strong>Parents:</strong> type-AB (alleles A and B) × type-O (alleles O and O)</p>
+    <table class="pun">
+      <tr><td class="corner"></td><th>A</th><th>B</th></tr>
+      <tr><th>O</th><td class="cell">AO</td><td class="cell">BO</td></tr>
+      <tr><th>O</th><td class="cell">AO</td><td class="cell">BO</td></tr>
+    </table>
+    <p><strong>Result:</strong> 50% AO (type A) : 50% BO (type B). Because A and B are each dominant over O, no child is type AB or type O in this particular cross.</p>
+  </div></details>
+
+  <details class="sec"><summary>6 · Sex-linked recessive cross (carrier mother)</summary><div class="sec-body">
+    <p>The source explains that most sex-linked genes are recessive and live on the X chromosome: a male needs only one recessive allele to show the trait, a female needs two, and a <strong>son inherits the trait from his mother</strong>. Here X<sup>A</sup> is the normal allele and X<sup>a</sup> the recessive (e.g. colour blindness or haemophilia).</p>
+    <p><strong>Parents:</strong> carrier mother (X<sup>A</sup>X<sup>a</sup>) × unaffected father (X<sup>A</sup>Y)</p>
+    <table class="pun">
+      <tr><td class="corner"></td><th>X<sup>A</sup></th><th>X<sup>a</sup></th></tr>
+      <tr><th>X<sup>A</sup></th><td class="cell">X<sup>A</sup>X<sup>A</sup></td><td class="cell">X<sup>A</sup>X<sup>a</sup></td></tr>
+      <tr><th>Y</th><td class="cell">X<sup>A</sup>Y</td><td class="cell">X<sup>a</sup>Y</td></tr>
+    </table>
+    <p><strong>Daughters:</strong> half unaffected (X<sup>A</sup>X<sup>A</sup>), half carriers (X<sup>A</sup>X<sup>a</sup>) — none affected, because a female needs two recessive alleles. <strong>Sons:</strong> half unaffected (X<sup>A</sup>Y), half affected (X<sup>a</sup>Y). This is why the affected sons inherit the trait from their carrier mother, and why males show recessive sex-linked traits more often.</p>
+  </div></details>
+
+  <details class="sec"><summary>7 · Reading a pedigree</summary><div class="sec-body">
+    <p>A <span class="key">pedigree</span> is a <strong>family tree that indicates the phenotype of a certain trait</strong> across generations. Combined with the crosses above, a pedigree lets you reason about which genotypes the family members must carry — for example, an unaffected couple with an affected child tells you both parents are carriers of a recessive allele (as in the Aa × Aa cross).</p>
+    <div class="note">The source module covers pedigrees only briefly, so this section stays at the level the source provides. The worked crosses above are the practical tools you would apply when analysing a pedigree.</div>
+  </div></details>
+
+  <h2 style="margin:2rem 0 .3rem">Check your understanding</h2>
+  <p style="color:var(--muted);font-size:.9rem;margin-top:0">A short self-check drawn directly from the source's crosses and ratios.</p>
+  <div id="quiz"></div>
+  <div id="score"></div>
+
+  <h2 style="margin:2rem 0 .3rem">Glossary</h2>
+  <input class="gloss-search" id="gloss-search" placeholder="Search terms…" />
+  <div id="glossary"></div>
+</div>
+
+<script>
+/* ---------- Quiz (drawn from source ratios) ---------- */
+(function(){
+  var QS=[
+    {q:'In a test cross, a homozygous dominant parent (AA × aa) produces offspring that are:',opts:['50% dominant, 50% recessive','100% hybrid dominant','All recessive','3 dominant : 1 recessive'],a:1,ex:'The source states a homozygous dominant organism produces 100% hybrid (dominant) offspring.'},
+    {q:'A test cross gives 50% dominant and 50% recessive offspring. The unknown parent was:',opts:['Homozygous dominant','Heterozygous (hybrid)','Homozygous recessive','Codominant'],a:1,ex:'The source states a hybrid (heterozygous) dominant parent produces 50% hybrid dominant and 50% recessive offspring.'},
+    {q:'For a recessive sex-linked trait, an affected son most directly inherits the trait from his:',opts:['Father','Mother','Both parents equally','Neither parent'],a:1,ex:'The source states that for sex-linked recessive traits the son inherits the trait from his mother.'},
+    {q:'Human blood type is determined by how many alleles?',opts:['Two (A and O)','Three (A, B and O)','Four','One'],a:1,ex:'The source lists three alleles: dominant A, dominant B, and recessive O, with A and B codominant.'}
+  ];
+  var quiz=document.getElementById('quiz'),answered=0,correct=0;
+  QS.forEach(function(item,qi){
+    var box=document.createElement('div');box.className='q';
+    var h=document.createElement('div');h.className='qtext';h.textContent=(qi+1)+'. '+item.q;box.appendChild(h);
+    item.opts.forEach(function(opt,oi){
+      var b=document.createElement('button');b.className='opt';b.textContent=opt;
+      b.addEventListener('click',function(){
+        if(box.dataset.done)return;box.dataset.done='1';answered++;
+        var btns=box.querySelectorAll('.opt');btns.forEach(function(x){x.disabled=true;});
+        btns[item.a].classList.add('correct');if(oi===item.a){correct++;}else{b.classList.add('wrong');}
+        box.querySelector('.explain').classList.add('show');
+        if(answered===QS.length)document.getElementById('score').textContent='You scored '+correct+' / '+QS.length+(correct===QS.length?' — perfect! 🎉':'. Review the explanations and rework the squares above.');
+      });
+      box.appendChild(b);
+    });
+    var ex=document.createElement('div');ex.className='explain';ex.innerHTML='<strong>Why:</strong> '+item.ex;box.appendChild(ex);
+    quiz.appendChild(box);
+  });
+})();
+
+/* ---------- Glossary (searchable) ---------- */
+(function(){
+  var TERMS=[
+    ['Punnett square','A grid that combines the gametes of two parents to predict offspring genotypes and phenotype ratios.'],
+    ['Genotype','The allele combination an organism carries for a gene (e.g. AA, Aa, aa).'],
+    ['Phenotype','The observable trait produced by a genotype.'],
+    ['Dominant allele','The allele that is expressed in a hybrid; written as a capital letter.'],
+    ['Recessive allele','The allele expressed only when two copies are present; written as a lowercase letter.'],
+    ['Homozygous','Carrying two identical alleles (pure) — e.g. AA or aa.'],
+    ['Heterozygous (hybrid)','Carrying two different alleles — e.g. Aa.'],
+    ['Law of Segregation','Each gamete carries only one allele of a gene, so the two alleles separate during gamete formation.'],
+    ['Monohybrid cross','A cross tracking one trait; two hybrids give a 3:1 dominant-to-recessive phenotype ratio in the F2.'],
+    ['Test cross','A cross with a recessive organism to reveal whether a dominant individual is homozygous (100% dominant offspring) or heterozygous (50% dominant : 50% recessive).'],
+    ['Codominance','Both alleles of a heterozygote are fully expressed with no blending, as with the A and B blood alleles.'],
+    ['Blood group alleles','Three alleles set human blood type: dominant A, dominant B (codominant with each other) and recessive O.'],
+    ['Sex-linked recessive trait','A recessive trait on the X chromosome; sons inherit it from a carrier mother and males show it more often.'],
+    ['Carrier','An individual (here, a female XᴬXᵃ) who carries a recessive allele without showing the trait.'],
+    ['Pedigree','A family tree that indicates the phenotype of a certain trait across generations.']
+  ];
+  var host=document.getElementById('glossary');
+  function render(filter){
+    host.innerHTML='';filter=(filter||'').toLowerCase();
+    var shown=0;
+    TERMS.forEach(function(t){
+      if(filter && t[0].toLowerCase().indexOf(filter)<0 && t[1].toLowerCase().indexOf(filter)<0)return;
+      shown++;
+      var d=document.createElement('details');d.className='g';
+      d.innerHTML='<summary>'+t[0]+'</summary><p>'+t[1]+'</p>';
+      host.appendChild(d);
+    });
+    if(!shown)host.innerHTML='<p style="color:var(--muted);font-size:.88rem">No terms match “'+filter+'”.</p>';
+  }
+  render('');
+  document.getElementById('gloss-search').addEventListener('input',function(){render(this.value);});
+})();
+</script>
+</body>
+</html>

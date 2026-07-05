@@ -37,7 +37,21 @@
   .flag.c{color:#197a34;background:rgba(34,167,69,.12)}
   .flag.w{color:#a82d36;background:rgba(217,67,78,.1)}
   .flag.u{color:var(--muted);background:rgba(138,106,136,.12)}
+  /* --- annotation layer --- */
+  .q{position:relative}
+  svg.annot{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+  body.draw svg.annot{pointer-events:auto;cursor:crosshair}
+  body.draw label.opt{cursor:crosshair}
+  #annotbar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:50;display:none;gap:.45rem;align-items:center;background:#fff;border:1px solid var(--line);box-shadow:0 8px 30px rgba(59,26,58,.18);border-radius:100px;padding:.45rem .7rem;flex-wrap:wrap;max-width:94vw}
+  #annotbar.show{display:flex}
+  #annotbar button{font:inherit;font-size:.8rem;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--deep);border-radius:100px;padding:.35rem .7rem;cursor:pointer}
+  #annotbar button.on{background:var(--purple);color:#fff;border-color:var(--purple)}
+  .sw{width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+  .sw.sel{box-shadow:0 0 0 2px var(--deep)}
+  .banner{background:rgba(160,80,159,.1);border:1px solid var(--lavender);color:var(--deep);border-radius:12px;padding:.6rem .9rem;font-size:.85rem;margin:.6rem 0}
+  .banner a{color:var(--purple);font-weight:700}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="wrap">
@@ -52,8 +66,21 @@
   <form id="quiz"></form>
   <div class="actions">
     <button class="btn" id="submit" type="button">Submit test</button>
+    <button class="btn ghost" id="review" type="button" style="display:none">See teacher explanations</button>
     <button class="btn ghost" id="retry" type="button" style="display:none">Retry</button>
   </div>
+</div>
+
+<div id="annotbar">
+  <button id="draw-toggle" type="button">✏️ Draw</button>
+  <button class="sw sel" data-color="#d9434e" style="background:#d9434e" title="Red"></button>
+  <button class="sw" data-color="#2b6cb0" style="background:#2b6cb0" title="Blue"></button>
+  <button class="sw" data-color="#22a745" style="background:#22a745" title="Green"></button>
+  <button class="sw" data-color="#3b1a3a" style="background:#3b1a3a" title="Black"></button>
+  <button id="pen-width" type="button">Med</button>
+  <button id="undo" type="button">↶ Undo</button>
+  <button id="clearq" type="button">🗑 Clear</button>
+  <button id="save-annot" type="button">💾 Save</button>
 </div>
 
 <script>
@@ -160,67 +187,181 @@
   };
 
   function param(n){var m=new RegExp('[?&]'+n+'=([^&]+)').exec(location.search);return m?decodeURIComponent(m[1]):'';}
-  var key=param('t')||'evolution'; if(!TESTS[key])key='evolution';
-  var T=TESTS[key], qs=T.qs, graded=false, startTime=Date.now();
-  document.getElementById('title').textContent=T.title;
-  document.getElementById('tag').textContent='Revision · '+qs.length+' questions';
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+  /* map the short ?t= alias to the Supabase question_banks module_key */
+  var MODKEY={evolution:'ch1-m1-evolution','animal-behavior':'ch1-m2-animal-behavior',ecology:'ch1-m3-ecology'};
+  var key=param('t')||'evolution';
+  var moduleKey=MODKEY[key]||key;                 /* ?t=ch2-m1-cell-structure also works */
+  var explainReq=!!param('explain');
+
+  var SB_URL='https://xeswotmpiikyxquqikxz.supabase.co';
+  var SB_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhlc3dvdG1waWlreXhxdXFpa3h6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIwNjUxMTcsImV4cCI6MjA5NzY0MTExN30.TXVss6z7iszPuhlzS9-r5_iq9dNMS2xDptDsN5lG5IA';
+  var sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_ANON):null;
 
   var form=document.getElementById('quiz');
-  qs.forEach(function(item,qi){
-    var box=document.createElement('div');box.className='q';box.id='q'+qi;
-    var h=document.createElement('div');h.className='qh';h.innerHTML='<span class="qn">'+(qi+1)+'.</span>'+item.q;box.appendChild(h);
-    item.o.forEach(function(opt,oi){
-      var lab=document.createElement('label');lab.className='opt';
-      var inp=document.createElement('input');inp.type='radio';inp.name='q'+qi;inp.value=oi;
-      inp.addEventListener('change',updateProg);
-      lab.appendChild(inp);lab.appendChild(document.createTextNode(opt));box.appendChild(lab);
+  var titleEl=document.getElementById('title'), tagEl=document.getElementById('tag'), resEl=document.getElementById('result');
+  var user=null,isAdmin=false;
+  var bank=[];                 /* canonical questions [{id,q,opts,a,ex}] */
+  var view=[];                 /* rendered questions [{id,q,o,a,ex}] with shuffled options */
+  var graded=false,startTime=Date.now(),timer=null,canonical=false;
+  var annot={},dirty={};       /* qid -> [{d,color,width}] ; qid -> true */
+  var drawMode=false,penColor='#d9434e',penWidth=3,lastQid=null;
+  var WIDTHS={Thin:2,Med:3,Thick:6},widthName='Med';
+  var SVGNS='http://www.w3.org/2000/svg';
+
+  function normalize(raw,fid){return {id:(raw.id||fid),q:raw.q,opts:(raw.opts||raw.o||[]).slice(),a:raw.a,ex:raw.ex||''};}
+
+  function loadQuestions(){
+    var fbTitle=(TESTS[key]||{}).title||'Test';
+    var fb=function(){return TESTS[key]?TESTS[key].qs.map(function(it,i){return normalize(it,key+'-'+(i+1));}):[];};
+    if(!sb)return Promise.resolve({title:fbTitle,qs:fb()});
+    return sb.from('question_banks').select('title,questions').eq('module_key',moduleKey).maybeSingle()
+      .then(function(r){
+        if(r.data&&r.data.questions&&r.data.questions.length)
+          return {title:r.data.title||fbTitle,qs:r.data.questions.map(function(raw){return normalize(raw,raw.id);})};
+        return {title:fbTitle,qs:fb()};
+      }).catch(function(){return {title:fbTitle,qs:fb()};});
+  }
+
+  /* build the render list: canonical keeps book order & option order (for annotation),
+     otherwise shuffle both question order and each question's options (anti-cheat). */
+  function buildView(canon){
+    canonical=canon; view=[];
+    var order=bank.map(function(_,i){return i;});
+    if(!canon)shuffle(order);
+    order.forEach(function(idx){
+      var Q=bank[idx];
+      if(canon){view.push({id:Q.id,q:Q.q,o:Q.opts.slice(),a:Q.a,ex:Q.ex});return;}
+      var pairs=Q.opts.map(function(t,i){return {t:t,c:i===Q.a};});
+      shuffle(pairs);
+      var na=0;pairs.forEach(function(p,i){if(p.c)na=i;});
+      view.push({id:Q.id,q:Q.q,o:pairs.map(function(p){return p.t;}),a:na,ex:Q.ex});
     });
-    var ex=document.createElement('div');ex.className='exp';ex.innerHTML='<strong>Why:</strong> '+item.ex;box.appendChild(ex);
-    form.appendChild(box);
-  });
+  }
 
-  function answeredCount(){var n=0;qs.forEach(function(_,qi){if(form.querySelector('input[name="q'+qi+'"]:checked'))n++;});return n;}
-  function updateProg(){document.getElementById('prog').textContent=answeredCount()+' / '+qs.length+' answered';}
-  updateProg();
+  function render(){
+    form.innerHTML='';
+    view.forEach(function(item,qi){
+      var box=document.createElement('div');box.className='q';box.id='q'+qi;box.setAttribute('data-qid',item.id);
+      var h=document.createElement('div');h.className='qh';h.innerHTML='<span class="qn">'+(qi+1)+'.</span>'+item.q;box.appendChild(h);
+      item.o.forEach(function(opt,oi){
+        var lab=document.createElement('label');lab.className='opt';
+        var inp=document.createElement('input');inp.type='radio';inp.name='q'+qi;inp.value=oi;
+        inp.addEventListener('change',updateProg);
+        lab.appendChild(inp);lab.appendChild(document.createTextNode(opt));box.appendChild(lab);
+      });
+      var ex=document.createElement('div');ex.className='exp';ex.innerHTML=item.ex?('<strong>Why:</strong> '+item.ex):'';box.appendChild(ex);
+      form.appendChild(box);
+      if(canonical){renderStrokes(box,annot[item.id]); if(isAdmin)enableDrawing(box,item.id);}
+    });
+    updateProg();
+  }
+  function boxByQid(qid){return form.querySelector('.q[data-qid="'+qid+'"]');}
 
-  var timerEl=document.getElementById('timer');
-  var timer=setInterval(function(){
-    var s=Math.floor((Date.now()-startTime)/1000);
-    timerEl.textContent=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+(s%60)).slice(-2);
-  },1000);
+  /* ---- annotation SVG helpers (normalized 0-100 coords so marks scale with the box) ---- */
+  function svgFor(box){var s=box.querySelector('svg.annot');if(!s){s=document.createElementNS(SVGNS,'svg');s.setAttribute('class','annot');s.setAttribute('viewBox','0 0 100 100');s.setAttribute('preserveAspectRatio','none');box.appendChild(s);}return s;}
+  function pathEl(st){var p=document.createElementNS(SVGNS,'path');p.setAttribute('d',st.d);p.setAttribute('stroke',st.color||'#d9434e');p.setAttribute('stroke-width',st.width||3);p.setAttribute('fill','none');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');p.setAttribute('vector-effect','non-scaling-stroke');return p;}
+  function renderStrokes(box,strokes){var s=svgFor(box);while(s.firstChild)s.removeChild(s.firstChild);(strokes||[]).forEach(function(st){s.appendChild(pathEl(st));});}
+  function enableDrawing(box,qid){
+    var s=svgFor(box),drawing=false,cur=null,pts=[];
+    function pt(e){var r=box.getBoundingClientRect();return (((e.clientX-r.left)/r.width*100).toFixed(2))+','+(((e.clientY-r.top)/r.height*100).toFixed(2));}
+    s.addEventListener('pointerdown',function(e){if(!drawMode)return;e.preventDefault();drawing=true;lastQid=qid;pts=[pt(e)];cur=pathEl({d:'M'+pts[0],color:penColor,width:penWidth});s.appendChild(cur);try{s.setPointerCapture(e.pointerId);}catch(_){}});
+    s.addEventListener('pointermove',function(e){if(!drawing)return;pts.push(pt(e));cur.setAttribute('d','M'+pts.join(' L'));});
+    function end(){if(!drawing)return;drawing=false;annot[qid]=annot[qid]||[];annot[qid].push({d:cur.getAttribute('d'),color:penColor,width:penWidth});dirty[qid]=true;}
+    s.addEventListener('pointerup',end);s.addEventListener('pointercancel',end);
+  }
+  function loadAnnotations(){
+    if(!sb)return Promise.resolve();
+    return sb.from('annotations').select('question_id,strokes').eq('test_key',moduleKey)
+      .then(function(r){annot={};(r.data||[]).forEach(function(row){annot[row.question_id]=(annot[row.question_id]||[]).concat(row.strokes||[]);});})
+      .catch(function(){});
+  }
+  function saveAnnotations(){
+    if(!sb||!user){alert('Sign in as admin to save annotations.');return;}
+    var rows=Object.keys(dirty).map(function(qid){return {test_key:moduleKey,question_id:qid,author_id:user.id,strokes:annot[qid]||[],updated_at:new Date().toISOString()};});
+    if(!rows.length){toast('Nothing to save');return;}
+    sb.from('annotations').upsert(rows,{onConflict:'test_key,question_id,author_id'}).then(function(r){
+      if(r.error)alert('Save failed: '+r.error.message);else{dirty={};toast('Saved ✓');}
+    });
+  }
+  function toast(m){var b=document.getElementById('save-annot');var t=b.textContent;b.textContent=m;setTimeout(function(){b.textContent=t;},1200);}
+  function setupBar(){
+    var bar=document.getElementById('annotbar');bar.classList.add('show');
+    var dt=document.getElementById('draw-toggle');
+    dt.addEventListener('click',function(){drawMode=!drawMode;document.body.classList.toggle('draw',drawMode);dt.classList.toggle('on',drawMode);dt.textContent=drawMode?'✏️ Drawing':'✏️ Draw';});
+    Array.prototype.forEach.call(document.querySelectorAll('.sw'),function(sw){sw.addEventListener('click',function(){penColor=sw.getAttribute('data-color');document.querySelectorAll('.sw').forEach(function(x){x.classList.remove('sel');});sw.classList.add('sel');});});
+    var pw=document.getElementById('pen-width');pw.addEventListener('click',function(){var names=Object.keys(WIDTHS);widthName=names[(names.indexOf(widthName)+1)%names.length];penWidth=WIDTHS[widthName];pw.textContent=widthName;});
+    document.getElementById('undo').addEventListener('click',function(){if(!lastQid||!annot[lastQid]||!annot[lastQid].length)return;annot[lastQid].pop();dirty[lastQid]=true;var b=boxByQid(lastQid);if(b)renderStrokes(b,annot[lastQid]);});
+    document.getElementById('clearq').addEventListener('click',function(){if(!lastQid)return;annot[lastQid]=[];dirty[lastQid]=true;var b=boxByQid(lastQid);if(b)renderStrokes(b,[]);});
+    document.getElementById('save-annot').addEventListener('click',saveAnnotations);
+  }
 
-  document.getElementById('submit').addEventListener('click',function(){
+  function answeredCount(){var n=0;view.forEach(function(_,qi){if(form.querySelector('input[name="q'+qi+'"]:checked'))n++;});return n;}
+  function updateProg(){var p=document.getElementById('prog');if(p)p.textContent=canonical?'Explanation view':(answeredCount()+' / '+view.length+' answered');}
+  function startTimer(){startTime=Date.now();var el=document.getElementById('timer');timer=setInterval(function(){var s=Math.floor((Date.now()-startTime)/1000);el.textContent=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+(s%60)).slice(-2);},1000);}
+  function revealAnswers(){view.forEach(function(item,qi){var box=document.getElementById('q'+qi);var labels=box.querySelectorAll('label.opt');labels.forEach(function(l){l.querySelector('input').disabled=true;});if(labels[item.a])labels[item.a].classList.add('correct');box.querySelector('.exp').classList.add('show');});}
+
+  function gradeAndSave(){
     if(graded)return;
-    var miss=answeredCount()<qs.length;
-    if(miss && !confirm((qs.length-answeredCount())+' question(s) unanswered. Submit anyway?'))return;
-    graded=true;clearInterval(timer);
-    var correct=0;
-    qs.forEach(function(item,qi){
+    if(answeredCount()<view.length && !confirm((view.length-answeredCount())+' question(s) unanswered. Submit anyway?'))return;
+    graded=true;if(timer)clearInterval(timer);
+    var correct=0,answers=[];
+    view.forEach(function(item,qi){
       var box=document.getElementById('q'+qi);
       var chosen=form.querySelector('input[name="q'+qi+'"]:checked');
-      var ci=chosen?parseInt(chosen.value,10):-1;
+      var ci=chosen?parseInt(chosen.value,10):-1;answers.push(ci);
       var labels=box.querySelectorAll('label.opt');
       labels.forEach(function(l){l.querySelector('input').disabled=true;});
       labels[item.a].classList.add('correct');
-      if(ci===item.a){correct++;}
-      else if(ci>=0){labels[ci].classList.add('wrong');}
-      var flag=document.createElement('span');
-      flag.className='flag '+(ci===item.a?'c':ci<0?'u':'w');
-      flag.textContent=ci===item.a?'Correct':ci<0?'Skipped':'Incorrect';
+      if(ci===item.a)correct++;else if(ci>=0)labels[ci].classList.add('wrong');
+      var flag=document.createElement('span');flag.className='flag '+(ci===item.a?'c':ci<0?'u':'w');flag.textContent=ci===item.a?'Correct':ci<0?'Skipped':'Incorrect';
       box.querySelector('.qh').appendChild(flag);
       box.querySelector('.exp').classList.add('show');
     });
-    var pct=Math.round(correct/qs.length*100);
-    var secs=Math.floor((Date.now()-startTime)/1000);
+    var pct=Math.round(correct/view.length*100),secs=Math.floor((Date.now()-startTime)/1000);
     var mm=('0'+Math.floor(secs/60)).slice(-2)+':'+('0'+(secs%60)).slice(-2);
-    var res=document.getElementById('result');
-    res.innerHTML='<div class="result"><div class="big">'+correct+' / '+qs.length+'</div>'+
-      '<div class="pct">'+pct+'%  ·  time '+mm+(pct>=80?'  ·  strong pass 🎉':pct>=60?'  ·  keep pushing':'  ·  review and retry')+'</div></div>';
+    resEl.innerHTML='<div class="result"><div class="big">'+correct+' / '+view.length+'</div><div class="pct">'+pct+'%  ·  time '+mm+(pct>=80?'  ·  strong pass 🎉':pct>=60?'  ·  keep pushing':'  ·  review and retry')+'</div></div>';
     document.getElementById('submit').style.display='none';
     document.getElementById('retry').style.display='inline-block';
-    res.scrollIntoView({behavior:'smooth'});
-  });
+    if(Object.keys(annot).length)document.getElementById('review').style.display='inline-block';
+    resEl.scrollIntoView({behavior:'smooth'});
+    if(sb&&user)sb.from('test_results').insert({user_id:user.id,user_email:user.email,test_key:moduleKey,score:correct,total:view.length,percent:pct,answers:answers,duration_seconds:secs});
+  }
+
+  /* student review: re-render in canonical order so teacher annotations line up */
+  function showTeacherExplain(){
+    buildView(true);render();revealAnswers();
+    document.getElementById('submit').style.display='none';
+    document.getElementById('review').style.display='none';
+    tagEl.textContent='Teacher explanations';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  document.getElementById('submit').addEventListener('click',gradeAndSave);
   document.getElementById('retry').addEventListener('click',function(){location.reload();});
+  document.getElementById('review').addEventListener('click',showTeacherExplain);
+
+  /* ---- boot ---- */
+  (sb?sb.auth.getSession().then(function(s){user=s&&s.data&&s.data.session?s.data.session.user:null;
+      if(!user)return;return sb.from('profiles').select('is_admin').eq('id',user.id).maybeSingle().then(function(p){isAdmin=!!(p.data&&p.data.is_admin);});
+    }):Promise.resolve())
+  .then(loadQuestions)
+  .then(function(res){titleEl.textContent=res.title;bank=res.qs;return loadAnnotations();})
+  .then(function(){
+    var explainMode=explainReq&&isAdmin;
+    tagEl.textContent=(explainMode?'Explain mode · ':'Revision · ')+bank.length+' questions';
+    buildView(explainMode);
+    render();
+    if(explainMode){
+      document.getElementById('submit').style.display='none';
+      revealAnswers();setupBar();
+      var b=document.createElement('div');b.className='banner';b.textContent='Explain mode — turn on Draw, mark up any question to explain the answer, then Save. Students see these when they review after submitting.';resEl.appendChild(b);
+    }else{
+      startTimer();
+      if(isAdmin){var b=document.createElement('div');b.className='banner';b.innerHTML='Admin · <a href="?t='+encodeURIComponent(key)+'&explain=1">Open Explain mode</a> to annotate these questions for students.';resEl.appendChild(b);}
+    }
+  });
 })();
 </script>
 </body>

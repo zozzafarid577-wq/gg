@@ -374,6 +374,22 @@ const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/' + OWNER_EMAIL;
 const $ = id => document.getElementById(id);
 let section = 1;          // 1 or 2
 let current = 0;          // index within current section
+/* Shuffle question order (within each section) and answer options every attempt,
+   so the correct answer isn't always the same letter. Mutates QUESTIONS in place
+   BEFORE answers/flagged are sized, keeping every global index consistent. */
+(function(){
+  function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  QUESTIONS.forEach(function(q){
+    var pairs=q.options.map(function(t,i){return {t:t,c:i===q.answer};});
+    sh(pairs);
+    q.options=pairs.map(function(p){return p.t;});
+    q.answer=pairs.findIndex(function(p){return p.c;});
+  });
+  var s1=QUESTIONS.filter(function(q){return q.section===1;});
+  var s2=QUESTIONS.filter(function(q){return q.section!==1;});
+  sh(s1);sh(s2);
+  QUESTIONS.length=0;Array.prototype.push.apply(QUESTIONS,s1.concat(s2));
+})();
 const answers = new Array(QUESTIONS.length).fill(null);
 const flagged = new Array(QUESTIONS.length).fill(false);
 let timeLeft = SECTION_TIME;

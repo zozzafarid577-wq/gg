@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Classical Genetics — Interactive Lesson · Gcourses</title>
+<style>
+  :root{
+    --purple:#a0509f; --lavender:#dab5d5; --blush:#f3e7f3; --deep:#3b1a3a;
+    --muted:#8a6a88; --line:rgba(218,181,213,.45); --ok:#22a745; --bad:#d9434e;
+    --cream:#fbf7fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--deep);
+    background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:1.6rem 1.2rem 4rem}
+  h1{font-size:1.85rem;font-weight:700;margin:.2rem 0 .3rem}
+  .lead{color:var(--muted);font-size:1rem;margin:0 0 1.4rem}
+  h2{font-size:1.25rem;margin:0;padding:0}
+  h3{font-size:1.02rem;margin:1.3rem 0 .4rem;color:var(--purple)}
+  p{margin:.5rem 0}
+  ul{margin:.4rem 0 .8rem;padding-left:1.2rem}
+  li{margin:.25rem 0}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--purple);background:var(--blush);border-radius:100px;padding:.2rem .7rem;margin-bottom:.7rem}
+  strong{color:var(--deep)}
+  .key{color:var(--purple);font-weight:600}
+  /* collapsible sections */
+  details.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:.8rem 0;
+    box-shadow:0 6px 22px rgba(59,26,58,.05);overflow:hidden}
+  details.sec>summary{cursor:pointer;list-style:none;padding:.95rem 1.15rem;font-size:1.1rem;font-weight:700;
+    display:flex;align-items:center;gap:.6rem;color:var(--deep)}
+  details.sec>summary::-webkit-details-marker{display:none}
+  details.sec>summary::before{content:'▸';color:var(--purple);font-size:.9rem;transition:transform .2s}
+  details.sec[open]>summary::before{transform:rotate(90deg)}
+  details.sec>summary:hover{background:var(--blush)}
+  .sec-body{padding:0 1.15rem 1.1rem}
+  .callout{background:var(--blush);border-left:3px solid var(--purple);border-radius:8px;padding:.6rem .9rem;margin:.8rem 0;font-size:.92rem}
+  .qa{background:var(--cream);border:1px dashed var(--lavender);border-radius:10px;padding:.7rem .9rem;margin:.7rem 0;font-size:.92rem}
+  table.cmp{width:100%;border-collapse:collapse;margin:.7rem 0;font-size:.88rem}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+  table.cmp th{background:var(--blush);color:var(--deep)}
+  .note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1rem 0;font-size:.9rem;color:var(--muted)}
+  /* Quiz */
+  .q{margin:1rem 0;padding:1rem 1.1rem;background:#fff;border:1px solid var(--line);border-radius:14px}
+  .q .qtext{font-weight:600;margin-bottom:.6rem}
+  .opt{display:block;width:100%;text-align:left;font:inherit;font-size:.9rem;margin:.35rem 0;padding:.6rem .8rem;
+    border:1.5px solid var(--line);border-radius:10px;background:var(--cream);cursor:pointer;transition:.12s}
+  .opt:hover{border-color:var(--lavender)}
+  .opt.correct{border-color:var(--ok);background:rgba(34,167,69,.1);color:#197a34}
+  .opt.wrong{border-color:var(--bad);background:rgba(217,67,78,.08);color:#a82d36}
+  .opt:disabled{cursor:default}
+  .explain{margin-top:.5rem;font-size:.83rem;color:var(--muted);display:none}
+  .explain.show{display:block}
+  #score{font-weight:700;color:var(--purple);margin-top:.8rem;font-size:.95rem}
+  /* Glossary */
+  .gloss-search{width:100%;padding:.6rem .8rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:.9rem;margin:.4rem 0 .8rem}
+  details.g{background:#fff;border:1px solid var(--line);border-radius:12px;margin:.4rem 0;padding:.1rem .9rem}
+  details.g summary{cursor:pointer;font-weight:600;padding:.55rem 0;color:var(--deep);list-style:none;font-size:.92rem}
+  details.g summary::-webkit-details-marker{display:none}
+  details.g summary::before{content:'+';color:var(--purple);font-weight:700;margin-right:.5rem}
+  details.g[open] summary::before{content:'–'}
+  details.g p{font-size:.86rem;color:var(--muted);margin:0 0 .65rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">Chapter 4 · Patterns of Inheritance</span>
+  <h1>Classical Genetics</h1>
+  <p class="lead">The inheritance module — Mendel's laws, the crosses that reveal genotype, the non-Mendelian patterns, sex-linked traits, pedigrees and linked genes. Sections are collapsible, so open them one at a time, then use the glossary for fast revision.</p>
+
+  <div class="note">📝 <strong>Practice questions for this module are coming soon.</strong> A short self-check drawn from this lesson is at the bottom of the page.</div>
+
+  <details class="sec" open><summary>1 · The three laws of Mendel</summary><div class="sec-body">
+    <p>Mendel studied <span class="key">autosomal traits</span> and proposed three laws of inheritance:</p>
+    <h3>Law of Dominance</h3>
+    <p>When a <strong>homozygous (pure) dominant</strong> organism is crossed with a <strong>homozygous recessive</strong> organism, the offspring are <strong>hybrid</strong> (they carry two different alleles) but exhibit <strong>only the dominant trait</strong>.</p>
+    <h3>Law of Segregation</h3>
+    <p>During the formation of gametes, the two alleles carried by each parent <strong>separate</strong>. In a <span class="key">monohybrid cross</span>, both alleles reappear and are expressed in the F2 generation <strong>without any blending</strong>. The law rests on the fact that <strong>each gamete contains only one allele</strong>.</p>
+    <h3>Law of Independent Assortment (dihybrid cross)</h3>
+    <p>Alleles for <strong>different genes</strong> are sorted into gametes <strong>independently</strong> of one another during meiosis. This holds only for genes carried on <strong>different chromosomes</strong>.</p>
+    <div class="callout"><strong>Key idea:</strong> segregation separates the two alleles of <em>one</em> gene; independent assortment mixes the alleles of <em>different</em> genes.</div>
+  </div></details>
+
+  <details class="sec"><summary>2 · The test cross</summary><div class="sec-body">
+    <p>A <span class="key">test cross</span> crosses an organism showing the <strong>dominant phenotype</strong> with a <strong>recessive organism</strong> in order to reveal the dominant individual's <strong>genotype</strong> — whether it is homozygous or heterozygous.</p>
+    <ul>
+      <li>A <strong>homozygous dominant</strong> parent produces <strong>100% hybrid (dominant)</strong> offspring.</li>
+      <li>A <strong>hybrid (heterozygous) dominant</strong> parent produces <strong>50% hybrid dominant</strong> and <strong>50% recessive</strong> offspring.</li>
+    </ul>
+    <div class="qa"><strong>Q:</strong> After a test cross you get some recessive offspring. What was the unknown parent?<br><strong>A:</strong> Heterozygous — a homozygous dominant parent could never produce a recessive offspring.</div>
+  </div></details>
+
+  <details class="sec"><summary>3 · Non-Mendelian inheritance</summary><div class="sec-body">
+    <p>Some traits do not follow the simple dominant/recessive pattern.</p>
+    <h3>Incomplete dominance</h3>
+    <p>A form of gene interaction in which <strong>both alleles are partially expressed (blended)</strong>, often producing an <strong>intermediate or third phenotype</strong>.</p>
+    <h3>Codominance</h3>
+    <p>A condition in which <strong>both alleles</strong> of a gene pair in a heterozygote are <strong>fully expressed</strong> — neither one is dominant or recessive to the other, and there is <strong>no blending</strong>.</p>
+    <h3>Blood group inheritance</h3>
+    <p>Human blood type has <strong>three alleles</strong>:</p>
+    <ul>
+      <li>Dominant <strong>A</strong> allele</li>
+      <li>Dominant <strong>B</strong> allele</li>
+      <li>Recessive <strong>O</strong> allele</li>
+    </ul>
+    <p>The <strong>A and B alleles are codominant</strong> with each other.</p>
+    <h3>Polygenic inheritance</h3>
+    <p>Occurs when one characteristic is controlled by <strong>two or more genes</strong>, producing many intermediate traits. Human examples include <strong>height, skin colour, eye colour and weight</strong>.</p>
+  </div></details>
+
+  <details class="sec"><summary>4 · Sex-linked genes</summary><div class="sec-body">
+    <p>A <span class="key">sex-linked gene</span> is located on the <strong>X chromosome</strong>. The X chromosome is large and carries many more genes than the smaller Y chromosome.</p>
+    <p>Most sex-linked genes are <strong>recessive</strong>. Because of this:</p>
+    <ul>
+      <li>A <strong>male needs only one</strong> recessive allele to show the trait (he has a single X).</li>
+      <li>A <strong>female needs two</strong> recessive alleles to show it.</li>
+    </ul>
+    <p>This is why <strong>males exhibit recessive sex-linked traits more often than females</strong>. Common examples are <strong>colour blindness</strong> and <strong>haemophilia</strong>.</p>
+    <div class="callout"><strong>Inheritance pattern:</strong> a <strong>son inherits</strong> the trait from his <strong>mother</strong>, while a <strong>daughter inherits</strong> it from <strong>both parents</strong>.</div>
+    <h3>Sex-linked dominant traits</h3>
+    <p>These are <strong>more common in females</strong>. A male can only receive an X chromosome from his mother, whereas a female receives an X from <strong>both parents</strong> — so females have more chances to inherit a faulty X and therefore show a higher prevalence of X-linked dominant disorders.</p>
+    <h3>Carrier females</h3>
+    <p>A <strong>carrier female</strong> is found <strong>only in sex-linked recessive</strong> traits — she inherits one affected X from either parent but does not show the trait. No carrier female exists for sex-linked <strong>dominant</strong> traits, because inheriting even one affected X means the female is diseased.</p>
+    <h3>Sex-influenced inheritance</h3>
+    <p>An <strong>autosomal</strong> trait whose expression depends on the influence of the <strong>sex hormones</strong>.</p>
+  </div></details>
+
+  <details class="sec"><summary>5 · Pedigrees</summary><div class="sec-body">
+    <p>A <span class="key">pedigree</span> is a <strong>family tree that indicates the phenotype of a certain trait</strong> across generations. It is the tool geneticists use to trace how a trait passes from parents to offspring.</p>
+    <div class="note">The source module introduces the pedigree only briefly. Worked pedigree and cross practice is collected on the companion <strong>Pedigrees &amp; Practice</strong> page.</div>
+  </div></details>
+
+  <details class="sec"><summary>6 · Linked genes</summary><div class="sec-body">
+    <p><span class="key">Linked genes</span> are genes that are <strong>inherited together</strong> because they lie <strong>physically close to one another on the same chromosome</strong>.</p>
+    <p>Only <strong>crossing over</strong> can separate linked genes.</p>
+    <div class="callout"><strong>Contrast:</strong> independent assortment applies to genes on <em>different</em> chromosomes; linked genes on the <em>same</em> chromosome tend to travel together unless crossing over splits them.</div>
+  </div></details>
+
+  <h2 style="margin:2rem 0 .3rem">Check your understanding</h2>
+  <p style="color:var(--muted);font-size:.9rem;margin-top:0">A short self-check drawn directly from this lesson.</p>
+  <div id="quiz"></div>
+  <div id="score"></div>
+
+  <h2 style="margin:2rem 0 .3rem">Glossary</h2>
+  <input class="gloss-search" id="gloss-search" placeholder="Search terms…" />
+  <div id="glossary"></div>
+</div>
+
+<script>
+/* ---------- Quiz (drawn from source) ---------- */
+(function(){
+  var QS=[
+    {q:'In the Law of Dominance, crossing a pure dominant with a pure recessive gives offspring that are:',opts:['All recessive in phenotype','Hybrid, but showing only the dominant trait','A blend of both traits','Half dominant, half recessive'],a:1,ex:'The offspring carry two different alleles (hybrid) but exhibit only the dominant trait.'},
+    {q:'A test cross crosses a dominant-phenotype organism with a recessive one in order to:',opts:['Increase the number of offspring','Determine whether the dominant individual is homozygous or heterozygous','Create a new species','Blend the two alleles'],a:1,ex:'The test cross reveals the unknown dominant genotype: homozygous gives 100% hybrid dominant, heterozygous gives 50% dominant / 50% recessive.'},
+    {q:'When both alleles of a gene are fully expressed in a heterozygote with no blending, the pattern is:',opts:['Incomplete dominance','Codominance','Polygenic inheritance','Complete dominance'],a:1,ex:'Codominance = both alleles fully expressed, neither dominant nor recessive, no blending (e.g. the A and B blood alleles).'},
+    {q:'Why do males show recessive sex-linked traits more often than females?',opts:['Males have larger X chromosomes','A male needs only one recessive allele, since he has a single X','Males inherit two X chromosomes','The Y chromosome carries the trait'],a:1,ex:'A male needs only one recessive allele to exhibit the trait, while a female needs two.'},
+    {q:'Linked genes can only be separated by:',opts:['Independent assortment','Segregation','Crossing over','Codominance'],a:2,ex:'Linked genes sit close together on the same chromosome and are inherited together; only crossing over can separate them.'}
+  ];
+  var quiz=document.getElementById('quiz'),answered=0,correct=0;
+  QS.forEach(function(item,qi){
+    var box=document.createElement('div');box.className='q';
+    var h=document.createElement('div');h.className='qtext';h.textContent=(qi+1)+'. '+item.q;box.appendChild(h);
+    item.opts.forEach(function(opt,oi){
+      var b=document.createElement('button');b.className='opt';b.textContent=opt;
+      b.addEventListener('click',function(){
+        if(box.dataset.done)return;box.dataset.done='1';answered++;
+        var btns=box.querySelectorAll('.opt');btns.forEach(function(x){x.disabled=true;});
+        btns[item.a].classList.add('correct');if(oi===item.a){correct++;}else{b.classList.add('wrong');}
+        box.querySelector('.explain').classList.add('show');
+        if(answered===QS.length)document.getElementById('score').textContent='You scored '+correct+' / '+QS.length+(correct===QS.length?' — perfect! 🎉':'. Review the explanations and revisit the sections above.');
+      });
+      box.appendChild(b);
+    });
+    var ex=document.createElement('div');ex.className='explain';ex.innerHTML='<strong>Why:</strong> '+item.ex;box.appendChild(ex);
+    quiz.appendChild(box);
+  });
+})();
+
+/* ---------- Glossary (searchable) ---------- */
+(function(){
+  var TERMS=[
+    ['Autosomal trait','A trait controlled by a gene on an autosome (a non-sex chromosome).'],
+    ['Law of Dominance','Crossing a pure dominant with a pure recessive gives hybrid offspring that show only the dominant trait.'],
+    ['Law of Segregation','During gamete formation the two alleles of each parent separate, so each gamete carries only one allele; both reappear unblended in the F2 generation.'],
+    ['Law of Independent Assortment','Alleles for different genes assort independently during meiosis — true only for genes on different chromosomes.'],
+    ['Monohybrid cross','A cross tracking a single trait; the alleles reappear unblended in the F2 generation.'],
+    ['Dihybrid cross','A cross tracking two traits, illustrating independent assortment.'],
+    ['Homozygous','Carrying two identical alleles of a gene (pure).'],
+    ['Heterozygous (hybrid)','Carrying two different alleles of a gene.'],
+    ['Test cross','Crossing a dominant-phenotype organism with a recessive one to determine if the dominant genotype is homozygous or heterozygous.'],
+    ['Incomplete dominance','Gene interaction where both alleles are partially expressed (blended), giving an intermediate or third phenotype.'],
+    ['Codominance','Both alleles in a heterozygote are fully expressed with neither dominant nor recessive and no blending.'],
+    ['Blood group inheritance','Human blood type is set by three alleles: dominant A, dominant B (A and B codominant) and recessive O.'],
+    ['Polygenic inheritance','One characteristic controlled by two or more genes, giving many intermediate traits (e.g. height, skin colour, eye colour, weight).'],
+    ['Sex-linked gene','A gene located on the X chromosome, which carries many more genes than the smaller Y.'],
+    ['Carrier female','A female with one affected X in a sex-linked recessive trait who does not show the trait; no such carrier exists for sex-linked dominant traits.'],
+    ['Sex-influenced inheritance','An autosomal trait whose expression depends on the influence of the sex hormones.'],
+    ['Pedigree','A family tree that indicates the phenotype of a certain trait across generations.'],
+    ['Linked genes','Genes inherited together because they lie physically close on the same chromosome; only crossing over can separate them.'],
+    ['Crossing over','The exchange of chromosome segments during meiosis — the only way to separate linked genes.']
+  ];
+  var host=document.getElementById('glossary');
+  function render(filter){
+    host.innerHTML='';filter=(filter||'').toLowerCase();
+    var shown=0;
+    TERMS.forEach(function(t){
+      if(filter && t[0].toLowerCase().indexOf(filter)<0 && t[1].toLowerCase().indexOf(filter)<0)return;
+      shown++;
+      var d=document.createElement('details');d.className='g';
+      d.innerHTML='<summary>'+t[0]+'</summary><p>'+t[1]+'</p>';
+      host.appendChild(d);
+    });
+    if(!shown)host.innerHTML='<p style="color:var(--muted);font-size:.88rem">No terms match “'+filter+'”.</p>';
+  }
+  render('');
+  document.getElementById('gloss-search').addEventListener('input',function(){render(this.value);});
+})();
+</script>
+</body>
+</html>

@@ -295,9 +295,9 @@
     <div class="cbar">
       <button class="btn ghost sm" id="manage-back">&larr; Portal</button>
       <span class="cbar-title">Manage</span>
-      <div class="tabs"><button class="tab on" data-tab="courses">Courses</button><button class="tab" data-tab="students">Students</button></div>
+      <div class="tabs"><button class="tab on" data-tab="courses">Courses</button><button class="tab" data-tab="students">Students</button><button class="tab" data-tab="results">Results</button></div>
     </div>
-    <div class="wrap"><div id="tab-courses"></div><div id="tab-students" style="display:none"></div></div>
+    <div class="wrap"><div id="tab-courses"></div><div id="tab-students" style="display:none"></div><div id="tab-results" style="display:none"></div></div>
   </div>
 </div>
 
@@ -906,7 +906,11 @@
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function toast(m,e){var t=$('#toast');t.textContent=m;t.className='toast show'+(e?' err':'');setTimeout(function(){t.className='toast';},2800);}
   function getProgress(){try{return JSON.parse(localStorage.getItem(PK)||'{}');}catch(e){return {};}}
-  function setDone(l,d){var p=getProgress();if(d)p[l]=1;else delete p[l];localStorage.setItem(PK,JSON.stringify(p));}
+  function setDone(l,d){var p=getProgress();if(d)p[l]=1;else delete p[l];localStorage.setItem(PK,JSON.stringify(p));
+    try{ if(state.user){ var cid=state.course?state.course.id:null;
+      if(d)sb.from('lesson_progress').upsert({user_id:state.user.id,user_email:state.user.email,course_id:cid,lesson_id:l},{onConflict:'user_id,course_id,lesson_id'}).then(function(){},function(){});
+      else sb.from('lesson_progress').delete().match({user_id:state.user.id,course_id:cid,lesson_id:l}).then(function(){},function(){}); } }catch(e){}
+  }
   function isDone(l){return !!getProgress()[l];}
 
   /* ---------- GAMIFICATION ---------- */
@@ -1290,7 +1294,8 @@
     [].forEach.call(document.querySelectorAll('.tab'),function(t){t.classList.toggle('on',t.getAttribute('data-tab')===tab);});
     $('#tab-courses').style.display=tab==='courses'?'block':'none';
     $('#tab-students').style.display=tab==='students'?'block':'none';
-    if(tab==='courses')renderManageCourses(); else renderManageStudents();
+    $('#tab-results').style.display=tab==='results'?'block':'none';
+    if(tab==='courses')renderManageCourses(); else if(tab==='students')renderManageStudents(); else renderManageResults();
   }
   function renderManageCourses(){
     var w=$('#tab-courses');w.innerHTML='';
@@ -1334,6 +1339,37 @@
       mine.forEach(function(e){var c=state.courses.filter(function(x){return x.id===e.course_id;})[0];var chip=el('span','chip',esc(c?c.title:'course #'+e.course_id)+' ');var x=el('button',null,'✕');x.title='Remove';x.addEventListener('click',function(){sb.from('enrollments').delete().eq('id',e.id).then(function(res){if(res.error){toast(res.error.message,true);return;}state.enrollments=state.enrollments.filter(function(z){return z.id!==e.id;});renderManageStudents();});});chip.appendChild(x);chips.appendChild(chip);});
       card.appendChild(chips);w.appendChild(card);
     });
+  }
+
+  function renderManageResults(){
+    var w=$('#tab-results');w.innerHTML='';
+    w.appendChild(el('div','mgr-head','<div><h2>Results</h2><p>Every student’s test scores and lesson progress — live from the database.</p></div>'));
+    var loading=el('p','hint','Loading results…');w.appendChild(loading);
+    Promise.all([
+      sb.from('test_results').select('user_email,test_key,score,total,percent,taken_at').order('taken_at',{ascending:false}),
+      sb.from('lesson_progress').select('user_email,lesson_id')
+    ]).then(function(r){
+      loading.remove();
+      if(r[0].error){w.appendChild(el('p','hint','Could not load results: '+esc(r[0].error.message)+'. Have you run supabase-portal-v2.sql yet?'));return;}
+      var results=(r[0].data)||[], prog=(r[1].data)||[], byStu={};
+      results.forEach(function(x){var k=(x.user_email||'unknown').toLowerCase();(byStu[k]=byStu[k]||{tests:[],done:0}).tests.push(x);});
+      prog.forEach(function(x){var k=(x.user_email||'unknown').toLowerCase();(byStu[k]=byStu[k]||{tests:[],done:0}).done++;});
+      var keys=Object.keys(byStu).sort();
+      if(!keys.length){w.appendChild(el('p','hint','No test attempts or progress recorded yet. Results appear here once students take tests or complete lessons.'));return;}
+      w.appendChild(el('p','hint',keys.length+' student(s) · '+results.length+' test attempt(s) recorded'));
+      keys.forEach(function(k){
+        var s=byStu[k], best={};
+        s.tests.forEach(function(t){var b=best[t.test_key];if(!b||Number(t.percent)>Number(b.percent))best[t.test_key]=t;});
+        var attempts=s.tests.length, avg=attempts?Math.round(s.tests.reduce(function(a,t){return a+Number(t.percent);},0)/attempts):0;
+        var card=el('div','scard');
+        card.appendChild(el('div','stu-top','<span class="stu-email">'+esc(k)+'</span><span class="stu-tag">'+s.done+' lessons done</span>'+(attempts?'<span class="stu-tag">'+attempts+' attempts · avg '+avg+'%</span>':'')));
+        var chips=el('div','chips');
+        var bk=Object.keys(best).sort();
+        if(!bk.length)chips.appendChild(el('span','hint','No tests taken yet'));
+        bk.forEach(function(tk){chips.appendChild(el('span','chip',esc(tk)+': '+best[tk].score+'/'+best[tk].total+' ('+Math.round(best[tk].percent)+'%)'));});
+        card.appendChild(chips);w.appendChild(card);
+      });
+    },function(e){loading.textContent='Error loading results: '+e;});
   }
 
   function showBootError(err){var g=document.getElementById('boot');if(!g)return;g.style.display='flex';g.innerHTML='<div style="max-width:440px;text-align:center;padding:1.4rem;color:#7d2c40;font-size:.9rem;line-height:1.5"><strong>The portal hit an error while loading.</strong><br><br><span style="font-family:monospace;font-size:.8rem;word-break:break-word">'+esc(String((err&&err.message)||err||'unknown'))+'</span><br><br>Please screenshot this and send it.</div>';}

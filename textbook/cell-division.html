@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Cell Division — Interactive Lesson · Gcourses</title>
+<style>
+  :root{
+    --purple:#a0509f; --lavender:#dab5d5; --blush:#f3e7f3; --deep:#3b1a3a;
+    --muted:#8a6a88; --line:rgba(218,181,213,.45); --ok:#22a745; --bad:#d9434e;
+    --cream:#fbf7fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--deep);
+    background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:1.6rem 1.2rem 4rem}
+  h1{font-size:1.85rem;font-weight:700;margin:.2rem 0 .3rem}
+  .lead{color:var(--muted);font-size:1rem;margin:0 0 1.4rem}
+  h2{font-size:1.25rem;margin:0;padding:0}
+  h3{font-size:1.02rem;margin:1.3rem 0 .4rem;color:var(--purple)}
+  p{margin:.5rem 0}
+  ul{margin:.4rem 0 .8rem;padding-left:1.2rem}
+  li{margin:.25rem 0}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--purple);background:var(--blush);border-radius:100px;padding:.2rem .7rem;margin-bottom:.7rem}
+  strong{color:var(--deep)}
+  .key{color:var(--purple);font-weight:600}
+  details.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:.8rem 0;
+    box-shadow:0 6px 22px rgba(59,26,58,.05);overflow:hidden}
+  details.sec>summary{cursor:pointer;list-style:none;padding:.95rem 1.15rem;font-size:1.1rem;font-weight:700;
+    display:flex;align-items:center;gap:.6rem;color:var(--deep)}
+  details.sec>summary::-webkit-details-marker{display:none}
+  details.sec>summary::before{content:'▸';color:var(--purple);font-size:.9rem;transition:transform .2s}
+  details.sec[open]>summary::before{transform:rotate(90deg)}
+  details.sec>summary:hover{background:var(--blush)}
+  .sec-body{padding:0 1.15rem 1.1rem}
+  .callout{background:var(--blush);border-left:3px solid var(--purple);border-radius:8px;padding:.6rem .9rem;margin:.8rem 0;font-size:.92rem}
+  .qa{background:var(--cream);border:1px dashed var(--lavender);border-radius:10px;padding:.7rem .9rem;margin:.7rem 0;font-size:.92rem}
+  table.cmp{width:100%;border-collapse:collapse;margin:.7rem 0;font-size:.88rem}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+  table.cmp th{background:var(--blush);color:var(--deep)}
+  .tbl-scroll{overflow-x:auto}
+  .q{margin:1rem 0;padding:1rem 1.1rem;background:#fff;border:1px solid var(--line);border-radius:14px}
+  .q .qtext{font-weight:600;margin-bottom:.6rem}
+  .opt{display:block;width:100%;text-align:left;font:inherit;font-size:.9rem;margin:.35rem 0;padding:.6rem .8rem;
+    border:1.5px solid var(--line);border-radius:10px;background:var(--cream);cursor:pointer;transition:.12s}
+  .opt:hover{border-color:var(--lavender)}
+  .opt.correct{border-color:var(--ok);background:rgba(34,167,69,.1);color:#197a34}
+  .opt.wrong{border-color:var(--bad);background:rgba(217,67,78,.08);color:#a82d36}
+  .opt:disabled{cursor:default}
+  .explain{margin-top:.5rem;font-size:.83rem;color:var(--muted);display:none}
+  .explain.show{display:block}
+  #score{font-weight:700;color:var(--purple);margin-top:.8rem;font-size:.95rem}
+  .gloss-search{width:100%;padding:.6rem .8rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:.9rem;margin:.4rem 0 .8rem}
+  details.g{background:#fff;border:1px solid var(--line);border-radius:12px;margin:.4rem 0;padding:.1rem .9rem}
+  details.g summary{cursor:pointer;font-weight:600;padding:.55rem 0;color:var(--deep);list-style:none;font-size:.92rem}
+  details.g summary::-webkit-details-marker{display:none}
+  details.g summary::before{content:'+';color:var(--purple);font-weight:700;margin-right:.5rem}
+  details.g[open] summary::before{content:'–'}
+  details.g p{font-size:.86rem;color:var(--muted);margin:0 0 .65rem}
+  .cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--purple);color:#fff;text-decoration:none;
+    font-weight:600;font-size:.95rem;border-radius:100px;padding:.7rem 1.4rem;margin:.6rem 0}
+  .cta:hover{background:#8a4489}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">Chapter 2 · Module 3</span>
+  <h1>Cell Division</h1>
+  <p class="lead">Chromosomes, the cell cycle, and the two ways cells divide — mitosis for growth and repair, meiosis for making gametes. Includes crossing over, cytokinesis, and how to count cells and DNA after division. Sections are collapsible; use the glossary for fast revision.</p>
+
+  <details class="sec" open><summary>1 · Chromosomes &amp; the human karyotype</summary><div class="sec-body">
+    <p><span class="key">Chromosomes</span> are thread-like structures (chromatin) inside the nucleus of eukaryotic cells and in the cytoplasm of prokaryotic cells. During cell division, chromatin condenses into visible chromosomes. Each chromosome is made of protein (<strong>histones</strong>) and a single molecule of DNA, and chromosomes are passed from parents to offspring to transmit traits.</p>
+    <h3>Human chromosomes</h3>
+    <p>Each human cell normally holds <strong>23 pairs of chromosomes = 46 in total</strong>. Twenty-two pairs are <strong>autosomes</strong>, which look the same in males and females. The 23rd pair are the <strong>sex chromosomes</strong>: females have two X (XX), males have one X and one Y (XY).</p>
+    <h3>Karyotype</h3>
+    <p>A <span class="key">karyotype</span> is a lab-produced image of a person's chromosomes, isolated from a single cell and arranged in numerical order. It is used to detect abnormalities in chromosome number or structure.</p>
+    <h3>Homologous chromosomes</h3>
+    <p>In diploid cells, <strong>homologous chromosomes</strong> are pairs with approximately the same length, the same centromere position, the same staining pattern, and genes at the same corresponding loci. One is inherited from the mother and one from the father.</p>
+  </div></details>
+
+  <details class="sec"><summary>2 · Diploid vs haploid, somatic vs reproductive cells</summary><div class="sec-body">
+    <p><strong>Diploid cells (2N)</strong> contain two sets of chromosomes; <strong>haploid cells (N)</strong> contain one set. In sexually reproducing organisms there are two cell types:</p>
+    <div class="tbl-scroll"><table class="cmp">
+      <tr><th></th><th>Somatic cells</th><th>Reproductive cells</th></tr>
+      <tr><td>Location</td><td>Most body cells</td><td>In the reproductive organs</td></tr>
+      <tr><td>Chromosome number</td><td>Diploid (2N) = 46</td><td>Also diploid (2N) = 46 before division</td></tr>
+      <tr><td>Type of division</td><td>Mitosis</td><td>Meiosis</td></tr>
+      <tr><td>Result</td><td>2 diploid daughter cells</td><td>4 haploid daughter cells (gametes)</td></tr>
+    </table></div>
+  </div></details>
+
+  <details class="sec"><summary>3 · The cell cycle</summary><div class="sec-body">
+    <p>The cell cycle has two broad stages: interphase (growth and DNA copying) and the M phase (division).</p>
+    <h3>Interphase</h3>
+    <ul>
+      <li><strong>G₁ phase (first gap)</strong> — the cell grows physically larger and organelles are copied.</li>
+      <li><strong>S phase (synthesis)</strong> — the cell makes a complete copy of its nuclear DNA (<span class="key">DNA replication</span>). Each chromosome (one chromatid) duplicates into two chromatids.</li>
+      <li><strong>G₂ phase (second gap)</strong> — the cell grows more, makes proteins and organelles, and reorganises in preparation for mitosis.</li>
+    </ul>
+    <h3>M phase</h3>
+    <p>The cell divides its copied DNA and cytoplasm to form two new cells. It includes two processes: <strong>mitosis</strong> (division of the nucleus) and <strong>cytokinesis</strong> (division of the cytoplasm). In plants, cytokinesis forms a <strong>cell plate</strong> between the daughter cells; in animals it forms a <strong>cleavage furrow</strong>.</p>
+    <div class="callout"><strong>Cancer</strong> is caused by mutations in the proteins that control the cell cycle, leading to rapid, uncontrolled cell division.</div>
+  </div></details>
+
+  <details class="sec"><summary>4 · Mitosis — the four phases</summary><div class="sec-body">
+    <p>Mitosis produces two genetically identical diploid cells. Karyotypes are prepared from mitotic cells arrested at <strong>metaphase</strong>, when chromosomes are most condensed.</p>
+    <ul>
+      <li><strong>1. Prophase</strong> — the nuclear membrane breaks down and disappears; chromosomes condense and become visible for the first time; centrioles migrate to the poles and spread spindle fibres; the nucleolus disappears.</li>
+      <li><strong>2. Metaphase</strong> — chromosomes line up in a single line across the middle of the cell.</li>
+      <li><strong>3. Anaphase</strong> — the centromere breaks down and each sister chromatid migrates away toward opposite poles.</li>
+      <li><strong>4. Telophase</strong> — two nuclear membranes reappear, giving two nuclei still within one cell.</li>
+    </ul>
+    <p>Complete cytoplasmic division then occurs in <strong>cytokinesis</strong>.</p>
+  </div></details>
+
+  <details class="sec"><summary>5 · Meiosis &amp; crossing over</summary><div class="sec-body">
+    <p>Meiosis occurs during the formation of sex cells (gametes). It <strong>produces haploid gametes and increases genetic variation</strong>. The parent cell is diploid (2n) and its DNA replicates before division. There are <strong>two divisions</strong> — Meiosis I produces haploid (n) cells, and in Meiosis II those haploid cells divide again — giving <strong>4 daughter cells</strong> that are haploid, have half the parent's chromosome number, and are genetically different from the parent and from each other.</p>
+    <h3>Mitosis vs meiosis</h3>
+    <div class="tbl-scroll"><table class="cmp">
+      <tr><th></th><th>Mitosis</th><th>Meiosis</th></tr>
+      <tr><td>Occurs in</td><td>Body (somatic) cells</td><td>Formation of gametes (sex cells)</td></tr>
+      <tr><td>Divisions</td><td>One</td><td>Two (Meiosis I &amp; II)</td></tr>
+      <tr><td>Daughter cells</td><td>2</td><td>4</td></tr>
+      <tr><td>Ploidy of product</td><td>Diploid (2n)</td><td>Haploid (n)</td></tr>
+      <tr><td>Genetics of product</td><td>Identical to parent</td><td>Different from parent and each other</td></tr>
+    </table></div>
+    <h3>Crossing over</h3>
+    <p><span class="key">Crossing over</span> increases genetic diversity. It is the exchange of chromosome segments between homologous chromosomes, producing new gene combinations, and it occurs during <strong>Prophase I of Meiosis I</strong>.</p>
+  </div></details>
+
+  <details class="sec"><summary>6 · Cytokinesis, and counting cells &amp; DNA</summary><div class="sec-body">
+    <h3>Cytokinesis: animals vs plants</h3>
+    <ul>
+      <li><strong>Animal cells</strong> — an actin ring contracts to form a cleavage furrow that pinches the cell into two daughter cells.</li>
+      <li><strong>Plant cells</strong> — a cell plate forms between the two daughter cells and develops into a new cell wall separating them.</li>
+    </ul>
+    <h3>Amount of DNA during division</h3>
+    <div class="tbl-scroll"><table class="cmp">
+      <tr><th>Stage</th><th>DNA / number of chromatids</th><th>DNA in daughter cell</th></tr>
+      <tr><td>After S-phase replication</td><td>Doubled (×2)</td><td>Same</td></tr>
+      <tr><td>After mitosis</td><td>Divided by 2 (half)</td><td>Same</td></tr>
+      <tr><td>After meiosis</td><td>Divided by 4</td><td>Divided by 2 (half)</td></tr>
+    </table></div>
+    <h3>Counting cells</h3>
+    <p>Number of cells after several divisions = <strong>2<sup>(number of divisions)</sup></strong>. After 1 division → 2 cells; after 2 → 4; after 3 → 8; after <em>n</em> → 2<sup>n</sup>. So a cell dividing 5 times gives 2⁵ = 32 cells.</p>
+    <p>If a mother cell has X units of DNA, the <strong>total</strong> DNA across all cells after division = X × 2<sup>(number of divisions)</sup>. Example: a mother cell with 10 units dividing 3 times gives a total of 10 × 2³ = 80 units — each cell still has 10, but the sum is 80.</p>
+  </div></details>
+
+  <h2 style="margin:2rem 0 .3rem">Check your understanding</h2>
+  <p class="lead" style="margin:.2rem 0 .6rem">A quick self-check drawn straight from the module. Full timed practice is in the test below.</p>
+  <div id="quiz"></div>
+  <div id="score"></div>
+
+  <h2 style="margin:2rem 0 .3rem">Glossary</h2>
+  <input class="gloss-search" id="gloss-search" placeholder="Search terms…" />
+  <div id="glossary"></div>
+
+  <h2 style="margin:2rem 0 .3rem">Ready to test yourself?</h2>
+  <p>Try the full timed practice test for this module.</p>
+  <a class="cta" href="/textbook/revision.html?t=ch2-m3-cell-division">📝 Start the Cell Division practice test</a>
+</div>
+
+<script>
+(function(){
+  var QS=[
+    {q:'DNA replication occurs during which phase of the cell cycle?',opts:['G₁','S phase','G₂','M phase'],a:1,ex:'DNA is copied during the S (synthesis) phase of interphase.'},
+    {q:'Chromosomes line up at the centre of the cell during:',opts:['Prophase','Metaphase','Anaphase','Telophase'],a:1,ex:'In metaphase the chromosomes line up in a single line across the middle.'},
+    {q:'Which process produces haploid cells?',opts:['Mitosis','Cytokinesis','Meiosis','DNA replication'],a:2,ex:'Meiosis is the reduction division that produces haploid gametes.'},
+    {q:'A diploid cell has 46 chromosomes. After mitosis, each daughter cell has:',opts:['23','46','92','0'],a:1,ex:'Mitosis maintains the chromosome number, so each daughter cell keeps 46.'},
+    {q:'Crossing over occurs between:',opts:['Sister chromatids','Homologous chromosomes','Ribosomes','Centrioles'],a:1,ex:'Crossing over exchanges segments between homologous chromosomes during Prophase I.'}
+  ];
+  var quiz=document.getElementById('quiz'),answered=0,correct=0;
+  QS.forEach(function(item,qi){
+    var box=document.createElement('div');box.className='q';
+    var h=document.createElement('div');h.className='qtext';h.textContent=(qi+1)+'. '+item.q;box.appendChild(h);
+    item.opts.forEach(function(opt,oi){
+      var b=document.createElement('button');b.className='opt';b.textContent=opt;
+      b.addEventListener('click',function(){
+        if(box.dataset.done)return;box.dataset.done='1';answered++;
+        var btns=box.querySelectorAll('.opt');btns.forEach(function(x){x.disabled=true;});
+        btns[item.a].classList.add('correct');if(oi===item.a){correct++;}else{b.classList.add('wrong');}
+        box.querySelector('.explain').classList.add('show');
+        if(answered===QS.length)document.getElementById('score').textContent='You scored '+correct+' / '+QS.length+(correct===QS.length?' — perfect! 🎉':'. Review the explanations, then try the full test.');
+      });
+      box.appendChild(b);
+    });
+    var ex=document.createElement('div');ex.className='explain';ex.innerHTML='<strong>Why:</strong> '+item.ex;box.appendChild(ex);
+    quiz.appendChild(box);
+  });
+})();
+
+(function(){
+  var TERMS=[
+    ['Chromosome','A thread-like structure of DNA and histone protein that carries genes.'],
+    ['Chromatin','The uncondensed thread-like form of chromosomes inside the nucleus.'],
+    ['Histones','Proteins that DNA wraps around within a chromosome.'],
+    ['Autosome','A non-sex chromosome; humans have 22 pairs that look alike in both sexes.'],
+    ['Sex chromosomes','The 23rd pair: XX in females, XY in males.'],
+    ['Karyotype','A lab image of a cell’s chromosomes arranged in order, used to detect abnormalities.'],
+    ['Homologous chromosomes','A matching pair of chromosomes (one from each parent) with the same length, centromere position and gene loci.'],
+    ['Diploid (2N)','A cell containing two sets of chromosomes (46 in humans).'],
+    ['Haploid (N)','A cell containing one set of chromosomes (a gamete).'],
+    ['Somatic cell','A body cell that divides by mitosis.'],
+    ['Interphase','The growth-and-copy stage of the cell cycle (G₁, S and G₂).'],
+    ['G₁ phase','First gap phase: the cell grows and copies its organelles.'],
+    ['S phase','Synthesis phase: DNA is replicated.'],
+    ['G₂ phase','Second gap phase: more growth and preparation for mitosis.'],
+    ['DNA replication','The copying of DNA during S phase so each daughter cell gets an identical copy.'],
+    ['M phase','The division stage: mitosis plus cytokinesis.'],
+    ['Mitosis','Nuclear division producing two genetically identical diploid cells.'],
+    ['Prophase','Mitotic phase: nuclear membrane breaks down, chromosomes become visible, spindle forms.'],
+    ['Metaphase','Mitotic phase: chromosomes line up across the middle of the cell.'],
+    ['Anaphase','Mitotic phase: sister chromatids separate and move to opposite poles.'],
+    ['Telophase','Mitotic phase: two nuclear membranes reappear, giving two nuclei.'],
+    ['Meiosis','Two-division process forming four haploid, genetically varied gametes.'],
+    ['Crossing over','Exchange of segments between homologous chromosomes in Prophase I, increasing variation.'],
+    ['Cytokinesis','Division of the cytoplasm into two cells (cleavage furrow in animals, cell plate in plants).'],
+    ['Cleavage furrow','The pinching in of an animal cell during cytokinesis, formed by an actin ring.'],
+    ['Cell plate','The structure forming a new cell wall between dividing plant cells.'],
+    ['Cancer','Uncontrolled cell division caused by mutations in cell-cycle control proteins.']
+  ];
+  var host=document.getElementById('glossary');
+  function render(filter){
+    host.innerHTML='';filter=(filter||'').toLowerCase();var shown=0;
+    TERMS.forEach(function(t){
+      if(filter && t[0].toLowerCase().indexOf(filter)<0 && t[1].toLowerCase().indexOf(filter)<0)return;
+      shown++;var d=document.createElement('details');d.className='g';
+      d.innerHTML='<summary>'+t[0]+'</summary><p>'+t[1]+'</p>';host.appendChild(d);
+    });
+    if(!shown)host.innerHTML='<p style="color:var(--muted);font-size:.88rem">No terms match that search.</p>';
+  }
+  render('');
+  document.getElementById('gloss-search').addEventListener('input',function(){render(this.value);});
+})();
+</script>
+</body>
+</html>

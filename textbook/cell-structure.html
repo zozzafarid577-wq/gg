@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Cell Structure — Interactive Lesson · Gcourses</title>
+<style>
+  :root{
+    --purple:#a0509f; --lavender:#dab5d5; --blush:#f3e7f3; --deep:#3b1a3a;
+    --muted:#8a6a88; --line:rgba(218,181,213,.45); --ok:#22a745; --bad:#d9434e;
+    --cream:#fbf7fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--deep);
+    background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:1.6rem 1.2rem 4rem}
+  h1{font-size:1.85rem;font-weight:700;margin:.2rem 0 .3rem}
+  .lead{color:var(--muted);font-size:1rem;margin:0 0 1.4rem}
+  h2{font-size:1.25rem;margin:0;padding:0}
+  h3{font-size:1.02rem;margin:1.3rem 0 .4rem;color:var(--purple)}
+  p{margin:.5rem 0}
+  ul{margin:.4rem 0 .8rem;padding-left:1.2rem}
+  li{margin:.25rem 0}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--purple);background:var(--blush);border-radius:100px;padding:.2rem .7rem;margin-bottom:.7rem}
+  strong{color:var(--deep)}
+  .key{color:var(--purple);font-weight:600}
+  details.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:.8rem 0;
+    box-shadow:0 6px 22px rgba(59,26,58,.05);overflow:hidden}
+  details.sec>summary{cursor:pointer;list-style:none;padding:.95rem 1.15rem;font-size:1.1rem;font-weight:700;
+    display:flex;align-items:center;gap:.6rem;color:var(--deep)}
+  details.sec>summary::-webkit-details-marker{display:none}
+  details.sec>summary::before{content:'▸';color:var(--purple);font-size:.9rem;transition:transform .2s}
+  details.sec[open]>summary::before{transform:rotate(90deg)}
+  details.sec>summary:hover{background:var(--blush)}
+  .sec-body{padding:0 1.15rem 1.1rem}
+  .callout{background:var(--blush);border-left:3px solid var(--purple);border-radius:8px;padding:.6rem .9rem;margin:.8rem 0;font-size:.92rem}
+  .qa{background:var(--cream);border:1px dashed var(--lavender);border-radius:10px;padding:.7rem .9rem;margin:.7rem 0;font-size:.92rem}
+  table.cmp{width:100%;border-collapse:collapse;margin:.7rem 0;font-size:.88rem}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+  table.cmp th{background:var(--blush);color:var(--deep)}
+  .tbl-scroll{overflow-x:auto}
+  .q{margin:1rem 0;padding:1rem 1.1rem;background:#fff;border:1px solid var(--line);border-radius:14px}
+  .q .qtext{font-weight:600;margin-bottom:.6rem}
+  .opt{display:block;width:100%;text-align:left;font:inherit;font-size:.9rem;margin:.35rem 0;padding:.6rem .8rem;
+    border:1.5px solid var(--line);border-radius:10px;background:var(--cream);cursor:pointer;transition:.12s}
+  .opt:hover{border-color:var(--lavender)}
+  .opt.correct{border-color:var(--ok);background:rgba(34,167,69,.1);color:#197a34}
+  .opt.wrong{border-color:var(--bad);background:rgba(217,67,78,.08);color:#a82d36}
+  .opt:disabled{cursor:default}
+  .explain{margin-top:.5rem;font-size:.83rem;color:var(--muted);display:none}
+  .explain.show{display:block}
+  #score{font-weight:700;color:var(--purple);margin-top:.8rem;font-size:.95rem}
+  .gloss-search{width:100%;padding:.6rem .8rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:.9rem;margin:.4rem 0 .8rem}
+  details.g{background:#fff;border:1px solid var(--line);border-radius:12px;margin:.4rem 0;padding:.1rem .9rem}
+  details.g summary{cursor:pointer;font-weight:600;padding:.55rem 0;color:var(--deep);list-style:none;font-size:.92rem}
+  details.g summary::-webkit-details-marker{display:none}
+  details.g summary::before{content:'+';color:var(--purple);font-weight:700;margin-right:.5rem}
+  details.g[open] summary::before{content:'–'}
+  details.g p{font-size:.86rem;color:var(--muted);margin:0 0 .65rem}
+  .cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--purple);color:#fff;text-decoration:none;
+    font-weight:600;font-size:.95rem;border-radius:100px;padding:.7rem 1.4rem;margin:.6rem 0}
+  .cta:hover{background:#8a4489}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">Chapter 2 · Module 1</span>
+  <h1>Cell Structure</h1>
+  <p class="lead">Foundations of life — the cell theory, how prokaryotes differ from eukaryotes, every organelle and its job, and the tools we use to study cells. Sections are collapsible, so open them one at a time. Use the glossary for fast revision.</p>
+
+  <details class="sec" open><summary>1 · The cell theory &amp; the characteristics of life</summary><div class="sec-body">
+    <p><strong>Modern cell theory</strong> states that:</p>
+    <ul>
+      <li>All living things are composed of cells.</li>
+      <li>Cells are the basic unit of all organisms.</li>
+      <li>All cells arise from pre-existing cells.</li>
+    </ul>
+    <p>Most plant and animal cells have diameters between <strong>10–100 micrometres (μm)</strong>. Many are much smaller — a red blood cell is only about <strong>8 μm</strong> across. Every cell is enclosed by a <span class="key">membrane</span> that regulates the passage of materials between the cell and its surroundings, and every cell contains <span class="key">nucleic acid</span>, which directs the cell's activities and controls inheritance.</p>
+    <h3>What makes something "living"?</h3>
+    <p>To be considered living, an organism must meet criteria shared by all life:</p>
+    <ul>
+      <li><strong>Cells</strong> — chemical processes are carried out through cells.</li>
+      <li><strong>Response to stimuli</strong> — sensitivity: the ability to detect and respond to surroundings.</li>
+      <li><strong>Adaptation</strong> — change over time through natural selection.</li>
+      <li><strong>Energy metabolism</strong> — eat, breathe, and excrete waste.</li>
+      <li><strong>Homeostasis</strong> — control the internal environment to keep conditions within required limits.</li>
+      <li><strong>Reproduction</strong> — produce more of the same kind of organism.</li>
+      <li><strong>Nutrition, growth &amp; development</strong> — obtain food for the energy and materials needed to grow.</li>
+    </ul>
+  </div></details>
+
+  <details class="sec"><summary>2 · Prokaryotic vs eukaryotic cells</summary><div class="sec-body">
+    <p>Cells fall into two great groups. A cell counts as <span class="key">prokaryotic</span> ("primitive") if it has only a cell membrane, cytoplasm, a chromosome and ribosomes. A <span class="key">eukaryotic</span> ("advanced") cell adds a true nucleus and membrane-bound organelles.</p>
+    <div class="tbl-scroll"><table class="cmp">
+      <tr><th>Feature</th><th>Prokaryotic cell</th><th>Eukaryotic cell</th></tr>
+      <tr><td>Size (diameter)</td><td>~0.2–2 μm</td><td>Up to ~100 μm</td></tr>
+      <tr><td>Nucleus</td><td>No nucleus (genetic material lies in the cytoplasm)</td><td>Has a true nucleus</td></tr>
+      <tr><td>Organelles</td><td>No membrane-bound organelles</td><td>Has membrane-bound organelles</td></tr>
+      <tr><td>DNA</td><td>Linear DNA and circular DNA (plasmid)</td><td>Contains DNA in the nucleus</td></tr>
+      <tr><td>Cell number</td><td>Unicellular</td><td>Unicellular and multicellular</td></tr>
+      <tr><td>Reproduction</td><td>Mitosis or binary fission</td><td>Mitosis or meiosis</td></tr>
+      <tr><td>Examples</td><td>Bacteria, Archaea</td><td>Plant, animal, fungi &amp; protista cells</td></tr>
+    </table></div>
+    <p>Features of prokaryotic organisms: they are single-celled, they have no nucleus, and the nuclear material sits free in the cytoplasm.</p>
+    <div class="callout"><strong>Plant cells</strong> are eukaryotic cells that carry three extra structures animal cells lack: a <strong>cell wall</strong>, <strong>chloroplasts</strong>, and a large <strong>permanent vacuole</strong>.</div>
+  </div></details>
+
+  <details class="sec"><summary>3 · Cell organelles — the specialised machinery</summary><div class="sec-body">
+    <p>Organelles are specialised structures within a cell that carry out specific functions. <strong>Only four structures are found in all cells:</strong> the ribosome, chromosomes, cytoplasm and cell membrane. Membrane-bound organelles such as mitochondria, the Golgi body and the endoplasmic reticulum are found in eukaryotic cells only. <strong>Double-membrane organelles</strong> are the mitochondria, chloroplast and nucleus.</p>
+
+    <h3>Ribosomes</h3>
+    <p>The <span class="key">site of protein synthesis</span>, found in all cells. Ribosomes are particles made of ribosomal RNA and protein. They float freely in the cytoplasm or bind to the endoplasmic reticulum; a protein-rich cell such as a human liver cell holds millions. They are the smallest organelle and are only visible under the electron microscope. <strong>Free ribosomes</strong> make proteins for use in the cytosol; <strong>bound ribosomes</strong> (on the ER) make proteins for export or for membranes.</p>
+
+    <h3>Nucleus (eukaryotes only)</h3>
+    <p>Controls all cell activities. It holds chromosomes made of DNA wrapped around proteins called <span class="key">histones</span> into a <span class="key">chromatin</span> network. Chromosomes contain <strong>genes</strong> — bits of DNA that code for polypeptides. The nucleus is bounded by a selectively permeable double membrane (envelope) whose pores let large molecules such as RNA move out into the cytoplasm.</p>
+
+    <h3>Nucleolus</h3>
+    <p>A prominent region inside the nucleus of a non-dividing cell where the components of ribosomes (and ribosomal RNA) are synthesised.</p>
+
+    <h3>Endoplasmic reticulum (ER) — eukaryotes only</h3>
+    <p>A single-membrane system of channels that traverses the cytoplasm. It comes in two forms:</p>
+    <ul>
+      <li><strong>Rough ER</strong> — studded with ribosomes; the site of protein synthesis and transport through the cytoplasm.</li>
+      <li><strong>Smooth ER</strong> — synthesises steroid hormones and other lipids, connects the rough ER to the Golgi apparatus, detoxifies the cell, and handles carbohydrate (glycogen) metabolism.</li>
+    </ul>
+
+    <h3>Golgi apparatus (eukaryotes only)</h3>
+    <p>Flattened membrane sacs stacked on one another. It modifies, stores, packs, ships and secretes the protein substances made in the rough ER, and it produces lysosomes and exocytic vesicles/vacuoles.</p>
+
+    <h3>Lysosomes (animal cells)</h3>
+    <p>The site of intracellular digestion — a single-membrane sac of hydrolytic (digestive) enzymes that break down foreign bodies like viruses and bacteria, worn-out organelles and lipids. In <strong>apoptosis</strong>, lysosomes rupture inside a precancerous cell and release enzymes that kill it. <strong>Tay-Sachs disease</strong> is a genetic disorder caused by absent lysosome function, letting fatty acids build to toxic levels in the brain and spinal cord and damaging nerve cells.</p>
+
+    <h3>Vacuoles</h3>
+    <p>Storage bubbles that hold food, nutrients and waste. In plants they are the backbone of the cell's structure. A <strong>contractile vacuole</strong> is a regulatory organelle in freshwater protozoa (such as <em>Paramecium</em>) that collects excess fluid and periodically empties it into the surroundings.</p>
+
+    <h3>Mitochondria — the powerhouse (eukaryotes only)</h3>
+    <p>The site of cellular respiration and energy production. A double-membrane organelle that contains its own ribosomes and DNA and can self-replicate.</p>
+
+    <h3>Chloroplast (plant and algae cells)</h3>
+    <p>The site of photosynthesis. A double-membrane organelle, green because it contains chlorophyll. Like mitochondria, it has its own ribosomes and DNA and can self-replicate.</p>
+
+    <h3>Cytoskeleton</h3>
+    <p>A complex network of protein filaments extending through the cytoplasm. Two key components:</p>
+    <ul>
+      <li><strong>Microfilaments</strong> — made of the protein <em>actin</em>; they make pseudopods in amoeba (feeding and locomotion), form the cleavage furrow during animal-cell division, and make skeletal muscles contract by sliding along myosin.</li>
+      <li><strong>Microtubules</strong> — thick hollow tubes; they make up cilia and flagella (cell movement), centrioles (animal cells only) and spindle fibres (cell division).</li>
+    </ul>
+
+    <h3>Cell membrane (plasma membrane)</h3>
+    <p>A selective, semi-permeable membrane that controls what enters and leaves the cell. It is a <span class="key">fluid mosaic</span> — many particles move around to control what passes through. Its composition: a <strong>phospholipid bilayer</strong> (a hydrophilic, polar phosphate head facing out and in, a hydrophobic, non-polar fatty-acid tail in the middle), <strong>proteins</strong> (integral/channel and peripheral receptor proteins), <strong>cholesterol</strong>, and <strong>carbohydrate</strong>. Its functions include transport, enzymatic activity, signal transduction, cell–cell recognition, intercellular joining and attachment (anchoring the cell to the cytoskeleton or extracellular matrix).</p>
+
+    <h3>Cell wall</h3>
+    <p>Provides structural support and protection just outside the cell membrane. Its composition depends on the organism: <strong>bacteria</strong> use peptidoglycan, <strong>fungi</strong> use chitin, and <strong>plants &amp; algae</strong> use cellulose. Adjacent plant cells are connected by communicating cytoplasm channels called <span class="key">plasmodesmata</span>.</p>
+  </div></details>
+
+  <details class="sec"><summary>4 · Techniques to study cells</summary><div class="sec-body">
+    <h3>Ultracentrifuge (cell fractionation)</h3>
+    <p>Separates organelles according to their mass. Heavier organelles separate at lower speeds and lighter ones at faster speeds. <strong>Nuclei separate first; ribosomes separate last.</strong></p>
+    <h3>Light (phase-contrast) microscope</h3>
+    <p>Uses light to form an image. Total magnification = ocular lens × objective lens. First described in 1934 by Frits Zernike, it examines unstained, living tissue at magnifications up to about 2000×, with lower resolution than the electron microscope, and can observe real-time processes in living cells.</p>
+    <h3>Electron microscope</h3>
+    <p>Uses a beam of electrons to form an image, giving far higher magnification and resolution than a light microscope. It <strong>cannot be used on living specimens</strong> (it requires a vacuum) but shows very fine internal detail. Two types:</p>
+    <ul>
+      <li><strong>TEM</strong> (Transmission Electron Microscope) — studies internal structures of cells.</li>
+      <li><strong>SEM</strong> (Scanning Electron Microscope) — studies cell surfaces.</li>
+    </ul>
+    <h3>Tissue culture</h3>
+    <p>A research method in which fragments of animal or plant tissue are transferred to an artificial environment to survive and function. The cultured sample may be a single cell, a population of cells, or a whole or part of an organ.</p>
+  </div></details>
+
+  <h2 style="margin:2rem 0 .3rem">Check your understanding</h2>
+  <p class="lead" style="margin:.2rem 0 .6rem">A quick self-check drawn straight from the module. Full timed practice is in the test below.</p>
+  <div id="quiz"></div>
+  <div id="score"></div>
+
+  <h2 style="margin:2rem 0 .3rem">Glossary</h2>
+  <input class="gloss-search" id="gloss-search" placeholder="Search terms…" />
+  <div id="glossary"></div>
+
+  <h2 style="margin:2rem 0 .3rem">Ready to test yourself?</h2>
+  <p>Try the full timed practice test for this module.</p>
+  <a class="cta" href="/textbook/revision.html?t=ch2-m1-cell-structure">📝 Start the Cell Structure practice test</a>
+</div>
+
+<script>
+(function(){
+  var QS=[
+    {q:'Which structure is the site of protein production?',opts:['Smooth endoplasmic reticulum','Nucleolus','Ribosomes','Lysosomes'],a:2,ex:'Ribosomes are the site of protein synthesis and are found in all cells.'},
+    {q:'The site of rRNA (ribosomal RNA) production is the:',opts:['Golgi apparatus','Nucleolus','Mitochondrion','Smooth ER'],a:1,ex:'The nucleolus, inside the nucleus, synthesises the components of ribosomes and rRNA.'},
+    {q:'Which structure is common to ALL cell types?',opts:['Chloroplast','Plasma membrane','Cell wall','Mitochondria'],a:1,ex:'Every cell is enclosed by a plasma membrane; the other three are not found in all cells.'},
+    {q:'Communication across plant cell walls occurs by means of the:',opts:['Nucleus','Ribosomes','Plasmodesmata','Endoplasmic reticulum'],a:2,ex:'Plasmodesmata are cytoplasmic channels connecting adjacent plant cells.'},
+    {q:'Which distinguishes eukaryotic cells from prokaryotic cells?',opts:['Genetic material is present only in eukaryotes','A cell membrane is present only in eukaryotes','A true nucleus is present in eukaryotes but not prokaryotes','Eukaryotes are smaller than prokaryotes'],a:2,ex:'The defining difference is a true, membrane-bound nucleus, present only in eukaryotes.'}
+  ];
+  var quiz=document.getElementById('quiz'),answered=0,correct=0;
+  QS.forEach(function(item,qi){
+    var box=document.createElement('div');box.className='q';
+    var h=document.createElement('div');h.className='qtext';h.textContent=(qi+1)+'. '+item.q;box.appendChild(h);
+    item.opts.forEach(function(opt,oi){
+      var b=document.createElement('button');b.className='opt';b.textContent=opt;
+      b.addEventListener('click',function(){
+        if(box.dataset.done)return;box.dataset.done='1';answered++;
+        var btns=box.querySelectorAll('.opt');btns.forEach(function(x){x.disabled=true;});
+        btns[item.a].classList.add('correct');if(oi===item.a){correct++;}else{b.classList.add('wrong');}
+        box.querySelector('.explain').classList.add('show');
+        if(answered===QS.length)document.getElementById('score').textContent='You scored '+correct+' / '+QS.length+(correct===QS.length?' — perfect! 🎉':'. Review the explanations, then try the full test.');
+      });
+      box.appendChild(b);
+    });
+    var ex=document.createElement('div');ex.className='explain';ex.innerHTML='<strong>Why:</strong> '+item.ex;box.appendChild(ex);
+    quiz.appendChild(box);
+  });
+})();
+
+(function(){
+  var TERMS=[
+    ['Cell theory','All living things are made of cells; cells are the basic unit of life; all cells arise from pre-existing cells.'],
+    ['Prokaryotic cell','A "primitive" cell with no nucleus and no membrane-bound organelles (e.g. bacteria, archaea).'],
+    ['Eukaryotic cell','An "advanced" cell with a true nucleus and membrane-bound organelles (plant, animal, fungi, protista).'],
+    ['Organelle','A specialised structure within a cell that carries out a specific function.'],
+    ['Ribosome','Particle of rRNA and protein; the site of protein synthesis, found in all cells.'],
+    ['Nucleus','Eukaryotic organelle that controls cell activities and holds the chromosomes.'],
+    ['Nucleolus','Region inside the nucleus where ribosome components and rRNA are made.'],
+    ['Chromatin','The network of DNA wound around histone proteins inside the nucleus.'],
+    ['Histones','Proteins that DNA wraps around to form chromatin.'],
+    ['Endoplasmic reticulum','A membrane channel system through the cytoplasm; comes in rough and smooth forms.'],
+    ['Rough ER','ER studded with ribosomes; site of protein synthesis and transport.'],
+    ['Smooth ER','ER that makes lipids/steroids, detoxifies the cell, and links rough ER to the Golgi.'],
+    ['Golgi apparatus','Stacked membrane sacs that modify, pack, ship and secrete proteins; makes lysosomes.'],
+    ['Lysosome','Single-membrane sac of digestive enzymes; site of intracellular digestion (animal cells).'],
+    ['Apoptosis','Programmed cell death; lysosomes rupture and release enzymes that kill the cell.'],
+    ['Tay-Sachs disease','Disorder from absent lysosome function, causing toxic fatty-acid build-up in nerve cells.'],
+    ['Vacuole','Storage bubble for food, nutrients and waste; large and structural in plants.'],
+    ['Contractile vacuole','Organelle in freshwater protozoa that collects and expels excess water.'],
+    ['Mitochondria','Double-membrane "powerhouse"; site of cellular respiration, with its own DNA and ribosomes.'],
+    ['Chloroplast','Double-membrane organelle in plant/algae cells; site of photosynthesis, contains chlorophyll.'],
+    ['Cytoskeleton','Network of protein filaments (microfilaments and microtubules) through the cytoplasm.'],
+    ['Microfilaments','Actin filaments involved in pseudopods, the cleavage furrow and muscle contraction.'],
+    ['Microtubules','Hollow tubes forming cilia, flagella, centrioles and spindle fibres.'],
+    ['Cell membrane','Selective, semi-permeable fluid-mosaic membrane controlling what enters and leaves the cell.'],
+    ['Fluid mosaic','Model of the membrane as a moving mix of phospholipids, proteins, cholesterol and carbohydrate.'],
+    ['Phospholipid bilayer','Two layers of phospholipids: polar heads facing out/in, non-polar tails in the middle.'],
+    ['Cell wall','Support/protection layer outside the membrane: peptidoglycan (bacteria), chitin (fungi), cellulose (plants).'],
+    ['Plasmodesmata','Cytoplasmic channels that connect adjacent plant cells for communication.'],
+    ['Ultracentrifuge','Cell-fractionation tool that separates organelles by mass (nuclei first, ribosomes last).'],
+    ['Light microscope','Uses light; examines living, unstained tissue up to ~2000× with lower resolution.'],
+    ['Electron microscope','Uses an electron beam for very high magnification; TEM shows interiors, SEM shows surfaces.'],
+    ['Tissue culture','Growing fragments of tissue in an artificial environment for study.']
+  ];
+  var host=document.getElementById('glossary');
+  function render(filter){
+    host.innerHTML='';filter=(filter||'').toLowerCase();var shown=0;
+    TERMS.forEach(function(t){
+      if(filter && t[0].toLowerCase().indexOf(filter)<0 && t[1].toLowerCase().indexOf(filter)<0)return;
+      shown++;var d=document.createElement('details');d.className='g';
+      d.innerHTML='<summary>'+t[0]+'</summary><p>'+t[1]+'</p>';host.appendChild(d);
+    });
+    if(!shown)host.innerHTML='<p style="color:var(--muted);font-size:.88rem">No terms match that search.</p>';
+  }
+  render('');
+  document.getElementById('gloss-search').addEventListener('input',function(){render(this.value);});
+})();
+</script>
+</body>
+</html>

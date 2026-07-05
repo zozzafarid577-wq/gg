@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Molecular Genetics — Interactive Lesson · Gcourses</title>
+<style>
+  :root{
+    --purple:#a0509f; --lavender:#dab5d5; --blush:#f3e7f3; --deep:#3b1a3a;
+    --muted:#8a6a88; --line:rgba(218,181,213,.45); --ok:#22a745; --bad:#d9434e;
+    --cream:#fbf7fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--deep);
+    background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:1.6rem 1.2rem 4rem}
+  h1{font-size:1.85rem;font-weight:700;margin:.2rem 0 .3rem}
+  .lead{color:var(--muted);font-size:1rem;margin:0 0 1.4rem}
+  h2{font-size:1.25rem;margin:0;padding:0}
+  h3{font-size:1.02rem;margin:1.3rem 0 .4rem;color:var(--purple)}
+  p{margin:.5rem 0}
+  ul{margin:.4rem 0 .8rem;padding-left:1.2rem}
+  li{margin:.25rem 0}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--purple);background:var(--blush);border-radius:100px;padding:.2rem .7rem;margin-bottom:.7rem}
+  strong{color:var(--deep)}
+  .key{color:var(--purple);font-weight:600}
+  /* collapsible sections */
+  details.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:.8rem 0;
+    box-shadow:0 6px 22px rgba(59,26,58,.05);overflow:hidden}
+  details.sec>summary{cursor:pointer;list-style:none;padding:.95rem 1.15rem;font-size:1.1rem;font-weight:700;
+    display:flex;align-items:center;gap:.6rem;color:var(--deep)}
+  details.sec>summary::-webkit-details-marker{display:none}
+  details.sec>summary::before{content:'▸';color:var(--purple);font-size:.9rem;transition:transform .2s}
+  details.sec[open]>summary::before{transform:rotate(90deg)}
+  details.sec>summary:hover{background:var(--blush)}
+  .sec-body{padding:0 1.15rem 1.1rem}
+  .callout{background:var(--blush);border-left:3px solid var(--purple);border-radius:8px;padding:.6rem .9rem;margin:.8rem 0;font-size:.92rem}
+  .qa{background:var(--cream);border:1px dashed var(--lavender);border-radius:10px;padding:.7rem .9rem;margin:.7rem 0;font-size:.92rem}
+  table.cmp{width:100%;border-collapse:collapse;margin:.7rem 0;font-size:.88rem}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+  table.cmp th{background:var(--blush);color:var(--deep)}
+  .note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1rem 0;font-size:.9rem;color:var(--muted)}
+  /* Quiz */
+  .q{margin:1rem 0;padding:1rem 1.1rem;background:#fff;border:1px solid var(--line);border-radius:14px}
+  .q .qtext{font-weight:600;margin-bottom:.6rem}
+  .opt{display:block;width:100%;text-align:left;font:inherit;font-size:.9rem;margin:.35rem 0;padding:.6rem .8rem;
+    border:1.5px solid var(--line);border-radius:10px;background:var(--cream);cursor:pointer;transition:.12s}
+  .opt:hover{border-color:var(--lavender)}
+  .opt.correct{border-color:var(--ok);background:rgba(34,167,69,.1);color:#197a34}
+  .opt.wrong{border-color:var(--bad);background:rgba(217,67,78,.08);color:#a82d36}
+  .opt:disabled{cursor:default}
+  .explain{margin-top:.5rem;font-size:.83rem;color:var(--muted);display:none}
+  .explain.show{display:block}
+  #score{font-weight:700;color:var(--purple);margin-top:.8rem;font-size:.95rem}
+  /* Glossary */
+  .gloss-search{width:100%;padding:.6rem .8rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:.9rem;margin:.4rem 0 .8rem}
+  details.g{background:#fff;border:1px solid var(--line);border-radius:12px;margin:.4rem 0;padding:.1rem .9rem}
+  details.g summary{cursor:pointer;font-weight:600;padding:.55rem 0;color:var(--deep);list-style:none;font-size:.92rem}
+  details.g summary::-webkit-details-marker{display:none}
+  details.g summary::before{content:'+';color:var(--purple);font-weight:700;margin-right:.5rem}
+  details.g[open] summary::before{content:'–'}
+  details.g p{font-size:.86rem;color:var(--muted);margin:0 0 .65rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">Chapter 4 · Patterns of Inheritance</span>
+  <h1>Molecular Genetics</h1>
+  <p class="lead">From mutations and genetic disease to the tools of genetic engineering, DNA fingerprinting, PCR and the life cycles of viruses. Sections are collapsible, so open them one at a time, then use the glossary for fast revision.</p>
+
+  <div class="note">📝 <strong>Practice questions for this module are coming soon.</strong> A short self-check drawn from this lesson is at the bottom of the page.</div>
+
+  <details class="sec" open><summary>1 · Mutation — the basics</summary><div class="sec-body">
+    <p>A <span class="key">mutation</span> is a <strong>change in a DNA sequence</strong>. Mutations can result from:</p>
+    <ul>
+      <li>DNA-copying mistakes made during cell division</li>
+      <li>Exposure to ionizing radiation</li>
+      <li>Exposure to chemicals called <span class="key">mutagens</span></li>
+      <li>Infection by viruses</li>
+    </ul>
+    <table class="cmp">
+      <tr><th>Type</th><th>Where it occurs</th><th>Inherited?</th></tr>
+      <tr><td><strong>Somatic mutation</strong></td><td>Body cells</td><td>No — cannot be inherited</td></tr>
+      <tr><td><strong>Sex-cell mutation</strong></td><td>Gametes</td><td>Yes — can be passed to offspring</td></tr>
+    </table>
+  </div></details>
+
+  <details class="sec"><summary>2 · Gene mutations</summary><div class="sec-body">
+    <p>A <span class="key">gene mutation</span> is a change in the nucleotide sequence of a gene. The main types:</p>
+    <h3>Inversion</h3>
+    <p>A segment of a chromosome is <strong>reversed end to end</strong>.</p>
+    <h3>Frameshift mutation (deletion &amp; insertion)</h3>
+    <p>Caused by a <strong>deletion or insertion</strong> in a DNA sequence that <strong>shifts the reading of the codons and amino acids</strong>. It is the <strong>most disastrous</strong> mutation because it changes the entire amino-acid sequence of the polypeptide chain that follows.</p>
+    <h3>Substitution (point) mutation</h3>
+    <p>A single base is swapped for another. There are three outcomes:</p>
+    <ul>
+      <li><strong>Silent mutation</strong> — does not change an amino acid; no effect on the phenotype.</li>
+      <li><strong>Nonsense mutation</strong> — changes an amino acid to a <strong>STOP codon</strong>, producing a shorter polypeptide chain.</li>
+      <li><strong>Missense mutation</strong> — changes one amino acid to a <strong>different amino acid</strong>.</li>
+    </ul>
+    <h3>Translocation</h3>
+    <p>A chromosome breaks and the (typically two) fragmented pieces <strong>re-attach to different, non-homologous chromosomes</strong>.</p>
+  </div></details>
+
+  <details class="sec"><summary>3 · Diseases of genetic mutation</summary><div class="sec-body">
+    <table class="cmp">
+      <tr><th>Disease</th><th>Type of mutation</th><th>Symptoms</th></tr>
+      <tr><td><strong>Phenylketonuria (PKU)</strong></td><td>Autosomal recessive</td><td>Phenylalanine builds up in the body; without a dietary change from birth, mental retardation results.</td></tr>
+      <tr><td><strong>Cystic fibrosis</strong></td><td>Autosomal recessive</td><td>Build-up of fluid in the lungs and digestive system.</td></tr>
+      <tr><td><strong>Huntington's disease</strong></td><td>Autosomal dominant</td><td>Progressive breakdown (degeneration) of nerve cells in the brain; onset usually in middle age.</td></tr>
+      <tr><td><strong>Haemophilia</strong></td><td>Sex-linked recessive</td><td>An inherited bleeding disorder in which the blood does not clot properly.</td></tr>
+      <tr><td><strong>Colour blindness</strong></td><td>Sex-linked recessive</td><td>An inability to see the difference between certain colours.</td></tr>
+    </table>
+  </div></details>
+
+  <details class="sec"><summary>4 · Chromosomal mutations</summary><div class="sec-body">
+    <p>A <span class="key">chromosomal mutation</span> is a <strong>change in the number of chromosomes</strong>.</p>
+    <ul>
+      <li><strong>Aneuploidy</strong> — the presence of an <strong>abnormal number</strong> of chromosomes in a cell.</li>
+      <li><strong>Polyploidy</strong> — <strong>extra sets</strong> of chromosomes; common among plants.</li>
+    </ul>
+    <p>Any chromosomal mutation results from <span class="key">nondisjunction</span>, where homologous pairs fail to separate in <strong>anaphase I</strong>, or sister chromatids fail to separate in <strong>anaphase II</strong>, during cell division.</p>
+    <h3>Chromosomal abnormalities</h3>
+    <table class="cmp">
+      <tr><th>Condition</th><th>Chromosomes</th><th>Cause</th></tr>
+      <tr><td><strong>Down syndrome</strong></td><td>47 — Trisomy 21</td><td>An excess autosome at homologous pair 21.</td></tr>
+      <tr><td><strong>Turner syndrome</strong></td><td>45 — Monosomy X</td><td>Absence of one X chromosome.</td></tr>
+      <tr><td><strong>Klinefelter syndrome</strong></td><td>47</td><td>An excess X chromosome.</td></tr>
+    </table>
+  </div></details>
+
+  <details class="sec"><summary>5 · Genetic engineering — restriction enzymes</summary><div class="sec-body">
+    <p>A <span class="key">restriction enzyme</span> is a protein produced by <em>E. coli</em> bacteria that <strong>cleaves DNA at specific sites</strong> along the molecule. In the bacterial cell, restriction enzymes cleave <strong>foreign DNA</strong>, thereby eliminating infecting organisms.</p>
+    <ul>
+      <li>Each restriction enzyme recognizes a short, specific sequence of nucleotide bases — its <span class="key">recognition sequence</span>.</li>
+      <li><strong>Restriction sites</strong> are the specific nucleotide sequences recognized by restriction enzymes.</li>
+      <li><strong>Palindromic sequences</strong> are nucleic-acid sequences where one strand matches its complementary strand when read in the same direction.</li>
+    </ul>
+  </div></details>
+
+  <details class="sec"><summary>6 · Recombinant DNA technology</summary><div class="sec-body">
+    <p>A human gene is introduced into a <span class="key">plasmid</span>, which is then introduced into a <strong>bacterial cell</strong>. The bacteria use their own cellular machinery to produce the protein.</p>
+    <p>For example, <strong>insulin</strong> is regularly produced using recombinant DNA within bacteria. Recombinant technology can also be used to cure genetic diseases.</p>
+  </div></details>
+
+  <details class="sec"><summary>7 · Horizontal gene transfer in bacteria</summary><div class="sec-body">
+    <ul>
+      <li><strong>Transformation</strong> — a bacterium takes up a piece of DNA floating in its environment.</li>
+      <li><strong>Transduction</strong> — DNA is accidentally moved from one bacterium to another by a virus.</li>
+      <li><strong>Conjugation</strong> — DNA is transferred between bacteria through a tube between the cells.</li>
+    </ul>
+  </div></details>
+
+  <details class="sec"><summary>8 · Gel electrophoresis (DNA fingerprinting)</summary><div class="sec-body">
+    <p><span class="key">Gel electrophoresis</span> is based on the motion of <strong>negatively charged DNA</strong> (owing to its phosphate groups) through an <strong>agarose gel</strong> in an electric field, moving toward the <strong>positive electrode</strong>.</p>
+    <ul>
+      <li>Fragment length, size and shape influence how the DNA runs: <strong>short fragments run faster, large fragments run slowly</strong> — after the DNA is cut into segments by a restriction enzyme.</li>
+      <li>Similar DNA fragments reach the positive electrode at the same time.</li>
+    </ul>
+    <p><strong>DNA analysis is used in:</strong></p>
+    <ol>
+      <li>Crime solving</li>
+      <li>Paternity testing</li>
+      <li>Determining phylogeny (evolutionary relationships)</li>
+    </ol>
+  </div></details>
+
+  <details class="sec"><summary>9 · Polymerase chain reaction (PCR)</summary><div class="sec-body">
+    <p><span class="key">PCR</span> is used for <strong>DNA amplification</strong> — making many copies of a DNA sequence. Its three steps:</p>
+    <ol>
+      <li><strong>Denaturation</strong> — the tube containing the DNA is heated to about <strong>94 °C</strong> to break the hydrogen bonds and separate the DNA strands.</li>
+      <li><strong>Annealing</strong> — cooling to about <strong>50 °C</strong> lets DNA polymerase bind to the individual strands, and nucleotides from the added mixture pair with the separated strands. <strong>Taq polymerase</strong> — a heat-stable DNA polymerase extracted from thermophilic bacteria — is used.</li>
+      <li><strong>Extension</strong> — a new complementary strand of DNA is formed. The process is then repeated to make more copies of the DNA.</li>
+    </ol>
+  </div></details>
+
+  <details class="sec"><summary>10 · Viruses</summary><div class="sec-body">
+    <p>Viruses sit on the <strong>border between living and non-living</strong>. Each is an <span class="key">obligate intracellular parasite</span> that reproduces only inside its host. A virus consists of <strong>nucleic acid — either DNA or RNA but never both</strong> — enclosed in a <strong>protein coat (capsid)</strong>.</p>
+    <h3>DNA viruses</h3>
+    <p>Once inside the host, the viral genome enters one of two life cycles:</p>
+    <ul>
+      <li><strong>Lytic cycle</strong> — the viral genome is replicated by the host's DNA polymerase; the replicated genome is packed into a protein capsid expressed from the viral genome by the host's RNA polymerase; finally a special viral enzyme lyses the host cell membrane and new viruses escape to infect other cells.</li>
+      <li><strong>Lysogenic cycle</strong> — the viral genome is inserted into the host genome and remains dormant. Each time the host genome replicates, the viral genome replicates too, so every daughter cell carries it. When the cell comes under stress (illness, radiation, chemicals), the viral genome leaves the host genome and begins the lytic cycle (transcription and translation).</li>
+    </ul>
+    <h3>RNA viruses</h3>
+    <ul>
+      <li><strong>Lytic cycle</strong> — the RNA virus uses its own enzyme (<strong>RNA-dependent RNA polymerase</strong>) to replicate its genome, then packs it into a protein capsid expressed from its genome.</li>
+      <li><strong>Lysogenic cycle</strong> — an RNA virus that enters the lysogenic cycle is called a <span class="key">retrovirus</span>. It needs the enzyme <strong>reverse transcriptase</strong> to transcribe its RNA into DNA, which is then inserted into the host genome.</li>
+    </ul>
+    <div class="callout">Unlike other DNA polymerases, <strong>reverse transcriptase lacks proofreading</strong> and so has a high error rate during DNA synthesis — which makes it difficult to develop a vaccine for a retrovirus. <strong>HIV</strong> and <strong>coronavirus</strong> are given as examples of retroviruses.</div>
+  </div></details>
+
+  <h2 style="margin:2rem 0 .3rem">Check your understanding</h2>
+  <p style="color:var(--muted);font-size:.9rem;margin-top:0">A short self-check drawn directly from this lesson.</p>
+  <div id="quiz"></div>
+  <div id="score"></div>
+
+  <h2 style="margin:2rem 0 .3rem">Glossary</h2>
+  <input class="gloss-search" id="gloss-search" placeholder="Search terms…" />
+  <div id="glossary"></div>
+</div>
+
+<script>
+/* ---------- Quiz (drawn from source) ---------- */
+(function(){
+  var QS=[
+    {q:'Which mutation is described as the most disastrous because it changes the entire amino-acid sequence that follows?',opts:['Silent mutation','Frameshift mutation','Inversion','Missense mutation'],a:1,ex:'A frameshift (insertion or deletion) shifts the reading of the codons, altering every amino acid downstream.'},
+    {q:'A substitution that changes an amino acid to a STOP codon, giving a shorter chain, is a:',opts:['Silent mutation','Missense mutation','Nonsense mutation','Frameshift mutation'],a:2,ex:'A nonsense mutation converts an amino-acid codon into a STOP codon, truncating the polypeptide.'},
+    {q:'Down syndrome results from:',opts:['Monosomy X (45 chromosomes)','An excess autosome at pair 21 (47, Trisomy 21)','An extra X chromosome (47)','A frameshift mutation'],a:1,ex:'Down syndrome is Trisomy 21 — 47 chromosomes from an excess autosome at homologous pair 21.'},
+    {q:'In PCR, why is the solution heated to about 94 °C during denaturation?',opts:['To activate reverse transcriptase','To break the hydrogen bonds and separate the DNA strands','To cut the DNA with restriction enzymes','To attach fragments to a gel'],a:1,ex:'Denaturation heats the DNA to ~94 °C to break the hydrogen bonds and separate the two strands.'},
+    {q:'Why is it difficult to develop a vaccine for a retrovirus?',opts:['Retroviruses have no genome','Reverse transcriptase lacks proofreading and has a high error rate','Retroviruses cannot enter host cells','They contain both DNA and RNA'],a:1,ex:'Reverse transcriptase lacks proofreading, so its high error rate keeps changing the virus, making vaccines difficult (e.g. HIV, coronavirus).'}
+  ];
+  var quiz=document.getElementById('quiz'),answered=0,correct=0;
+  QS.forEach(function(item,qi){
+    var box=document.createElement('div');box.className='q';
+    var h=document.createElement('div');h.className='qtext';h.textContent=(qi+1)+'. '+item.q;box.appendChild(h);
+    item.opts.forEach(function(opt,oi){
+      var b=document.createElement('button');b.className='opt';b.textContent=opt;
+      b.addEventListener('click',function(){
+        if(box.dataset.done)return;box.dataset.done='1';answered++;
+        var btns=box.querySelectorAll('.opt');btns.forEach(function(x){x.disabled=true;});
+        btns[item.a].classList.add('correct');if(oi===item.a){correct++;}else{b.classList.add('wrong');}
+        box.querySelector('.explain').classList.add('show');
+        if(answered===QS.length)document.getElementById('score').textContent='You scored '+correct+' / '+QS.length+(correct===QS.length?' — perfect! 🎉':'. Review the explanations and revisit the sections above.');
+      });
+      box.appendChild(b);
+    });
+    var ex=document.createElement('div');ex.className='explain';ex.innerHTML='<strong>Why:</strong> '+item.ex;box.appendChild(ex);
+    quiz.appendChild(box);
+  });
+})();
+
+/* ---------- Glossary (searchable) ---------- */
+(function(){
+  var TERMS=[
+    ['Mutation','A change in a DNA sequence; may arise from copying errors, ionizing radiation, mutagens, or viral infection.'],
+    ['Mutagen','A chemical that causes mutations.'],
+    ['Somatic mutation','A mutation in body cells that cannot be inherited.'],
+    ['Sex-cell mutation','A mutation in gametes that can be passed to offspring.'],
+    ['Gene mutation','A change in the nucleotide sequence of a gene.'],
+    ['Inversion','A gene mutation in which a chromosome segment is reversed end to end.'],
+    ['Frameshift mutation','A deletion or insertion that shifts the reading of codons, changing every amino acid downstream; the most disastrous type.'],
+    ['Silent mutation','A substitution that does not change an amino acid and has no effect on the phenotype.'],
+    ['Nonsense mutation','A substitution that changes an amino acid to a STOP codon, giving a shorter polypeptide chain.'],
+    ['Missense mutation','A substitution that changes one amino acid to a different amino acid.'],
+    ['Translocation','A mutation where a chromosome breaks and its pieces re-attach to different, non-homologous chromosomes.'],
+    ['Aneuploidy','The presence of an abnormal number of chromosomes in a cell.'],
+    ['Polyploidy','Having extra sets of chromosomes; common among plants.'],
+    ['Nondisjunction','Failure of homologous pairs to separate in anaphase I, or sister chromatids in anaphase II, causing chromosomal mutations.'],
+    ['Down syndrome','Trisomy 21 (47 chromosomes) from an excess autosome at homologous pair 21.'],
+    ['Turner syndrome','Monosomy X (45 chromosomes) from the absence of one X chromosome.'],
+    ['Klinefelter syndrome','A condition (47 chromosomes) resulting from an excess X chromosome.'],
+    ['Restriction enzyme','A protein from E. coli that cleaves DNA at specific recognition sequences; used to cut foreign DNA.'],
+    ['Recognition sequence','The short, specific nucleotide sequence a restriction enzyme recognizes.'],
+    ['Restriction site','The specific nucleotide sequence recognized and cut by a restriction enzyme.'],
+    ['Palindromic sequence','A nucleic-acid sequence whose strand matches its complementary strand when read in the same direction.'],
+    ['Recombinant DNA technology','Inserting a gene into a plasmid, then into bacteria, so the bacteria produce the protein (e.g. insulin).'],
+    ['Plasmid','A small DNA molecule into which a gene is introduced before transfer into a bacterial cell.'],
+    ['Transformation','Horizontal gene transfer where a bacterium takes up DNA from its environment.'],
+    ['Transduction','Horizontal gene transfer where DNA is moved between bacteria by a virus.'],
+    ['Conjugation','Horizontal gene transfer where DNA passes between bacteria through a tube between cells.'],
+    ['Gel electrophoresis','DNA fingerprinting technique that moves negatively charged DNA through agarose toward the positive electrode; short fragments run faster.'],
+    ['PCR','Polymerase chain reaction — amplifies DNA through denaturation, annealing and extension.'],
+    ['Taq polymerase','A heat-stable DNA polymerase from thermophilic bacteria, used in PCR.'],
+    ['Virus','A borderline living/non-living obligate intracellular parasite made of nucleic acid (DNA or RNA, never both) in a protein capsid.'],
+    ['Capsid','The protein coat that encloses a virus’s nucleic acid.'],
+    ['Lytic cycle','A viral life cycle where the genome replicates, is packed into capsids, and lyses the host cell to release new viruses.'],
+    ['Lysogenic cycle','A viral life cycle where the genome inserts into the host genome and stays dormant, replicating with the host until stress triggers the lytic cycle.'],
+    ['Retrovirus','An RNA virus that enters the lysogenic cycle, using reverse transcriptase to make DNA (e.g. HIV, coronavirus).'],
+    ['Reverse transcriptase','The enzyme that transcribes retroviral RNA into DNA; it lacks proofreading and has a high error rate.']
+  ];
+  var host=document.getElementById('glossary');
+  function render(filter){
+    host.innerHTML='';filter=(filter||'').toLowerCase();
+    var shown=0;
+    TERMS.forEach(function(t){
+      if(filter && t[0].toLowerCase().indexOf(filter)<0 && t[1].toLowerCase().indexOf(filter)<0)return;
+      shown++;
+      var d=document.createElement('details');d.className='g';
+      d.innerHTML='<summary>'+t[0]+'</summary><p>'+t[1]+'</p>';
+      host.appendChild(d);
+    });
+    if(!shown)host.innerHTML='<p style="color:var(--muted);font-size:.88rem">No terms match “'+filter+'”.</p>';
+  }
+  render('');
+  document.getElementById('gloss-search').addEventListener('input',function(){render(this.value);});
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,11 @@
 
 .DS_Store
+.venv/
+ocr_output/
 
 # Textbook workspace — keep local only, never deploy
 book/
+
+# Large source PDFs (exceed GitHub's 100MB limit / not needed for deploy)
+textbook/ACT E-Book.pdf
+drive-download-*/

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>DNA Replication &amp; Protein Synthesis — Interactive Lesson · Gcourses</title>
+<style>
+  :root{
+    --purple:#a0509f; --lavender:#dab5d5; --blush:#f3e7f3; --deep:#3b1a3a;
+    --muted:#8a6a88; --line:rgba(218,181,213,.45); --ok:#22a745; --bad:#d9434e;
+    --cream:#fbf7fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--deep);
+    background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:1.6rem 1.2rem 4rem}
+  h1{font-size:1.85rem;font-weight:700;margin:.2rem 0 .3rem}
+  .lead{color:var(--muted);font-size:1rem;margin:0 0 1.4rem}
+  h2{font-size:1.25rem;margin:0;padding:0}
+  h3{font-size:1.02rem;margin:1.3rem 0 .4rem;color:var(--purple)}
+  p{margin:.5rem 0}
+  ul{margin:.4rem 0 .8rem;padding-left:1.2rem}
+  li{margin:.25rem 0}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--purple);background:var(--blush);border-radius:100px;padding:.2rem .7rem;margin-bottom:.7rem}
+  strong{color:var(--deep)}
+  .key{color:var(--purple);font-weight:600}
+  details.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:.8rem 0;
+    box-shadow:0 6px 22px rgba(59,26,58,.05);overflow:hidden}
+  details.sec>summary{cursor:pointer;list-style:none;padding:.95rem 1.15rem;font-size:1.1rem;font-weight:700;
+    display:flex;align-items:center;gap:.6rem;color:var(--deep)}
+  details.sec>summary::-webkit-details-marker{display:none}
+  details.sec>summary::before{content:'▸';color:var(--purple);font-size:.9rem;transition:transform .2s}
+  details.sec[open]>summary::before{transform:rotate(90deg)}
+  details.sec>summary:hover{background:var(--blush)}
+  .sec-body{padding:0 1.15rem 1.1rem}
+  .callout{background:var(--blush);border-left:3px solid var(--purple);border-radius:8px;padding:.6rem .9rem;margin:.8rem 0;font-size:.92rem}
+  .note{background:#fff6f8;border:1px solid var(--lavender);border-left:3px solid var(--bad);border-radius:8px;padding:.6rem .9rem;margin:.8rem 0;font-size:.9rem;color:#a82d36}
+  .qa{background:var(--cream);border:1px dashed var(--lavender);border-radius:10px;padding:.7rem .9rem;margin:.7rem 0;font-size:.92rem}
+  table.cmp{width:100%;border-collapse:collapse;margin:.7rem 0;font-size:.88rem}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+  table.cmp th{background:var(--blush);color:var(--deep)}
+  .tbl-scroll{overflow-x:auto}
+  .q{margin:1rem 0;padding:1rem 1.1rem;background:#fff;border:1px solid var(--line);border-radius:14px}
+  .q .qtext{font-weight:600;margin-bottom:.6rem}
+  .opt{display:block;width:100%;text-align:left;font:inherit;font-size:.9rem;margin:.35rem 0;padding:.6rem .8rem;
+    border:1.5px solid var(--line);border-radius:10px;background:var(--cream);cursor:pointer;transition:.12s}
+  .opt:hover{border-color:var(--lavender)}
+  .opt.correct{border-color:var(--ok);background:rgba(34,167,69,.1);color:#197a34}
+  .opt.wrong{border-color:var(--bad);background:rgba(217,67,78,.08);color:#a82d36}
+  .opt:disabled{cursor:default}
+  .explain{margin-top:.5rem;font-size:.83rem;color:var(--muted);display:none}
+  .explain.show{display:block}
+  #score{font-weight:700;color:var(--purple);margin-top:.8rem;font-size:.95rem}
+  .gloss-search{width:100%;padding:.6rem .8rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:.9rem;margin:.4rem 0 .8rem}
+  details.g{background:#fff;border:1px solid var(--line);border-radius:12px;margin:.4rem 0;padding:.1rem .9rem}
+  details.g summary{cursor:pointer;font-weight:600;padding:.55rem 0;color:var(--deep);list-style:none;font-size:.92rem}
+  details.g summary::-webkit-details-marker{display:none}
+  details.g summary::before{content:'+';color:var(--purple);font-weight:700;margin-right:.5rem}
+  details.g[open] summary::before{content:'–'}
+  details.g p{font-size:.86rem;color:var(--muted);margin:0 0 .65rem}
+  .cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--purple);color:#fff;text-decoration:none;
+    font-weight:600;font-size:.95rem;border-radius:100px;padding:.7rem 1.4rem;margin:.6rem 0}
+  .cta:hover{background:#8a4489}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">Chapter 2 · Module 4</span>
+  <h1>DNA Replication &amp; Protein Synthesis</h1>
+  <p class="lead">The structure of DNA, how it copies itself, and how the code in a gene becomes a protein — transcription, RNA processing and translation — plus the classic experiments that proved DNA is the genetic material. Sections are collapsible; use the glossary for fast revision.</p>
+
+  <details class="sec" open><summary>1 · The structure of DNA</summary><div class="sec-body">
+    <p>DNA is a polymer made of repeating units called <span class="key">nucleotides</span>. Each nucleotide is a <strong>base + 5-carbon sugar (deoxyribose) + phosphate</strong>. Nucleotides are arranged in two long strands twisted into a <span class="key">double helix</span>.</p>
+    <h3>Base pairing</h3>
+    <ul>
+      <li><strong>Adenine (A)</strong> pairs with <strong>Thymine (T)</strong> — 2 hydrogen bonds.</li>
+      <li><strong>Cytosine (C)</strong> pairs with <strong>Guanine (G)</strong> — 3 hydrogen bonds.</li>
+    </ul>
+    <p>These matched pairs are called <strong>base pairs</strong>.</p>
+    <h3>Bonds in DNA</h3>
+    <ul>
+      <li><strong>Covalent bonds</strong> hold nucleotides together <em>within</em> each strand.</li>
+      <li><strong>Hydrogen bonds</strong> hold the two strands together <em>between</em> the bases.</li>
+    </ul>
+    <div class="callout"><strong>Chargaff's rule:</strong> in the DNA of any organism, the amount of guanine equals the amount of cytosine, and the amount of adenine equals the amount of thymine.</div>
+  </div></details>
+
+  <details class="sec"><summary>2 · DNA replication</summary><div class="sec-body">
+    <p>Replication occurs during the <strong>S phase of interphase</strong>, before cell division, so that each daughter cell gets an identical copy of the DNA. It is <span class="key">semi-conservative</span>: each new DNA molecule keeps one old strand and one new strand.</p>
+    <h3>Steps and enzymes</h3>
+    <ul>
+      <li><strong>Helicase</strong> — breaks the hydrogen bonds between the strands and "unzips" the DNA.</li>
+      <li><strong>DNA-dependent DNA polymerase</strong> — joins new nucleotides by covalent bonds to build the new strand.</li>
+      <li><strong>Template mechanism</strong> — each old strand acts as a template; free nucleotides from the cytoplasm follow the base-pairing rules.</li>
+      <li><strong>DNA ligase</strong> — detects breaks in the sugar-phosphate backbone and repairs and joins the fragments.</li>
+    </ul>
+    <h3>Telomeres</h3>
+    <p>Each time DNA replicates, some nucleotides are lost from the ends of the chromosomes. To protect against this, some cells have a special "nonsense" nucleotide sequence at the chromosome ends that repeats thousands of times — these protective ends are called <span class="key">telomeres</span>.</p>
+  </div></details>
+
+  <details class="sec"><summary>3 · RNA — the three types</summary><div class="sec-body">
+    <p>RNA (ribonucleic acid) is a <strong>single-stranded</strong> polymer of nucleotides. Each RNA nucleotide is a 5-carbon sugar (<strong>ribose</strong>), a phosphate group, and a nitrogenous base. The four RNA bases are adenine (A), <strong>uracil (U)</strong>, cytosine (C) and guanine (G) — there is no thymine in RNA; uracil replaces it.</p>
+    <div class="tbl-scroll"><table class="cmp">
+      <tr><th>Type</th><th>Role</th></tr>
+      <tr><td><strong>Messenger RNA (mRNA)</strong></td><td>Carries the DNA code to the ribosomes, where the message is translated.</td></tr>
+      <tr><td><strong>Transfer RNA (tRNA)</strong></td><td>A clover-leaf-shaped molecule that carries specific amino acids to the mRNA and ribosome to build the polypeptide chain.</td></tr>
+      <tr><td><strong>Ribosomal RNA (rRNA)</strong></td><td>A structural molecule in ribosomes.</td></tr>
+    </table></div>
+  </div></details>
+
+  <details class="sec"><summary>4 · Protein synthesis — transcription, RNA processing &amp; translation</summary><div class="sec-body">
+    <p>A <span class="key">gene</span> is a specific fragment of DNA at a certain position on a certain chromosome that produces a certain protein controlling a hereditary trait (for example, skin colour is expressed through the synthesis of melanin).</p>
+    <h3>Transcription (in the nucleus)</h3>
+    <p>An mRNA sequence is formed from the DNA of the gene that needs to be expressed. mRNA is built by <strong>DNA-dependent RNA polymerase</strong> using the base-pairing rule <strong>A with U</strong> and <strong>C with G</strong>.</p>
+    <h3>RNA processing / splicing (in the nucleus)</h3>
+    <p>The initial mRNA is converted into final mRNA by removing the non-coding <strong>introns</strong> and keeping only the coding <strong>exons</strong>. The editing enzymes are called <em>snRNPs</em>. The final mRNA is shorter than the initial mRNA, then leaves the nucleus through the nuclear pores toward the ribosome in the cytoplasm.</p>
+    <h3>Translation (at the ribosome, in the cytoplasm)</h3>
+    <p>The formation of a polypeptide chain (protein) from mRNA. mRNA is read as <span class="key">codons</span> of 3 nucleotides. Amino acids in the cytoplasm are carried by tRNA molecules to the codons of mRNA at the ribosome; each codon has a complementary <strong>anticodon</strong> on the tRNA, and rRNA is important for the ribosome's activity.</p>
+    <ul>
+      <li><strong>Start codon:</strong> AUG → codes for methionine.</li>
+      <li><strong>Stop codons:</strong> UAA, UAG, UGA — these do not code for any amino acid.</li>
+    </ul>
+    <div class="callout"><strong>Prokaryotes vs eukaryotes:</strong> in prokaryotes, transcription and translation happen at the same time, both in the cytoplasm. In eukaryotes, transcription happens in the nucleus and translation at the ribosome.</div>
+  </div></details>
+
+  <details class="sec"><summary>5 · The genetic code</summary><div class="sec-body">
+    <p>Each group of three nucleotides (a codon) encodes one amino acid. With 4 nucleotides taken three at a time there are <strong>64 possible codons</strong>, but only <strong>20 amino acids</strong>, so the code is <span class="key">degenerate</span> — more than one codon can code for the same amino acid.</p>
+    <div class="callout">Degeneracy is an <strong>advantage</strong>: if a mutation alters a codon, there is a higher chance the altered codon still codes for the same amino acid.</div>
+    <p>The production of different cell types is regulated by the expression of specific genes that produce specific sets of mRNAs, which produce specific sets of proteins that control traits. About <strong>97% of the human genome is non-coding</strong>.</p>
+  </div></details>
+
+  <details class="sec"><summary>6 · Classic experiments — proving DNA is the genetic material</summary><div class="sec-body">
+    <h3>Watson &amp; Crick model</h3>
+    <p>Watson and Crick defined DNA as a double helix of two long helical strands twisted together, made of deoxyribose nucleic acid, with the bases on one strand matching those on the other. Their model was based on the work of <strong>Rosalind Franklin</strong>.</p>
+    <h3>Griffith (1927)</h3>
+    <p>Griffith discovered <strong>bacterial transformation</strong> — the ability of bacteria to alter their genetic makeup by absorbing foreign DNA from other bacterial cells and incorporating it. He worked with strains of <em>Diplococcus pneumoniae</em>, which cause pneumonia. This was the first evidence that bacteria transfer genetic information.</p>
+    <h3>Hershey &amp; Chase</h3>
+    <p>Hershey and Chase showed that when bacteriophages (viruses made of DNA and protein) infect bacteria, only their <strong>DNA enters</strong> the host bacterial cell while most of their protein does not — proving that DNA is the genetic material.</p>
+  </div></details>
+
+  <h2 style="margin:2rem 0 .3rem">Check your understanding</h2>
+  <p class="lead" style="margin:.2rem 0 .6rem">A quick self-check drawn straight from the module. Full timed practice is in the test below.</p>
+  <div id="quiz"></div>
+  <div id="score"></div>
+
+  <h2 style="margin:2rem 0 .3rem">Glossary</h2>
+  <input class="gloss-search" id="gloss-search" placeholder="Search terms…" />
+  <div id="glossary"></div>
+
+  <h2 style="margin:2rem 0 .3rem">Ready to test yourself?</h2>
+  <p>Try the full timed practice test for this module.</p>
+  <div class="note"><strong>Note:</strong> Answers for this test are pending teacher review.</div>
+  <a class="cta" href="/textbook/revision.html?t=ch2-m4-dna-protein-synthesis">📝 Start the DNA &amp; Protein Synthesis practice test</a>
+</div>
+
+<script>
+(function(){
+  var QS=[
+    {q:'If guanine makes up 30% of the bases in an organism’s DNA, what percentage is adenine?',opts:['20%','30%','40%','50%'],a:0,ex:'By Chargaff’s rule G=C=30%, leaving 40% for A+T, so adenine = 20%.'},
+    {q:'Which base pairing is correct in DNA?',opts:['Adenine – Cytosine','Cytosine – Guanine','Guanine – Thymine','Thymine – Uracil'],a:1,ex:'In DNA, C pairs with G (A pairs with T).'},
+    {q:'Which of the following is a step of translation?',opts:['A cell makes new mRNA','A cell makes new copies of DNA','An RNA molecule is read to make a polypeptide','An RNA molecule is read to make DNA'],a:2,ex:'Translation reads mRNA at the ribosome to build a polypeptide.'},
+    {q:'The molecule that transports amino acids during protein synthesis is:',opts:['DNA','mRNA','tRNA','RNA polymerase'],a:2,ex:'tRNA carries specific amino acids to the mRNA codons and contains the anticodon.'},
+    {q:'About what fraction of the human genome does NOT code for protein?',opts:['3%','30%','50%','97%'],a:3,ex:'About 97% of the human genome is non-coding.'}
+  ];
+  var quiz=document.getElementById('quiz'),answered=0,correct=0;
+  QS.forEach(function(item,qi){
+    var box=document.createElement('div');box.className='q';
+    var h=document.createElement('div');h.className='qtext';h.textContent=(qi+1)+'. '+item.q;box.appendChild(h);
+    item.opts.forEach(function(opt,oi){
+      var b=document.createElement('button');b.className='opt';b.textContent=opt;
+      b.addEventListener('click',function(){
+        if(box.dataset.done)return;box.dataset.done='1';answered++;
+        var btns=box.querySelectorAll('.opt');btns.forEach(function(x){x.disabled=true;});
+        btns[item.a].classList.add('correct');if(oi===item.a){correct++;}else{b.classList.add('wrong');}
+        box.querySelector('.explain').classList.add('show');
+        if(answered===QS.length)document.getElementById('score').textContent='You scored '+correct+' / '+QS.length+(correct===QS.length?' — perfect! 🎉':'. Review the explanations, then try the full test.');
+      });
+      box.appendChild(b);
+    });
+    var ex=document.createElement('div');ex.className='explain';ex.innerHTML='<strong>Why:</strong> '+item.ex;box.appendChild(ex);
+    quiz.appendChild(box);
+  });
+})();
+
+(function(){
+  var TERMS=[
+    ['Nucleotide','The building block of DNA/RNA: a base, a 5-carbon sugar and a phosphate.'],
+    ['Double helix','The twisted, two-stranded shape of DNA.'],
+    ['Base pair','Two matched bases held together by hydrogen bonds (A–T, C–G).'],
+    ['Deoxyribose','The 5-carbon sugar in DNA nucleotides.'],
+    ['Ribose','The 5-carbon sugar in RNA nucleotides.'],
+    ['Chargaff’s rule','In any organism’s DNA, amount of G = amount of C and amount of A = amount of T.'],
+    ['Semi-conservative replication','Each new DNA molecule keeps one old strand and one new strand.'],
+    ['Helicase','Enzyme that breaks hydrogen bonds and unzips the DNA strands.'],
+    ['DNA polymerase','Enzyme that joins new nucleotides by covalent bonds to build the new strand.'],
+    ['DNA ligase','Enzyme that repairs breaks in the sugar-phosphate backbone and joins fragments.'],
+    ['Telomere','Repeated protective nucleotide sequence at chromosome ends that guards against loss during replication.'],
+    ['RNA','A single-stranded nucleic acid using ribose and uracil instead of deoxyribose and thymine.'],
+    ['Messenger RNA (mRNA)','Carries the DNA code to the ribosome to be translated.'],
+    ['Transfer RNA (tRNA)','Clover-leaf molecule that carries amino acids to the ribosome; holds the anticodon.'],
+    ['Ribosomal RNA (rRNA)','Structural RNA that forms part of the ribosome.'],
+    ['Gene','A DNA fragment at a set position that produces a protein controlling a trait.'],
+    ['Transcription','Nuclear process making mRNA from a DNA template (A→U, C→G) via RNA polymerase.'],
+    ['RNA polymerase','Enzyme that carries out transcription, building mRNA from DNA.'],
+    ['RNA processing (splicing)','Removing introns and keeping exons to turn initial mRNA into final mRNA.'],
+    ['Intron','A non-coding region of the initial transcript that is removed during processing.'],
+    ['Exon','A coding region kept in the final mRNA.'],
+    ['Translation','Ribosomal process building a polypeptide from mRNA codons.'],
+    ['Codon','A group of three mRNA nucleotides that codes for one amino acid.'],
+    ['Anticodon','The three-base tRNA sequence complementary to an mRNA codon.'],
+    ['Start codon','AUG, which codes for methionine and begins translation.'],
+    ['Stop codons','UAA, UAG and UGA, which end translation and code for no amino acid.'],
+    ['Degenerate code','More than one codon can code for the same amino acid (64 codons, 20 amino acids).'],
+    ['Bacterial transformation','Griffith’s finding that bacteria can take up and use foreign DNA.'],
+    ['Hershey & Chase experiment','Showed only phage DNA (not protein) enters bacteria, proving DNA is the genetic material.'],
+    ['Watson & Crick model','The double-helix model of DNA, based on Rosalind Franklin’s work.']
+  ];
+  var host=document.getElementById('glossary');
+  function render(filter){
+    host.innerHTML='';filter=(filter||'').toLowerCase();var shown=0;
+    TERMS.forEach(function(t){
+      if(filter && t[0].toLowerCase().indexOf(filter)<0 && t[1].toLowerCase().indexOf(filter)<0)return;
+      shown++;var d=document.createElement('details');d.className='g';
+      d.innerHTML='<summary>'+t[0]+'</summary><p>'+t[1]+'</p>';host.appendChild(d);
+    });
+    if(!shown)host.innerHTML='<p style="color:var(--muted);font-size:.88rem">No terms match that search.</p>';
+  }
+  render('');
+  document.getElementById('gloss-search').addEventListener('input',function(){render(this.value);});
+})();
+</script>
+</body>
+</html>

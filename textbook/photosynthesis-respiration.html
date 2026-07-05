@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Photosynthesis &amp; Cellular Respiration — Interactive Lesson · Gcourses</title>
+<style>
+  :root{
+    --purple:#a0509f; --lavender:#dab5d5; --blush:#f3e7f3; --deep:#3b1a3a;
+    --muted:#8a6a88; --line:rgba(218,181,213,.45); --ok:#22a745; --bad:#d9434e;
+    --cream:#fbf7fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--deep);
+    background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:1.6rem 1.2rem 4rem}
+  h1{font-size:1.85rem;font-weight:700;margin:.2rem 0 .3rem}
+  .lead{color:var(--muted);font-size:1rem;margin:0 0 1.4rem}
+  h2{font-size:1.25rem;margin:0;padding:0}
+  h3{font-size:1.02rem;margin:1.3rem 0 .4rem;color:var(--purple)}
+  p{margin:.5rem 0}
+  ul{margin:.4rem 0 .8rem;padding-left:1.2rem}
+  li{margin:.25rem 0}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--purple);background:var(--blush);border-radius:100px;padding:.2rem .7rem;margin-bottom:.7rem}
+  strong{color:var(--deep)}
+  .key{color:var(--purple);font-weight:600}
+  details.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:.8rem 0;
+    box-shadow:0 6px 22px rgba(59,26,58,.05);overflow:hidden}
+  details.sec>summary{cursor:pointer;list-style:none;padding:.95rem 1.15rem;font-size:1.1rem;font-weight:700;
+    display:flex;align-items:center;gap:.6rem;color:var(--deep)}
+  details.sec>summary::-webkit-details-marker{display:none}
+  details.sec>summary::before{content:'▸';color:var(--purple);font-size:.9rem;transition:transform .2s}
+  details.sec[open]>summary::before{transform:rotate(90deg)}
+  details.sec>summary:hover{background:var(--blush)}
+  .sec-body{padding:0 1.15rem 1.1rem}
+  .callout{background:var(--blush);border-left:3px solid var(--purple);border-radius:8px;padding:.6rem .9rem;margin:.8rem 0;font-size:.92rem}
+  .note{background:#fff;border:1px solid var(--line);border-left:3px solid var(--lavender);border-radius:8px;padding:.7rem .95rem;margin:.8rem 0;font-size:.9rem;color:var(--muted)}
+  .subhead{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--purple);margin:1.6rem 0 .2rem}
+  .qa{background:var(--cream);border:1px dashed var(--lavender);border-radius:10px;padding:.7rem .9rem;margin:.7rem 0;font-size:.92rem}
+  table.cmp{width:100%;border-collapse:collapse;margin:.7rem 0;font-size:.88rem}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+  table.cmp th{background:var(--blush);color:var(--deep)}
+  .q{margin:1rem 0;padding:1rem 1.1rem;background:#fff;border:1px solid var(--line);border-radius:14px}
+  .q .qtext{font-weight:600;margin-bottom:.6rem}
+  .opt{display:block;width:100%;text-align:left;font:inherit;font-size:.9rem;margin:.35rem 0;padding:.6rem .8rem;
+    border:1.5px solid var(--line);border-radius:10px;background:var(--cream);cursor:pointer;transition:.12s}
+  .opt:hover{border-color:var(--lavender)}
+  .opt.correct{border-color:var(--ok);background:rgba(34,167,69,.1);color:#197a34}
+  .opt.wrong{border-color:var(--bad);background:rgba(217,67,78,.08);color:#a82d36}
+  .opt:disabled{cursor:default}
+  .explain{margin-top:.5rem;font-size:.83rem;color:var(--muted);display:none}
+  .explain.show{display:block}
+  #score{font-weight:700;color:var(--purple);margin-top:.8rem;font-size:.95rem}
+  .gloss-search{width:100%;padding:.6rem .8rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:.9rem;margin:.4rem 0 .8rem}
+  details.g{background:#fff;border:1px solid var(--line);border-radius:12px;margin:.4rem 0;padding:.1rem .9rem}
+  details.g summary{cursor:pointer;font-weight:600;padding:.55rem 0;color:var(--deep);list-style:none;font-size:.92rem}
+  details.g summary::-webkit-details-marker{display:none}
+  details.g summary::before{content:'+';color:var(--purple);font-weight:700;margin-right:.5rem}
+  details.g[open] summary::before{content:'–'}
+  details.g p{font-size:.86rem;color:var(--muted);margin:0 0 .65rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">Chapter 3 · Module 2</span>
+  <h1>Photosynthesis &amp; Cellular Respiration</h1>
+  <p class="lead">The two energy-transforming reactions of the cell. Photosynthesis captures sunlight to build glucose; cellular respiration breaks glucose back down to release energy as ATP — each is essentially the reverse of the other. Read each section, test yourself, and use the glossary for fast revision. Sections are collapsible, so open them one at a time.</p>
+
+  <div class="callout"><strong>The two are mirror images.</strong> Photosynthesis: 6CO₂ + 6H₂O + sunlight → C₆H₁₂O₆ + 6O₂ (an <em>endergonic</em> reaction that stores energy). Aerobic respiration: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy (an <em>exergonic</em> reaction that releases it).</div>
+
+  <p class="subhead">Part 1 · Cellular respiration</p>
+
+  <details class="sec" open><summary>1 · What cellular respiration is</summary><div class="sec-body">
+    <p><span class="key">Cellular respiration</span> is an <strong>exergonic</strong> reaction — it releases energy from a glucose molecule and transfers it into molecules of <strong>ATP</strong>.</p>
+    <ul>
+      <li><strong>Aerobic respiration</strong> occurs in the <em>presence</em> of oxygen.</li>
+      <li><strong>Anaerobic respiration</strong> occurs in the <em>absence</em> of oxygen.</li>
+    </ul>
+    <div class="callout"><strong>Big picture:</strong> aerobic respiration is essentially the <strong>reverse of photosynthesis</strong> — the balanced overall reaction is C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O (+ energy).</div>
+  </div></details>
+
+  <details class="sec"><summary>2 · Aerobic respiration — overview</summary><div class="sec-body">
+    <p>Aerobic respiration occurs in the presence of oxygen and consists of three stages:</p>
+    <ol>
+      <li><strong>Glycolysis</strong> — in the cytoplasm.</li>
+      <li><strong>Krebs cycle</strong> (citric-acid cycle) — in the matrix of the mitochondria.</li>
+      <li><strong>Oxidative phosphorylation</strong> — the electron transport chain and chemiosmosis, in the cristae (inner membrane) of the mitochondria.</li>
+    </ol>
+    <table class="cmp">
+      <tr><th>Stage</th><th>Location</th><th>Key output</th></tr>
+      <tr><td>Glycolysis</td><td>Cytoplasm</td><td>2 pyruvate, 2 ATP, 2 NADH₂</td></tr>
+      <tr><td>Krebs cycle</td><td>Mitochondrial matrix</td><td>CO₂, ATP, NADH₂, FADH₂</td></tr>
+      <tr><td>Oxidative phosphorylation</td><td>Cristae (inner membrane)</td><td>32 ATP (via ATP synthase)</td></tr>
+    </table>
+  </div></details>
+
+  <details class="sec"><summary>3 · Glycolysis</summary><div class="sec-body">
+    <p><span class="key">Glycolysis</span> is the <strong>anaerobic phase</strong> of aerobic respiration and occurs in the <strong>cytoplasm</strong>. From one glucose molecule it releases:</p>
+    <ul>
+      <li><strong>2 pyruvate</strong></li>
+      <li><strong>2 ATP</strong></li>
+      <li><strong>2 NADH₂</strong></li>
+    </ul>
+    <p>It does not require oxygen and is the starting point for both aerobic respiration and anaerobic fermentation.</p>
+  </div></details>
+
+  <details class="sec"><summary>4 · Krebs cycle (citric-acid cycle)</summary><div class="sec-body">
+    <p>The <span class="key">Krebs cycle</span> is the <strong>first stage of the aerobic phase</strong> of respiration. It occurs in the <strong>matrix of the mitochondria</strong> and runs <strong>twice for each glucose</strong> molecule (because glycolysis produced two pyruvate).</p>
+    <h3>Steps</h3>
+    <ul>
+      <li>Pyruvic acid (from glycolysis) is converted to <strong>acetyl-CoA</strong>, which enters the Krebs cycle.</li>
+      <li>The by-product <strong>CO₂</strong> is released and exhaled into the atmosphere.</li>
+      <li>The coenzymes <strong>NAD⁺</strong> and <strong>FAD⁺</strong> carry protons (H⁺) to the electron transport chain, being reduced to <strong>NADH₂</strong> and <strong>FADH₂</strong>.</li>
+      <li><strong>ATP</strong> is also produced.</li>
+    </ul>
+    <div class="callout"><strong>Energy carriers:</strong> each NADH later yields 3 ATP and each FADH₂ yields 2 ATP in the next stage. The net products of the Krebs cycle are <strong>CO₂, ATP, NADH₂ and FADH₂</strong>.</div>
+  </div></details>
+
+  <details class="sec"><summary>5 · Oxidative phosphorylation</summary><div class="sec-body">
+    <p><span class="key">Oxidative phosphorylation</span> is the <strong>second stage of the aerobic phase</strong> and occurs in the <strong>cristae</strong> (the inner membrane of the mitochondria). It is the process that produces the most ATP.</p>
+    <ul>
+      <li>The electron transport chain creates a <strong>proton concentration gradient</strong> that produces <strong>32 ATP</strong> by <span class="key">chemiosmosis</span>, using the enzyme <strong>ATP synthase</strong>.</li>
+      <li><strong>Oxygen (O₂) is the final hydrogen (electron) acceptor.</strong></li>
+      <li><strong>ATP synthase</strong> is a mitochondrial enzyme in the inner membrane that works like a turbine: it catalyses the synthesis of ATP from ADP and phosphate, driven by protons flowing across the gradient generated by the activated electrons.</li>
+    </ul>
+    <p>The names <em>chemiosmosis</em>, <em>oxidative phosphorylation</em> and <em>electron transport chain</em> all refer to this same ATP-generating stage.</p>
+  </div></details>
+
+  <details class="sec"><summary>6 · Anaerobic respiration (fermentation)</summary><div class="sec-body">
+    <p><span class="key">Fermentation</span> occurs in the <strong>cytoplasm after glycolysis</strong>, in the <strong>absence of oxygen</strong>. Its job is to oxidize NADH₂ back to NAD⁺ so that glycolysis can keep running (regenerating glycolysis). There are two types:</p>
+    <h3>Lactic fermentation</h3>
+    <ul>
+      <li>Happens in <strong>skeletal muscle</strong> and in <strong>bacteria in yogurt</strong>.</li>
+      <li>Produces <strong>2 ATP</strong> and <strong>lactic acid</strong> from pyruvate.</li>
+    </ul>
+    <h3>Alcohol fermentation</h3>
+    <ul>
+      <li>Happens in <strong>yeast</strong> and some protozoa.</li>
+      <li>Produces <strong>alcohol, CO₂ and 2 ATP</strong>.</li>
+    </ul>
+    <div class="callout"><strong>Why it matters:</strong> fermentation oxidizes NADH₂ back to NAD⁺, keeping glycolysis (and its small ATP yield) going when oxygen is unavailable.</div>
+  </div></details>
+
+  <p class="subhead">Part 2 · Photosynthesis</p>
+
+  <details class="sec"><summary>7 · What photosynthesis is</summary><div class="sec-body">
+    <p><span class="key">Photosynthesis</span> is the process by which <strong>photoautotrophic organisms</strong> — plants, algae and cyanobacteria — use sunlight to make glucose, converting <strong>solar energy into chemical energy</strong>. It is an <strong>endergonic</strong> reaction (it begins by taking in energy).</p>
+    <div class="callout"><strong>Overall reaction:</strong> 6CO₂ + 6H₂O + sunlight → C₆H₁₂O₆ + 6O₂.</div>
+    <h3>Measuring the rate — the iodine test</h3>
+    <ul>
+      <li>The rate of photosynthesis is measured using <strong>iodine solution</strong> as an indicator.</li>
+      <li>Iodine changes from <strong>yellow to blue</strong> in the presence of <strong>starch</strong> (the stored product of photosynthesis).</li>
+      <li>Before using iodine, the leaf is first sunk in <strong>boiling alcohol</strong> to remove the green chlorophyll so the colour change is visible.</li>
+    </ul>
+    <h3>Light and chlorophyll</h3>
+    <p><strong>Red, violet and blue</strong> light are the wavelengths best absorbed by chlorophyll, while <strong>green and yellow</strong> are reflected. Photosynthesis consists of two processes: the <strong>light-dependent reaction</strong> and the <strong>light-independent reaction (Calvin cycle)</strong>.</p>
+  </div></details>
+
+  <details class="sec"><summary>8 · Light-dependent reaction</summary><div class="sec-body">
+    <p>The <span class="key">light-dependent reaction</span> occurs in the <strong>thylakoids</strong> of the chloroplast.</p>
+    <ul>
+      <li>Light is absorbed by chlorophyll; the excited electrons split water into <strong>hydrogen, electrons and oxygen</strong> — a process called <span class="key">photolysis</span>.</li>
+      <li>The electron transport chain moves protons across the thylakoid membrane into the <strong>lumen</strong> (the space inside the thylakoid disk).</li>
+      <li><strong>ATP synthase</strong> then passes protons back into the <strong>stroma</strong>, and this flow provides the energy to synthesize ATP.</li>
+      <li>The products are <strong>ATP, NADPH and O₂</strong> (oxygen is the by-product).</li>
+    </ul>
+  </div></details>
+
+  <details class="sec"><summary>9 · Light-independent reaction (Calvin cycle)</summary><div class="sec-body">
+    <p>The <span class="key">Calvin cycle</span> occurs in the <strong>stroma</strong> of the chloroplast.</p>
+    <ul>
+      <li>It is initiated by the <strong>NADPH and ATP</strong> from the light reaction, plus <strong>CO₂</strong> from the atmosphere, and uses them to make sugar — a process called <span class="key">carbon fixation</span>.</li>
+      <li><strong>Phosphoglyceraldehyde (PGAL)</strong> and <strong>G3P</strong> are the sugars involved in the Calvin cycle.</li>
+    </ul>
+    <table class="cmp">
+      <tr><th></th><th>Light-dependent reaction</th><th>Calvin cycle (light-independent)</th></tr>
+      <tr><td><strong>Location</strong></td><td>Thylakoid</td><td>Stroma</td></tr>
+      <tr><td><strong>Inputs</strong></td><td>Light, water</td><td>ATP, NADPH, CO₂</td></tr>
+      <tr><td><strong>Outputs</strong></td><td>ATP, NADPH, O₂</td><td>Sugar (PGAL / G3P)</td></tr>
+    </table>
+  </div></details>
+
+  <h2 style="margin:2rem 0 .3rem">Check your understanding</h2>
+  <p class="lead" style="margin:.2rem 0 .6rem">A quick self-check drawn directly from this module.</p>
+  <div id="quiz"></div>
+  <div id="score"></div>
+
+  <h2 style="margin:2rem 0 .3rem">Practice test</h2>
+  <div class="note" style="border-left-color:var(--purple)">Practice questions for this module are coming soon.</div>
+
+  <h2 style="margin:2rem 0 .3rem">Glossary</h2>
+  <input class="gloss-search" id="gloss-search" placeholder="Search terms…" />
+  <div id="glossary"></div>
+</div>
+
+<script>
+/* ---------- Self-check quiz (drawn directly from the module) ---------- */
+(function(){
+  var QS=[
+    {q:'Where does glycolysis take place?',opts:['In the mitochondrial matrix','In the cytoplasm','In the cristae','In the nucleus'],a:1,ex:'Glycolysis, the anaerobic phase, occurs in the cytoplasm and yields 2 pyruvate, 2 ATP and 2 NADH₂.'},
+    {q:'The Krebs cycle occurs in the:',opts:['Cytoplasm','Matrix of the mitochondria','Cristae of the mitochondria','Cell membrane'],a:1,ex:'The Krebs (citric-acid) cycle runs in the mitochondrial matrix and goes twice per glucose.'},
+    {q:'In oxidative phosphorylation, the final hydrogen (electron) acceptor is:',opts:['Carbon dioxide','Water','Oxygen','Pyruvate'],a:2,ex:'O₂ is the final hydrogen acceptor; the stage produces 32 ATP via ATP synthase.'},
+    {q:'Alcohol fermentation in yeast produces:',opts:['Lactic acid and 2 ATP','Alcohol, CO₂ and 2 ATP','32 ATP and water','Only oxygen'],a:1,ex:'Alcohol fermentation yields alcohol, CO₂ and 2 ATP; lactic fermentation yields lactic acid and 2 ATP.'},
+    {q:'Photosynthesis is best described as:',opts:['An exergonic reaction that releases energy','An endergonic reaction that stores solar energy as chemical energy','A reaction that occurs only in the dark','The same reaction as respiration'],a:1,ex:'Photosynthesis is endergonic — it takes in sunlight to build glucose, storing solar energy as chemical energy.'},
+    {q:'In the iodine test for photosynthesis, iodine turns from yellow to blue in the presence of:',opts:['Chlorophyll','Oxygen','Starch','Glucose'],a:2,ex:'Iodine changes from yellow to blue when starch is present; the leaf is first boiled in alcohol to remove chlorophyll.'},
+    {q:'The light-dependent reaction takes place in the:',opts:['Stroma','Thylakoid','Mitochondrial matrix','Cytoplasm'],a:1,ex:'The light-dependent reaction occurs in the thylakoid, producing ATP, NADPH and O₂; the Calvin cycle occurs in the stroma.'},
+    {q:'The Calvin cycle uses CO₂ together with which products of the light reaction?',opts:['Lactic acid and pyruvate','ATP and NADPH','FADH₂ and oxygen','Chlorophyll and starch'],a:1,ex:'The Calvin cycle (in the stroma) uses ATP and NADPH from the light reaction plus CO₂ to fix carbon into sugar.'}
+  ];
+  var quiz=document.getElementById('quiz'),answered=0,correct=0;
+  QS.forEach(function(item,qi){
+    var box=document.createElement('div');box.className='q';
+    var h=document.createElement('div');h.className='qtext';h.textContent=(qi+1)+'. '+item.q;box.appendChild(h);
+    item.opts.forEach(function(opt,oi){
+      var b=document.createElement('button');b.className='opt';b.textContent=opt;
+      b.addEventListener('click',function(){
+        if(box.dataset.done)return;box.dataset.done='1';answered++;
+        var btns=box.querySelectorAll('.opt');btns.forEach(function(x){x.disabled=true;});
+        btns[item.a].classList.add('correct');if(oi===item.a){correct++;}else{b.classList.add('wrong');}
+        box.querySelector('.explain').classList.add('show');
+        if(answered===QS.length)document.getElementById('score').textContent='You scored '+correct+' / '+QS.length+(correct===QS.length?' — perfect! 🎉':'. Review the explanations and revisit the sections above.');
+      });
+      box.appendChild(b);
+    });
+    var ex=document.createElement('div');ex.className='explain';ex.innerHTML='<strong>Why:</strong> '+item.ex;box.appendChild(ex);
+    quiz.appendChild(box);
+  });
+})();
+
+/* ---------- Glossary (searchable) ---------- */
+(function(){
+  var TERMS=[
+    ['Cellular respiration','An exergonic reaction that releases energy from glucose and stores it as ATP.'],
+    ['Aerobic respiration','Respiration in the presence of oxygen; glycolysis + Krebs cycle + oxidative phosphorylation.'],
+    ['Anaerobic respiration','Respiration in the absence of oxygen (fermentation).'],
+    ['Exergonic reaction','A reaction that releases energy.'],
+    ['Endergonic reaction','A reaction that begins by taking in energy; photosynthesis is endergonic.'],
+    ['ATP','Adenosine triphosphate — the molecule that stores and transfers the energy released by respiration.'],
+    ['Glycolysis','The anaerobic phase in the cytoplasm; one glucose yields 2 pyruvate, 2 ATP and 2 NADH₂.'],
+    ['Pyruvate','The product of glycolysis; converted to acetyl-CoA to enter the Krebs cycle.'],
+    ['Krebs cycle','The citric-acid cycle in the mitochondrial matrix; runs twice per glucose, releasing CO₂, ATP, NADH₂ and FADH₂.'],
+    ['Acetyl-CoA','The molecule formed from pyruvic acid that enters the Krebs cycle.'],
+    ['NADH₂','A reduced coenzyme carrying protons to the electron transport chain; yields 3 ATP each.'],
+    ['FADH₂','A reduced coenzyme carrying protons to the electron transport chain; yields 2 ATP each.'],
+    ['Oxidative phosphorylation','The second aerobic stage in the cristae; produces 32 ATP by chemiosmosis using ATP synthase.'],
+    ['Electron transport chain','The chain that builds a proton gradient to drive ATP synthesis (in respiration and in photosynthesis).'],
+    ['Chemiosmosis','ATP production driven by a proton concentration gradient across a membrane.'],
+    ['ATP synthase','A membrane enzyme that makes ATP from ADP and phosphate, driven by proton flux.'],
+    ['Cristae','The folded inner membrane of the mitochondria where oxidative phosphorylation occurs.'],
+    ['Matrix','The inner compartment of the mitochondria where the Krebs cycle occurs.'],
+    ['Final hydrogen acceptor','Oxygen (O₂), which accepts electrons/hydrogen at the end of the electron transport chain.'],
+    ['Fermentation','Anaerobic respiration in the cytoplasm after glycolysis; oxidizes NADH₂ back to NAD⁺ so glycolysis can continue.'],
+    ['Lactic fermentation','Fermentation in skeletal muscle and yogurt bacteria, producing lactic acid and 2 ATP.'],
+    ['Alcohol fermentation','Fermentation in yeast and some protozoa, producing alcohol, CO₂ and 2 ATP.'],
+    ['Photosynthesis','The process by which plants, algae and cyanobacteria use sunlight to make glucose (6CO₂ + 6H₂O + sunlight → C₆H₁₂O₆ + 6O₂).'],
+    ['Photoautotroph','An organism (plant, alga or cyanobacterium) that uses sunlight to make its own glucose.'],
+    ['Iodine test','A test for photosynthesis: iodine turns from yellow to blue when starch is present; the leaf is first boiled in alcohol to remove chlorophyll.'],
+    ['Chlorophyll','The pigment that absorbs light for photosynthesis; it best absorbs red, violet and blue light and reflects green and yellow.'],
+    ['Light-dependent reaction','The stage in the thylakoid where light splits water and produces ATP, NADPH and O₂.'],
+    ['Photolysis','The splitting of water by excited electrons into hydrogen, electrons and oxygen during the light reaction.'],
+    ['Thylakoid','The chloroplast structure where the light-dependent reaction occurs; its inner space is the lumen.'],
+    ['Stroma','The fluid region of the chloroplast where the Calvin cycle occurs.'],
+    ['Calvin cycle','The light-independent reaction in the stroma; uses ATP, NADPH and CO₂ to make sugar (carbon fixation).'],
+    ['Carbon fixation','The incorporation of atmospheric CO₂ into sugar during the Calvin cycle.'],
+    ['PGAL / G3P','Phosphoglyceraldehyde and G3P — the sugars formed in the Calvin cycle.']
+  ];
+  var host=document.getElementById('glossary');
+  function render(filter){
+    host.innerHTML='';filter=(filter||'').toLowerCase();
+    var shown=0;
+    TERMS.forEach(function(t){
+      if(filter && t[0].toLowerCase().indexOf(filter)<0 && t[1].toLowerCase().indexOf(filter)<0)return;
+      shown++;
+      var d=document.createElement('details');d.className='g';
+      d.innerHTML='<summary>'+t[0]+'</summary><p>'+t[1]+'</p>';
+      host.appendChild(d);
+    });
+    if(!shown)host.innerHTML='<p style="color:var(--muted);font-size:.88rem">No terms match “'+filter+'”.</p>';
+  }
+  render('');
+  document.getElementById('gloss-search').addEventListener('input',function(){render(this.value);});
+})();
+</script>
+</body>
+</html>

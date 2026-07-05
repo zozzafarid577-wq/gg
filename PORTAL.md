@@ -25,31 +25,22 @@ Pasting links works out of the box. Direct file upload is optional (see below).
 
 ## Backend
 
-Three serverless endpoints reuse the site's existing auth + storage:
+> **Note:** the portal runs entirely on **Supabase** — the older Vercel-KV +
+> magic-link description that used to be here was out of date. `portal.html`
+> talks to Supabase directly (no `/api/*` calls). See **`PORTAL_SETUP.md`** for
+> the full, current setup and the SQL run order.
 
-- `POST /api/portal-data` — returns the curriculum + whether you're an admin.
-- `POST /api/portal-save` — admin-only; saves the whole curriculum to Vercel KV.
-- `POST /api/portal-upload` — admin-only; optional direct file upload to Blob.
+- **Auth:** Supabase email/password + Google OAuth (`sb.auth.*`).
+- **Admin:** determined by `profiles.is_admin` (seeded for the admin emails in
+  `supabase-schema.sql`).
+- **Data:** `courses` (+ `enrollments`) hold the curriculum; `question_banks`,
+  `annotations`, `test_results`, and `lesson_progress` (see
+  `supabase-portal-v2.sql`) hold tests, teacher drawings, scores, and progress.
+- **File uploads:** optional Supabase Storage bucket `portal-files`.
 
-Shared helpers live in `api/_portal.js`. Curriculum is stored as a single JSON
-value under the KV key `portal:curriculum`.
-
-## Environment variables
-
-Already used by the site (required):
-
-- `JWT_SECRET` — verifies magic-link tokens.
-- `KV_REST_API_URL`, `KV_REST_API_TOKEN` — Vercel KV (stores the curriculum).
-
-New / relevant to the portal:
-
-- `ADMIN_EMAILS` — **comma-separated** list of admin emails. Anyone here sees
-  the editor. If unset, it falls back to `SENDER_EMAIL`, and finally to the
-  built-in default admin `gigiimofarid@gmail.com` — so there's always one
-  admin. To add more: `ADMIN_EMAILS=gigiimofarid@gmail.com,someone@else.com`.
-- `BLOB_READ_WRITE_TOKEN` — **optional.** Enables the "⬆ Upload file" button
-  (Vercel → Storage → Blob). Without it, uploads are disabled and admins simply
-  paste links instead — everything else still works.
+The files under `api/` and the magic-link `login.html` are **legacy** and no
+longer used by the portal; they can be removed once you confirm no other page
+depends on them.
 
 ## Gamification
 

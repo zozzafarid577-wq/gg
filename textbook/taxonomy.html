@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Classification &amp; Taxonomy — Interactive Lesson · Gcourses</title>
+<style>
+  :root{
+    --purple:#a0509f; --lavender:#dab5d5; --blush:#f3e7f3; --deep:#3b1a3a;
+    --muted:#8a6a88; --line:rgba(218,181,213,.45); --ok:#22a745; --bad:#d9434e;
+    --cream:#fbf7fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--deep);
+    background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:1.6rem 1.2rem 4rem}
+  h1{font-size:1.85rem;font-weight:700;margin:.2rem 0 .3rem}
+  .lead{color:var(--muted);font-size:1rem;margin:0 0 1.4rem}
+  h2{font-size:1.25rem;margin:0;padding:0}
+  h3{font-size:1.02rem;margin:1.3rem 0 .4rem;color:var(--purple)}
+  p{margin:.5rem 0}
+  ul{margin:.4rem 0 .8rem;padding-left:1.2rem}
+  li{margin:.25rem 0}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--purple);background:var(--blush);border-radius:100px;padding:.2rem .7rem;margin-bottom:.7rem}
+  strong{color:var(--deep)}
+  .key{color:var(--purple);font-weight:600}
+  em.sci{font-style:italic}
+  /* collapsible sections */
+  details.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:.8rem 0;
+    box-shadow:0 6px 22px rgba(59,26,58,.05);overflow:hidden}
+  details.sec>summary{cursor:pointer;list-style:none;padding:.95rem 1.15rem;font-size:1.1rem;font-weight:700;
+    display:flex;align-items:center;gap:.6rem;color:var(--deep)}
+  details.sec>summary::-webkit-details-marker{display:none}
+  details.sec>summary::before{content:'▸';color:var(--purple);font-size:.9rem;transition:transform .2s}
+  details.sec[open]>summary::before{transform:rotate(90deg)}
+  details.sec>summary:hover{background:var(--blush)}
+  .sec-body{padding:0 1.15rem 1.1rem}
+  .callout{background:var(--blush);border-left:3px solid var(--purple);border-radius:8px;padding:.6rem .9rem;margin:.8rem 0;font-size:.92rem}
+  .qa{background:var(--cream);border:1px dashed var(--lavender);border-radius:10px;padding:.7rem .9rem;margin:.7rem 0;font-size:.92rem}
+  table.cmp{width:100%;border-collapse:collapse;margin:.7rem 0;font-size:.88rem}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+  table.cmp th{background:var(--blush);color:var(--deep)}
+  .note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.9rem 1.1rem;margin:1.2rem 0;
+    box-shadow:0 6px 22px rgba(59,26,58,.05);font-size:.92rem;color:var(--muted)}
+  .note strong{color:var(--purple)}
+  .phylum{border-left:3px solid var(--lavender);padding-left:.9rem;margin:1rem 0}
+  .phylum h3{margin-top:.2rem}
+  /* Glossary */
+  .gloss-search{width:100%;padding:.6rem .8rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:.9rem;margin:.4rem 0 .8rem}
+  details.g{background:#fff;border:1px solid var(--line);border-radius:12px;margin:.4rem 0;padding:.1rem .9rem}
+  details.g summary{cursor:pointer;font-weight:600;padding:.55rem 0;color:var(--deep);list-style:none;font-size:.92rem}
+  details.g summary::-webkit-details-marker{display:none}
+  details.g summary::before{content:'+';color:var(--purple);font-weight:700;margin-right:.5rem}
+  details.g[open] summary::before{content:'–'}
+  details.g p{font-size:.86rem;color:var(--muted);margin:0 0 .65rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">Chapter 6 · Classification</span>
+  <h1>Classification &amp; Taxonomy</h1>
+  <p class="lead">How living and extinct organisms are named and grouped — from Linnaeus and binomial names to the three domains, the four eukaryotic kingdoms, and a walk through the major animal phyla. Sections are collapsible; use the glossary for fast revision.</p>
+
+  <div class="note"><strong>Note:</strong> Practice questions for this module are coming soon.</div>
+
+  <details class="sec" open><summary>1 · What taxonomy is</summary><div class="sec-body">
+    <p><span class="key">Taxonomy</span> is the system by which we name and classify all organisms, both living and extinct.</p>
+    <p><strong>Carolus Linnaeus</strong> grouped organisms according to similarity in shape (<span class="key">morphology</span>). He classified organisms into a series of nested levels called <strong>taxa</strong>.</p>
+  </div></details>
+
+  <details class="sec"><summary>2 · Binomial nomenclature</summary><div class="sec-body">
+    <p>The <span class="key">binomial nomenclature</span> system was also given by <strong>Carolus Linnaeus</strong>. Each name has two parts — the <strong>genus</strong> name and the <strong>species</strong> name.</p>
+    <ul>
+      <li>Example: the binomial name for mango is <em class="sci">Mangifera indica</em>, where <em class="sci">Mangifera</em> is the genus and <em class="sci">indica</em> is the species.</li>
+      <li>All letters are written in lower case, <strong>except the first letter of the genus, which is capitalized</strong>.</li>
+      <li>Modern humans belong to the genus <em class="sci">Homo</em> and the species <em class="sci">sapiens</em>, so we are called <em class="sci">Homo sapiens</em>.</li>
+    </ul>
+  </div></details>
+
+  <details class="sec"><summary>3 · The three-domain system</summary><div class="sec-body">
+    <p>The <span class="key">three-domain system</span> is based on <strong>DNA analysis</strong>. All life is organized into three domains:</p>
+    <ul>
+      <li><strong>Bacteria</strong></li>
+      <li><strong>Archaea</strong></li>
+      <li><strong>Eukarya</strong> (which includes 4 kingdoms)</li>
+    </ul>
+    <div class="callout">The older classification was a <strong>two-domain system</strong> — Monera (the prokaryotes) and the eukaryotes.</div>
+  </div></details>
+
+  <details class="sec"><summary>4 · Domain Bacteria</summary><div class="sec-body">
+    <ul>
+      <li><strong>Prokaryotes</strong> — they lack a nucleus and membrane-bound organelles.</li>
+      <li>Many are <strong>pathogens</strong> (disease-causing); most are <strong>decomposers</strong>.</li>
+      <li>Cell wall contains <span class="key">peptidoglycan</span>.</li>
+      <li>Have a single circular chromosome of DNA, plus extra small rings called <strong>plasmids</strong>.</li>
+      <li>Some are <strong>autotrophs</strong> (photosynthetic or chemosynthetic); some are <strong>heterotrophs</strong> (mutualistic, parasitic, or saprophytic).</li>
+    </ul>
+    <h3>Examples</h3>
+    <ul>
+      <li><strong>Cyanobacteria</strong> (blue-green algae) — have chlorophyll (but no chloroplast) and can photosynthesize.</li>
+      <li><strong>Nitrogen-fixing bacteria</strong> — mutualistic relationship with plants.</li>
+      <li><strong>Streptococcus</strong> — causes sore throat.</li>
+      <li><em class="sci">E. coli</em> — mutualistic relationship with humans.</li>
+    </ul>
+  </div></details>
+
+  <details class="sec"><summary>5 · Domain Archaea</summary><div class="sec-body">
+    <ul>
+      <li><strong>Prokaryotes</strong> — lack a nucleus and membrane-bound organelles.</li>
+      <li>Share chromosomal similarities with eukaryotes (they have <strong>introns</strong>).</li>
+      <li>Include <span class="key">extremophiles</span> — organisms that live in extreme environments:
+        <ul>
+          <li><strong>Methanogens</strong> — obtain energy by producing methane from hydrogen.</li>
+          <li><strong>Halophiles</strong> — live where salt concentration is very high.</li>
+          <li><strong>Thermophiles</strong> — thrive at very high temperatures.</li>
+        </ul>
+      </li>
+    </ul>
+  </div></details>
+
+  <details class="sec"><summary>6 · Domain Eukarya — the four kingdoms</summary><div class="sec-body">
+    <p>Domain Eukarya includes all organisms with a nucleus and internal membrane-bound organelles. They can be unicellular or multicellular, and are grouped into four kingdoms: <strong>Protista, Fungi, Plantae, and Animalia</strong>.</p>
+
+    <h3>1) Kingdom Protista</h3>
+    <ul>
+      <li>The <strong>widest variety</strong> of organisms; some heterotrophic, some autotrophic; unicellular and multicellular.</li>
+      <li>Move by <strong>cilia, pseudopods, or flagella</strong>.</li>
+      <li><strong>Protozoa</strong> — animal-like protists (heterotrophic) that are unicellular. Examples: amoeba, paramecium.</li>
+      <li><strong>Algae</strong> — plant-like protists (photoautotrophic, cellulosic cell wall) that are also unicellular. Examples: giant kelp, euglena, diatom.</li>
+    </ul>
+
+    <h3>2) Kingdom Fungi</h3>
+    <ul>
+      <li><strong>Heterotrophs</strong> and decomposers that carry out <strong>extracellular digestion</strong> — secreting hydrolytic enzymes outside the body and absorbing nutrients by diffusion (<span class="key">saprotrophic</span>).</li>
+      <li>Some combine with algae or cyanobacteria in mutualism to form <span class="key">lichens</span> — pioneer organisms that survive harsh environments, even bare rock, and are first to colonize in ecological succession.</li>
+      <li><strong>Mycorrhizae</strong> — fungi in the roots of some plants in a mutualistic relationship.</li>
+      <li>Some are parasitic and cause disease (e.g. athlete's foot).</li>
+      <li><strong>Penicillium</strong> — a fungus that produces the antibiotic penicillin.</li>
+      <li>Cell walls composed of <span class="key">chitin</span>.</li>
+      <li><strong>Yeast</strong> is the only unicellular fungus.</li>
+    </ul>
+    <table class="cmp">
+      <tr><th>Reproduction</th><th>Method</th><th>Example</th></tr>
+      <tr><td rowspan="2"><strong>Asexual</strong></td><td>Spore formation</td><td>Bread mould</td></tr>
+      <tr><td>Budding</td><td>Yeast</td></tr>
+      <tr><td><strong>Sexual</strong></td><td>Conjugation (two organisms exchange DNA)</td><td>&mdash;</td></tr>
+    </table>
+
+    <h3>3) Kingdom Plantae</h3>
+    <ul>
+      <li>Multicellular, <strong>photoautotrophic</strong>, non-motile.</li>
+      <li>Cell wall made of <strong>cellulose</strong>; carbohydrates stored as <strong>starch</strong>.</li>
+      <li><span class="key">Alternation of generations</span> — a sexual-reproduction generation followed by an asexual one.</li>
+    </ul>
+
+    <h3>4) Kingdom Animalia</h3>
+    <ul>
+      <li><strong>Heterotrophic</strong>, multicellular, with <strong>no cell wall</strong>.</li>
+      <li>Most reproduce sexually.</li>
+      <li>Grouped into about <strong>35 phyla</strong>.</li>
+    </ul>
+  </div></details>
+
+  <details class="sec"><summary>7 · Basics of animal classification</summary><div class="sec-body">
+    <h3>Tissues and organs</h3>
+    <ul>
+      <li><strong>Cell</strong> — the basic unit of all life.</li>
+      <li><strong>Tissue</strong> — a group of similar cells performing one function.</li>
+      <li><strong>Organ</strong> — a group of tissues working together on a related function.</li>
+      <li>Some phyla consist only of cells, or only of tissues.</li>
+    </ul>
+
+    <h3>Germ layers</h3>
+    <ul>
+      <li><strong>Ectoderm</strong> — outermost layer; becomes skin and the nervous system.</li>
+      <li><strong>Endoderm</strong> — innermost layer; becomes the viscera (guts) / digestive system.</li>
+      <li><strong>Mesoderm</strong> — middle layer; becomes blood, muscles, and bones.</li>
+    </ul>
+    <p>Animals are <strong>diploblastic</strong> or <strong>triploblastic</strong> depending on the number of germ layers.</p>
+
+    <h3>Body symmetry</h3>
+    <p>Primitive animals show <strong>asymmetry</strong> or <strong>radial symmetry</strong>; more sophisticated animals show <strong>bilateral symmetry</strong>.</p>
+
+    <h3>Body cavity</h3>
+    <ul>
+      <li><span class="key">Coelom</span> — a fluid-filled body cavity surrounded by mesoderm tissue.</li>
+      <li><strong>Acoelomates</strong> — have no body cavity; they are primitive.</li>
+      <li><strong>Pseudocoelomates</strong> — have a fluid-filled tube between endoderm and mesoderm, not completely lined by mesoderm.</li>
+      <li><strong>Coelomates</strong> — have a true coelom; the most complex.</li>
+    </ul>
+
+    <h3>Cephalization</h3>
+    <p>The development of a <strong>head (anterior) end</strong> and a <strong>posterior end</strong>. Simple animals lack a head end; more sophisticated animals show cephalization.</p>
+
+    <h3>Body segmentation &amp; nerve cord</h3>
+    <ul>
+      <li>Some animals are <strong>segmented</strong>, others are not.</li>
+      <li>Some animals have <strong>no nerve cord</strong>; others have a <strong>ventral</strong> nerve cord, and others a <strong>dorsal</strong> nerve cord.</li>
+    </ul>
+
+    <h3>Embryonic development</h3>
+    <ul>
+      <li><strong>Protostomes</strong> — the mouth opening appears first, followed by the anus.</li>
+      <li><strong>Deuterostomes</strong> — the anus opening appears before the mouth.</li>
+    </ul>
+  </div></details>
+
+  <details class="sec"><summary>8 · The animal phyla</summary><div class="sec-body">
+    <div class="phylum">
+      <h3>Porifera (sponges)</h3>
+      <ul><li>No symmetry; sessile.</li><li>Only specialized cells — no true tissues.</li><li>Filter nutrients from water into a central cavity.</li><li>Example: sponges.</li></ul>
+    </div>
+    <div class="phylum">
+      <h3>Cnidarians</h3>
+      <ul><li>Radial symmetry; only tissues; diploblastic.</li><li>Some sessile with a <strong>polyp</strong> body plan (vase-shaped), like Hydra; some motile with a <strong>medusa</strong> body plan, like jellyfish.</li><li>All members have <strong>stinging cells</strong>.</li></ul>
+    </div>
+    <div class="phylum">
+      <h3>Platyhelminthes (flatworms)</h3>
+      <ul><li>Bilateral symmetry; triploblastic; acoelomate; flat body.</li><li>Body cells exchange nutrients and waste by diffusion.</li><li>Excrete nitrogenous waste by primitive <strong>flame cells</strong>.</li><li>Examples: tapeworms, planaria.</li></ul>
+    </div>
+    <div class="phylum">
+      <h3>Nematodes (roundworms)</h3>
+      <ul><li>Pseudocoelomate; triploblastic; bilateral symmetry; unsegmented.</li><li>Parasitic; have an exoskeleton formed from cuticle.</li><li>Example: <em class="sci">Ascaris</em>.</li></ul>
+    </div>
+    <div class="phylum">
+      <h3>Annelids (segmented worms)</h3>
+      <ul><li>Bilateral symmetry; triploblastic; segmented body; coelomate.</li><li>Diffusion of oxygen and carbon dioxide through moist skin.</li><li><strong>Nephridia</strong> excrete nitrogenous waste (urea); <strong>closed circulatory system</strong>.</li><li><strong>Hermaphrodites</strong> — carry both sex organs.</li><li>Examples: leeches, earthworms.</li></ul>
+    </div>
+    <div class="phylum">
+      <h3>Molluscs</h3>
+      <ul><li>Soft body covered by a hard calcium-containing shell (snail, oyster, clam, mussel); octopuses and squids lack an outer shell.</li><li><strong>Open circulatory system</strong> with blood-filled spaces called <strong>hemocoels</strong>; bilateral symmetry.</li><li>Three body zones — <strong>head-foot</strong> (sensory and motor organs), <strong>visceral mass</strong> (digestion, excretion, reproduction), and <strong>mantle</strong> (surrounds the visceral mass and secretes the shell).</li><li>Excrete through nephridia; gas exchange through gills.</li></ul>
+    </div>
+    <div class="phylum">
+      <h3>Arthropods</h3>
+      <ul><li>The <strong>most diverse</strong> phylum; have compound eyes and jointed appendages.</li><li>Segmented into head, thorax, and abdomen; <strong>chitinous exoskeleton</strong>.</li><li>Open circulatory system; <strong>Malpighian tubes</strong> remove nitrogenous waste (uric acid).</li><li>Respiration by air ducts (<strong>trachea</strong>).</li></ul>
+    </div>
+    <div class="phylum">
+      <h3>Echinoderms</h3>
+      <ul><li>Most are sessile; spiny skin.</li><li>Bilateral symmetry as an embryo, <strong>radial symmetry as an adult</strong>.</li><li><strong>Water vascular system</strong> and <strong>tube feet</strong> for moving.</li><li>Reproduce sexually with external fertilization and asexually by fragmentation.</li><li>Examples: sea star (starfish), sea urchin.</li></ul>
+    </div>
+    <div class="phylum">
+      <h3>Chordates</h3>
+      <ul><li>Have a <strong>dorsal nerve cord</strong>, closed circulatory system, and an <strong>endoskeleton</strong>.</li><li>Have gills or pharyngeal pouches.</li><li>Most are <strong>vertebrates</strong> (with a vertebral column and skull).</li></ul>
+      <p>Chordates include cartilaginous fish (e.g. shark), bony fish, amphibians, reptiles, birds (Aves), and mammals.</p>
+      <ul>
+        <li><strong>Birds and mammals</strong> are warm-blooded (<strong>homeotherms / endotherms</strong>).</li>
+        <li><strong>Fish, amphibians, and reptiles</strong> are cold-blooded (<strong>ectotherms</strong>).</li>
+        <li>The vertebrate skeleton is cartilage or bone.</li>
+        <li>Kidneys excrete nitrogenous waste — <strong>urea</strong> in mammals, <strong>uric acid</strong> in birds and reptiles.</li>
+        <li>All are <strong>tetrapods</strong> (four limbs) except fish.</li>
+      </ul>
+    </div>
+  </div></details>
+
+  <details class="sec"><summary>9 · Mammals</summary><div class="sec-body">
+    <ul>
+      <li>Mothers nourish their babies with milk from <strong>mammary glands</strong>.</li>
+      <li>Covered with hair or fur; have <strong>four-chambered hearts</strong>.</li>
+    </ul>
+    <table class="cmp">
+      <tr><th>Group</th><th>Development</th><th>Examples</th></tr>
+      <tr><td><strong>Placental</strong></td><td>Embryo develops internally and receives nutrients through the placenta.</td><td>Bats, dolphins, seals, bears, raccoons, cats, giraffes, whales, horses, humans</td></tr>
+      <tr><td><strong>Marsupials (pouched)</strong></td><td>Born early and complete development in the mother's pouch.</td><td>Kangaroo, koala, opossum</td></tr>
+      <tr><td><strong>Monotremes</strong></td><td>Egg-laying mammals.</td><td>Duck-billed platypus, spiny anteater</td></tr>
+    </table>
+  </div></details>
+
+  <details class="sec"><summary>10 · Primates</summary><div class="sec-body">
+    <p><span class="key">Primates</span> (including humans, monkeys, and chimpanzees) are the only mammals with all of these features:</p>
+    <ul>
+      <li>A large, complex brain.</li>
+      <li>Forward-facing binocular eyes.</li>
+      <li>Grasping hands.</li>
+      <li>An opposable thumb.</li>
+      <li>Nails instead of claws.</li>
+      <li>Fewer offspring, with more time spent caring for them.</li>
+    </ul>
+  </div></details>
+
+  <h2 style="margin:2rem 0 .3rem">Glossary</h2>
+  <input class="gloss-search" id="gloss-search" placeholder="Search terms…" />
+  <div id="glossary"></div>
+</div>
+
+<script>
+/* ---------- Glossary (searchable) ---------- */
+(function(){
+  var TERMS=[
+    ['Taxonomy','The system by which we name and classify all organisms, living and extinct.'],
+    ['Carolus Linnaeus','The scientist who grouped organisms by morphology and created binomial nomenclature.'],
+    ['Morphology','Similarity in shape/form, the basis Linnaeus used to group organisms.'],
+    ['Taxa','The nested levels into which organisms are classified.'],
+    ['Binomial nomenclature','Two-part naming system (genus + species); the genus is capitalized, e.g. Homo sapiens.'],
+    ['Genus','The first, capitalized part of a scientific name (e.g. Mangifera).'],
+    ['Species','The second, lower-case part of a scientific name (e.g. indica).'],
+    ['Three-domain system','DNA-based classification into Bacteria, Archaea, and Eukarya.'],
+    ['Two-domain system','Older classification into Monera (prokaryotes) and eukaryotes.'],
+    ['Prokaryote','An organism lacking a nucleus and membrane-bound organelles (Bacteria and Archaea).'],
+    ['Peptidoglycan','The material forming the bacterial cell wall.'],
+    ['Plasmid','A small extra ring of DNA in bacteria, in addition to the single circular chromosome.'],
+    ['Cyanobacteria','Blue-green algae with chlorophyll (no chloroplast) that can photosynthesize.'],
+    ['Extremophile','An organism that lives in extreme environments; common among Archaea.'],
+    ['Methanogen','An archaeon that gets energy by producing methane from hydrogen.'],
+    ['Halophile','An archaeon that lives in high-salt environments.'],
+    ['Thermophile','An archaeon that thrives at very high temperatures.'],
+    ['Eukarya','The domain of organisms with a nucleus and membrane-bound organelles; includes 4 kingdoms.'],
+    ['Protista','Kingdom with the widest variety of organisms; includes protozoa and algae.'],
+    ['Protozoa','Animal-like, heterotrophic, unicellular protists (e.g. amoeba, paramecium).'],
+    ['Algae','Plant-like, photoautotrophic protists with a cellulosic cell wall (e.g. kelp, euglena, diatom).'],
+    ['Fungi','Heterotrophic decomposers with chitin cell walls that digest food extracellularly.'],
+    ['Saprotrophic','Feeding by secreting enzymes onto dead matter and absorbing nutrients by diffusion.'],
+    ['Lichen','A mutualism of fungus with algae or cyanobacteria; a pioneer organism in succession.'],
+    ['Mycorrhizae','Fungi in plant roots living in a mutualistic relationship.'],
+    ['Penicillium','A fungus that produces the antibiotic penicillin.'],
+    ['Chitin','The material forming fungal cell walls.'],
+    ['Alternation of generations','A plant life cycle of a sexual generation followed by an asexual one.'],
+    ['Germ layers','Embryonic tissue layers — ectoderm, endoderm, and mesoderm.'],
+    ['Diploblastic / Triploblastic','Having two or three germ layers respectively.'],
+    ['Coelom','A fluid-filled body cavity surrounded by mesoderm.'],
+    ['Acoelomate','An animal with no body cavity; primitive.'],
+    ['Pseudocoelomate','An animal with a body cavity not completely lined by mesoderm.'],
+    ['Coelomate','An animal with a true coelom; the most complex.'],
+    ['Cephalization','Development of a distinct head (anterior) end.'],
+    ['Protostome','An animal in which the mouth opening forms before the anus.'],
+    ['Deuterostome','An animal in which the anus opening forms before the mouth.'],
+    ['Porifera','Sponges — no symmetry, sessile, specialized cells but no true tissues.'],
+    ['Cnidarians','Radially symmetric, diploblastic animals with stinging cells (polyp or medusa).'],
+    ['Platyhelminthes','Flatworms — bilateral, triploblastic, acoelomate; excrete via flame cells.'],
+    ['Nematodes','Roundworms — pseudocoelomate, unsegmented, often parasitic, with a cuticle exoskeleton.'],
+    ['Annelids','Segmented worms — coelomate, closed circulation, nephridia, hermaphrodite.'],
+    ['Nephridia','Excretory organs of annelids and molluscs that remove nitrogenous waste.'],
+    ['Molluscs','Soft-bodied animals, often shelled; open circulation with hemocoels; head-foot, visceral mass, mantle.'],
+    ['Arthropods','The most diverse phylum — chitinous exoskeleton, jointed appendages, Malpighian tubes, tracheal respiration.'],
+    ['Malpighian tubes','Structures that remove nitrogenous waste (uric acid) in arthropods.'],
+    ['Echinoderms','Spiny-skinned animals with a water vascular system and tube feet; radial as adults.'],
+    ['Chordates','Animals with a dorsal nerve cord, endoskeleton, and gills/pharyngeal pouches; most are vertebrates.'],
+    ['Homeotherm (endotherm)','A warm-blooded animal, such as birds and mammals.'],
+    ['Ectotherm','A cold-blooded animal, such as fish, amphibians, and reptiles.'],
+    ['Tetrapod','A four-limbed vertebrate; all vertebrates except fish.'],
+    ['Placental mammal','A mammal whose embryo develops internally, fed through the placenta.'],
+    ['Marsupial','A pouched mammal, born early and completing development in the pouch.'],
+    ['Monotreme','An egg-laying mammal (platypus, spiny anteater).'],
+    ['Primate','A mammal with a large brain, binocular vision, grasping hands, and opposable thumb.']
+  ];
+  var host=document.getElementById('glossary');
+  function render(filter){
+    host.innerHTML='';filter=(filter||'').toLowerCase();
+    var shown=0;
+    TERMS.forEach(function(t){
+      if(filter && t[0].toLowerCase().indexOf(filter)<0 && t[1].toLowerCase().indexOf(filter)<0)return;
+      shown++;
+      var d=document.createElement('details');d.className='g';
+      d.innerHTML='<summary>'+t[0]+'</summary><p>'+t[1]+'</p>';
+      host.appendChild(d);
+    });
+    if(!shown)host.innerHTML='<p style="color:var(--muted);font-size:.88rem">No terms match “'+filter+'”.</p>';
+  }
+  render('');
+  document.getElementById('gloss-search').addEventListener('input',function(){render(this.value);});
+})();
+</script>
+</body>
+</html>

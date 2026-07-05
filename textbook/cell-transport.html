@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Cell Transport — Interactive Lesson · Gcourses</title>
+<style>
+  :root{
+    --purple:#a0509f; --lavender:#dab5d5; --blush:#f3e7f3; --deep:#3b1a3a;
+    --muted:#8a6a88; --line:rgba(218,181,213,.45); --ok:#22a745; --bad:#d9434e;
+    --cream:#fbf7fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--deep);
+    background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:1.6rem 1.2rem 4rem}
+  h1{font-size:1.85rem;font-weight:700;margin:.2rem 0 .3rem}
+  .lead{color:var(--muted);font-size:1rem;margin:0 0 1.4rem}
+  h2{font-size:1.25rem;margin:0;padding:0}
+  h3{font-size:1.02rem;margin:1.3rem 0 .4rem;color:var(--purple)}
+  p{margin:.5rem 0}
+  ul{margin:.4rem 0 .8rem;padding-left:1.2rem}
+  li{margin:.25rem 0}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--purple);background:var(--blush);border-radius:100px;padding:.2rem .7rem;margin-bottom:.7rem}
+  strong{color:var(--deep)}
+  .key{color:var(--purple);font-weight:600}
+  details.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:.8rem 0;
+    box-shadow:0 6px 22px rgba(59,26,58,.05);overflow:hidden}
+  details.sec>summary{cursor:pointer;list-style:none;padding:.95rem 1.15rem;font-size:1.1rem;font-weight:700;
+    display:flex;align-items:center;gap:.6rem;color:var(--deep)}
+  details.sec>summary::-webkit-details-marker{display:none}
+  details.sec>summary::before{content:'▸';color:var(--purple);font-size:.9rem;transition:transform .2s}
+  details.sec[open]>summary::before{transform:rotate(90deg)}
+  details.sec>summary:hover{background:var(--blush)}
+  .sec-body{padding:0 1.15rem 1.1rem}
+  .callout{background:var(--blush);border-left:3px solid var(--purple);border-radius:8px;padding:.6rem .9rem;margin:.8rem 0;font-size:.92rem}
+  .qa{background:var(--cream);border:1px dashed var(--lavender);border-radius:10px;padding:.7rem .9rem;margin:.7rem 0;font-size:.92rem}
+  table.cmp{width:100%;border-collapse:collapse;margin:.7rem 0;font-size:.88rem}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+  table.cmp th{background:var(--blush);color:var(--deep)}
+  .tbl-scroll{overflow-x:auto}
+  .q{margin:1rem 0;padding:1rem 1.1rem;background:#fff;border:1px solid var(--line);border-radius:14px}
+  .q .qtext{font-weight:600;margin-bottom:.6rem}
+  .opt{display:block;width:100%;text-align:left;font:inherit;font-size:.9rem;margin:.35rem 0;padding:.6rem .8rem;
+    border:1.5px solid var(--line);border-radius:10px;background:var(--cream);cursor:pointer;transition:.12s}
+  .opt:hover{border-color:var(--lavender)}
+  .opt.correct{border-color:var(--ok);background:rgba(34,167,69,.1);color:#197a34}
+  .opt.wrong{border-color:var(--bad);background:rgba(217,67,78,.08);color:#a82d36}
+  .opt:disabled{cursor:default}
+  .explain{margin-top:.5rem;font-size:.83rem;color:var(--muted);display:none}
+  .explain.show{display:block}
+  #score{font-weight:700;color:var(--purple);margin-top:.8rem;font-size:.95rem}
+  .gloss-search{width:100%;padding:.6rem .8rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:.9rem;margin:.4rem 0 .8rem}
+  details.g{background:#fff;border:1px solid var(--line);border-radius:12px;margin:.4rem 0;padding:.1rem .9rem}
+  details.g summary{cursor:pointer;font-weight:600;padding:.55rem 0;color:var(--deep);list-style:none;font-size:.92rem}
+  details.g summary::-webkit-details-marker{display:none}
+  details.g summary::before{content:'+';color:var(--purple);font-weight:700;margin-right:.5rem}
+  details.g[open] summary::before{content:'–'}
+  details.g p{font-size:.86rem;color:var(--muted);margin:0 0 .65rem}
+  .cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--purple);color:#fff;text-decoration:none;
+    font-weight:600;font-size:.95rem;border-radius:100px;padding:.7rem 1.4rem;margin:.6rem 0}
+  .cta:hover{background:#8a4489}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">Chapter 2 · Module 2</span>
+  <h1>Cell Transport</h1>
+  <p class="lead">How substances cross the cell membrane — the language of solutions, passive vs active transport, osmosis and its effect on cells, and the vesicle traffic of endocytosis and exocytosis. Sections are collapsible; use the glossary for fast revision.</p>
+
+  <details class="sec" open><summary>1 · The selectively permeable membrane &amp; solution vocabulary</summary><div class="sec-body">
+    <p>A living membrane is <span class="key">selectively permeable</span> (dialysis): the substances that can pass through change with the cell's needs. It allows water and small non-polar particles through, but prevents the passage of large or polar molecules such as starch, protein and sucrose.</p>
+    <h3>Key terms for solutions</h3>
+    <ul>
+      <li><strong>Solvent</strong> — the substance that does the dissolving.</li>
+      <li><strong>Solute</strong> — the substance that dissolves.</li>
+      <li><strong>Hypertonic</strong> — having a greater concentration of solute than another solution.</li>
+      <li><strong>Hypotonic</strong> — having a lower concentration of solute than another solution.</li>
+      <li><strong>Isotonic</strong> — two solutions containing equal concentrations of solute.</li>
+    </ul>
+  </div></details>
+
+  <details class="sec"><summary>2 · Passive transport — diffusion, facilitated diffusion &amp; osmosis</summary><div class="sec-body">
+    <p><strong>Passive transport</strong> moves molecules <em>down</em> a concentration gradient, from higher to lower concentration. It <strong>never requires energy</strong>. It happens by diffusion (simple or facilitated) or by osmosis.</p>
+    <h3>Simple diffusion</h3>
+    <p>Movement of particles from a higher to a lower concentration. The steeper the gradient, the faster the rate. Earthworms "breathe" as oxygen diffuses across their moist skin into capillaries beneath it; humans take in oxygen by simple diffusion across the moist membranes of the alveoli (air sacs) in the lungs.</p>
+    <h3>Facilitated diffusion</h3>
+    <p>Relies on special protein membrane channels to carry specific substances across the membrane — and still requires <strong>no ATP/energy</strong>. For example, a neuron's normal function needs calcium ions moved by facilitated diffusion through calcium channels in the axon membrane; glucose is also transported this way.</p>
+    <h3>Osmosis</h3>
+    <p>The diffusion of <span class="key">water</span> across a membrane. Water flows down its own gradient toward the region of higher solute concentration — i.e. <strong>toward the hypertonic area</strong>. If cell A has more solute than cell B, then A is hypertonic to B and B is hypotonic to A, so water flows from B into A.</p>
+  </div></details>
+
+  <details class="sec"><summary>3 · Cells in hypertonic, hypotonic &amp; isotonic solutions</summary><div class="sec-body">
+    <div class="tbl-scroll"><table class="cmp">
+      <tr><th>Solution</th><th>Water movement</th><th>Animal cell</th><th>Plant cell</th></tr>
+      <tr><td><strong>Hypertonic</strong></td><td>More water leaves than enters</td><td>Shrinks (shrivels)</td><td>Plasmolysis — vacuole pulls away from the cell wall</td></tr>
+      <tr><td><strong>Hypotonic</strong></td><td>More water enters than leaves</td><td>Swells, may rupture (lysis)</td><td>Becomes turgid (held by the rigid cellulose wall)</td></tr>
+      <tr><td><strong>Isotonic</strong></td><td>Water in = water out (no net change)</td><td>No net change</td><td>No net change</td></tr>
+    </table></div>
+    <div class="callout"><strong>Normal saline (0.9%)</strong> is isotonic to red blood cells and most animal cells, which is why it is safe to give in a drip.</div>
+  </div></details>
+
+  <details class="sec"><summary>4 · Active transport</summary><div class="sec-body">
+    <p><strong>Active transport requires energy (ATP)</strong> and moves molecules <em>against</em> the concentration gradient — from lower to higher concentration. For example, the transport of Na⁺, Mg²⁺, K⁺ and Cl⁻ ions through the cell membrane. Because ions are charged, they cannot cross the lipid bilayer alone and need transport proteins.</p>
+    <div class="callout">The <strong>sodium–potassium pump</strong> moves Na⁺ out of the cell and K⁺ in, against their gradients — so it depends on ATP. If ATP production fails, active transport is what stops first.</div>
+  </div></details>
+
+  <details class="sec"><summary>5 · Vesicular transport — endocytosis &amp; exocytosis</summary><div class="sec-body">
+    <h3>Exocytosis</h3>
+    <p>Vesicles fuse with the plasma membrane and release their contents outside the cell (for example, a vesicle releasing neurotransmitters into the synaptic cleft).</p>
+    <h3>Endocytosis</h3>
+    <p>Capturing a substance or particle from outside the cell and bringing it in. It has three types:</p>
+    <ul>
+      <li><strong>Phagocytosis</strong> — the cell engulfs large solid particles (e.g. bacteria).</li>
+      <li><strong>Pinocytosis</strong> — the cell takes in dissolved molecules ("cell drinking").</li>
+      <li><strong>Receptor-mediated endocytosis</strong> — particles attach to specific receptors on the membrane before being taken in.</li>
+    </ul>
+  </div></details>
+
+  <h2 style="margin:2rem 0 .3rem">Check your understanding</h2>
+  <p class="lead" style="margin:.2rem 0 .6rem">A quick self-check drawn straight from the module. Full timed practice is in the test below.</p>
+  <div id="quiz"></div>
+  <div id="score"></div>
+
+  <h2 style="margin:2rem 0 .3rem">Glossary</h2>
+  <input class="gloss-search" id="gloss-search" placeholder="Search terms…" />
+  <div id="glossary"></div>
+
+  <h2 style="margin:2rem 0 .3rem">Ready to test yourself?</h2>
+  <p>Try the full timed practice test for this module.</p>
+  <a class="cta" href="/textbook/revision.html?t=ch2-m2-cell-transport">📝 Start the Cell Transport practice test</a>
+</div>
+
+<script>
+(function(){
+  var QS=[
+    {q:'Movement of molecules against their concentration gradient using ATP is:',opts:['Diffusion','Osmosis','Active transport','Facilitated diffusion'],a:2,ex:'Active transport uses ATP to move substances against the gradient.'},
+    {q:'A red blood cell placed in a concentrated (hypertonic) salt solution will:',opts:['Swell','Burst','Shrink','Remain unchanged'],a:2,ex:'Water leaves the cell into the hypertonic solution, so the cell shrinks.'},
+    {q:'Which of the following about facilitated diffusion is TRUE?',opts:['Requires ATP','Moves substances against the gradient','Uses carrier or channel proteins','Only moves water'],a:2,ex:'Facilitated diffusion is passive but uses channel/carrier proteins to move specific substances.'},
+    {q:'A plant cell placed in distilled water becomes firm because of:',opts:['Plasmolysis','Turgor pressure','ATP loss','Dehydration'],a:1,ex:'Water enters the hypotonic-surrounded cell; turgor pressure against the cell wall makes it firm.'},
+    {q:'Which molecule would diffuse fastest across a membrane?',opts:['Large polar molecule','Small non-polar molecule','Large charged ion','Protein'],a:1,ex:'Small non-polar molecules cross the lipid bilayer fastest by simple diffusion.'}
+  ];
+  var quiz=document.getElementById('quiz'),answered=0,correct=0;
+  QS.forEach(function(item,qi){
+    var box=document.createElement('div');box.className='q';
+    var h=document.createElement('div');h.className='qtext';h.textContent=(qi+1)+'. '+item.q;box.appendChild(h);
+    item.opts.forEach(function(opt,oi){
+      var b=document.createElement('button');b.className='opt';b.textContent=opt;
+      b.addEventListener('click',function(){
+        if(box.dataset.done)return;box.dataset.done='1';answered++;
+        var btns=box.querySelectorAll('.opt');btns.forEach(function(x){x.disabled=true;});
+        btns[item.a].classList.add('correct');if(oi===item.a){correct++;}else{b.classList.add('wrong');}
+        box.querySelector('.explain').classList.add('show');
+        if(answered===QS.length)document.getElementById('score').textContent='You scored '+correct+' / '+QS.length+(correct===QS.length?' — perfect! 🎉':'. Review the explanations, then try the full test.');
+      });
+      box.appendChild(b);
+    });
+    var ex=document.createElement('div');ex.className='explain';ex.innerHTML='<strong>Why:</strong> '+item.ex;box.appendChild(ex);
+    quiz.appendChild(box);
+  });
+})();
+
+(function(){
+  var TERMS=[
+    ['Selectively permeable','A membrane that lets some substances through (water, small non-polar particles) but blocks large or polar ones.'],
+    ['Solvent','The substance that does the dissolving.'],
+    ['Solute','The substance that dissolves.'],
+    ['Hypertonic','Having a greater solute concentration than another solution.'],
+    ['Hypotonic','Having a lower solute concentration than another solution.'],
+    ['Isotonic','Having an equal solute concentration to another solution (no net water movement).'],
+    ['Passive transport','Movement down a concentration gradient that never requires energy.'],
+    ['Simple diffusion','Movement of particles from higher to lower concentration without proteins.'],
+    ['Facilitated diffusion','Passive movement through protein channels/carriers, still requiring no ATP.'],
+    ['Osmosis','The diffusion of water across a membrane toward the higher (hypertonic) solute concentration.'],
+    ['Plasmolysis','Shrinking of a plant cell as the membrane/vacuole pulls away from the wall in a hypertonic solution.'],
+    ['Lysis','Bursting of an animal cell that has taken in too much water in a hypotonic solution.'],
+    ['Turgid','The firm state of a plant cell that has taken in water, supported by the rigid cell wall.'],
+    ['Turgor pressure','The pressure of water against the plant cell wall that keeps the cell firm.'],
+    ['Active transport','Movement against the concentration gradient that requires ATP and transport proteins.'],
+    ['Sodium–potassium pump','An active-transport pump moving Na⁺ out and K⁺ into the cell using ATP.'],
+    ['Aquaporin','A channel protein specialised for rapid water transport.'],
+    ['Channel protein','A membrane protein that forms a pore for substances to pass through.'],
+    ['Carrier protein','A membrane protein that binds a molecule and changes shape to move it across.'],
+    ['Exocytosis','Vesicles fuse with the membrane to release their contents outside the cell.'],
+    ['Endocytosis','Bringing substances into the cell by engulfing them in vesicles.'],
+    ['Phagocytosis','Endocytosis of large solid particles ("cell eating").'],
+    ['Pinocytosis','Endocytosis of dissolved molecules ("cell drinking").'],
+    ['Receptor-mediated endocytosis','Endocytosis in which particles bind specific membrane receptors before uptake.']
+  ];
+  var host=document.getElementById('glossary');
+  function render(filter){
+    host.innerHTML='';filter=(filter||'').toLowerCase();var shown=0;
+    TERMS.forEach(function(t){
+      if(filter && t[0].toLowerCase().indexOf(filter)<0 && t[1].toLowerCase().indexOf(filter)<0)return;
+      shown++;var d=document.createElement('details');d.className='g';
+      d.innerHTML='<summary>'+t[0]+'</summary><p>'+t[1]+'</p>';host.appendChild(d);
+    });
+    if(!shown)host.innerHTML='<p style="color:var(--muted);font-size:.88rem">No terms match that search.</p>';
+  }
+  render('');
+  document.getElementById('gloss-search').addEventListener('input',function(){render(this.value);});
+})();
+</script>
+</body>
+</html>
