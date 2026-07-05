@@ -9,3 +9,9 @@ book/
 # Large source PDFs (exceed GitHub's 100MB limit / not needed for deploy)
 textbook/ACT E-Book.pdf
 drive-download-*/
+real tests/
+
+# Rendered page-images from the real-test PDFs (local extraction source only,
+# not deployed). Already covered by ocr_output/ above; kept explicit on purpose.
+*_pages/
+ocr_output/real_tests/
