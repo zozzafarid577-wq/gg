@@ -6,8 +6,27 @@
 --   annotations      teacher freehand drawings per question (admin draws, students see)
 --   test_results     every student's test scores (admin can see them all)
 --   lesson_progress  durable per-student lesson completion (replaces localStorage)
--- Depends on: public.profiles, public.courses, public.is_admin()  (from earlier setup)
+-- Depends on: public.profiles, public.courses  (from earlier setup)
 -- ============================================================================
+
+-- ---------------------------------------------------------------------------
+-- 0. Prerequisites — make this script self-sufficient (safe if already present)
+--    Ensures profiles.is_admin exists and the is_admin() helper is defined,
+--    so the policies below never fail with "column is_admin does not exist".
+-- ---------------------------------------------------------------------------
+create table if not exists public.profiles (
+  id uuid primary key references auth.users on delete cascade,
+  email text,
+  is_admin boolean default false,
+  created_at timestamptz default now()
+);
+alter table public.profiles add column if not exists is_admin boolean default false;
+
+create or replace function public.is_admin()
+  returns boolean language sql security definer stable
+  set search_path = public as $$
+  select coalesce((select p.is_admin from public.profiles p where p.id = auth.uid()), false);
+$$;
 
 -- ---------------------------------------------------------------------------
 -- 1. question_banks — one row per module test, questions as JSON

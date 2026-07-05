@@ -47,7 +47,22 @@
     .auth-msg.ok{display:block;background:rgba(63,157,107,.12);color:#1f5e3f}
     .auth-foot{text-align:center;margin-top:1.4rem;font-size:.82rem;color:var(--muted)} .auth-foot a{cursor:pointer}
     /* shell */
-    #app{display:none;min-height:100vh}
+    #app{display:none;min-height:100vh;padding-left:70px}
+    /* modern icon rail — collapsed to icons, expands on hover */
+    .rail{position:fixed;left:0;top:0;height:100vh;width:70px;z-index:200;display:flex;flex-direction:column;align-items:stretch;gap:.25rem;padding:.9rem .5rem;background:linear-gradient(180deg,#ffffff,#fdf5fb);border-right:1px solid var(--line);border-radius:0 24px 24px 0;box-shadow:3px 0 26px rgba(160,80,159,.10);overflow:hidden;transition:width .24s cubic-bezier(.4,0,.2,1),box-shadow .24s}
+    .rail:hover{width:224px;box-shadow:10px 0 46px rgba(160,80,159,.20)}
+    .rail .rlogo{height:34px;width:34px;object-fit:contain;margin:.1rem .3rem .7rem;flex:none;align-self:flex-start}
+    .rail .ritem{display:flex;align-items:center;gap:.85rem;padding:.6rem;padding-left:.72rem;border:none;background:transparent;color:var(--muted);border-radius:14px;cursor:pointer;font:inherit;font-size:.9rem;font-weight:600;white-space:nowrap;transition:background .16s,color .16s}
+    .rail .ritem svg{width:24px;height:24px;flex:none;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .rail .ritem span{opacity:0;transform:translateX(-4px);transition:opacity .18s,transform .18s}
+    .rail:hover .ritem span{opacity:1;transform:none}
+    .rail .ritem:hover{background:var(--blush);color:var(--purple)}
+    .rail .ritem.on{background:var(--purple);color:#fff;box-shadow:0 6px 16px rgba(160,80,159,.28)}
+    .rail .spacer{flex:1}
+    .topbar .tools .btn{display:none!important}   /* nav lives in the rail now */
+    @media(max-width:640px){#app{padding-left:0;padding-bottom:64px}
+      .rail{top:auto;bottom:0;left:0;height:64px;width:100vw!important;flex-direction:row;align-items:center;justify-content:space-around;padding:.3rem .6rem;border-radius:24px 24px 0 0;border-right:none;border-top:1px solid var(--line)}
+      .rail .rlogo,.rail .spacer{display:none}.rail .ritem span{display:none}.rail .ritem{padding:.55rem}}
     .topbar{position:sticky;top:0;z-index:120;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1.4rem;background:rgba(253,250,253,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
     .topbar .brand{display:flex;align-items:center;gap:.7rem;cursor:pointer}.topbar .brand img{height:30px}
     .topbar .brand .sub{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
@@ -251,6 +266,14 @@
 </div>
 
 <div id="app">
+  <nav class="rail" id="rail" aria-label="Main navigation">
+    <img class="rlogo" src="gcourses-logo.png" alt="Gcourses" />
+    <button class="ritem on" id="r-home" type="button" title="Home"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg><span>Home</span></button>
+    <button class="ritem" id="r-courses" type="button" title="My courses"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h9v18H6a2 2 0 0 1-2-2z"/><path d="M15 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3"/></svg><span>My courses</span></button>
+    <button class="ritem" id="r-manage" type="button" title="Manage" style="display:none"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 4.6 13a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.2-2.9l-.1-.1A2 2 0 1 1 8.5 3.2l.1.1A1.7 1.7 0 0 0 11 3a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 .3 1.9 2 2 0 1 1 0 4Z"/></svg><span>Manage</span></button>
+    <span class="spacer"></span>
+    <button class="ritem" id="r-logout" type="button" title="Log out"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 12h9"/><path d="m16 8 4 4-4 4"/></svg><span>Log out</span></button>
+  </nav>
   <div class="topbar">
     <div class="brand" id="brand-home"><img src="gcourses-logo.png" alt="Gcourses" /><span class="sub">Portal</span></div>
     <div class="tools">
@@ -1073,7 +1096,7 @@
   function afterLoad(){
     $('#boot').style.display='none';$('#app').style.display='block';
     $('#who').textContent=myEmail();
-    if(state.isAdmin){ if(!$('#who .badge')){var b=el('span','badge','Admin');$('#who').after(b);} $('#manage-btn').style.display='inline-block'; }
+    if(state.isAdmin){ if(!$('#who .badge')){var b=el('span','badge','Admin');$('#who').after(b);} $('#manage-btn').style.display='inline-block'; var _rm=$('#r-manage'); if(_rm)_rm.style.display='flex'; }
     wireTop();
     if(state.coursesError && /relation|exist|schema|table/i.test(state.coursesError.message||'')){ showSetup(); return; }
     if(state.isAdmin && state.courses.length===0 && window.GC_SEED){
@@ -1100,6 +1123,14 @@
   var wired=false;
   function wireTop(){ if(wired)return; wired=true;
     $('#logout').addEventListener('click',function(){sb.auth.signOut().then(function(){location.reload();});});
+    (function(){ var railBtns=['r-home','r-courses','r-manage'];
+      function railSet(id){railBtns.forEach(function(i){var e=$('#'+i);if(e)e.classList.toggle('on',i===id);});}
+      var rh=$('#r-home'),rc=$('#r-courses'),rm=$('#r-manage'),rl=$('#r-logout');
+      if(rh)rh.addEventListener('click',function(){showHome();railSet('r-home');});
+      if(rc)rc.addEventListener('click',function(){showHome();railSet('r-courses');});
+      if(rm)rm.addEventListener('click',function(){showManage('courses');railSet('r-manage');});
+      if(rl)rl.addEventListener('click',function(){$('#logout').click();});
+    })();
     $('#manage-btn').addEventListener('click',function(){showManage('courses');});
     $('#brand-home').addEventListener('click',function(){ if(state.dirty&&!confirm('Leave without saving?'))return; document.body.classList.remove('editing'); showHome(); });
     $('#course-back').addEventListener('click',function(){ if(state.dirty&&!confirm('Leave without saving?'))return; document.body.classList.remove('editing'); showHome(); });
