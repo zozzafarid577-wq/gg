@@ -45,7 +45,7 @@
     .pay-to{background:var(--blush);border-radius:12px;padding:0.9rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:0.8rem;margin-top:0.6rem;}
     .pay-to .h{font-size:1.05rem;font-weight:600;color:var(--deep);word-break:break-all;}
     .pay-to .nm{font-size:0.76rem;color:var(--muted);margin-top:0.1rem;}
-    .copy{flex-shrink:0;border:1.5px solid var(--lavender);background:#fff;color:var(--purple);border-radius:8px;padding:0.45rem 0.8rem;font-size:0.8rem;font-weight:500;cursor:pointer;font-family:inherit;}
+    .copy{flex-shrink:0;border:1.5px solid var(--lavender);background:var(--white);color:var(--purple);border-radius:8px;padding:0.45rem 0.8rem;font-size:0.8rem;font-weight:500;cursor:pointer;font-family:inherit;}
     .copy:hover{border-color:var(--purple);}
     .field{margin-bottom:1rem;}
     .field label{display:block;font-size:0.76rem;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem;}
@@ -69,6 +69,8 @@
     .legal{text-align:center;font-size:0.74rem;color:var(--muted);margin-top:1.4rem;line-height:1.7;}
     .legal a{color:var(--purple);text-decoration:none;}
   </style>
+  <script>try{var t=localStorage.getItem('gc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="stylesheet" href="/gc-tokens.css" />
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -129,7 +131,7 @@
             </div>
             <div class="field">
               <label for="buyer-gov">Governorate</label>
-              <select id="buyer-gov" style="width:100%;padding:0.75rem 1rem;border:1.5px solid var(--lavender);border-radius:10px;font-family:'Montserrat',sans-serif;font-size:0.95rem;color:var(--text);background:#fff;outline:none;">
+              <select id="buyer-gov" style="width:100%;padding:0.75rem 1rem;border:1.5px solid var(--lavender);border-radius:10px;font-family:'Montserrat',sans-serif;font-size:0.95rem;color:var(--text);background:var(--white);outline:none;">
                 <option value="">Select…</option>
               </select>
             </div>
@@ -341,5 +343,6 @@
       $('fallback').style.display='block';
     });
   </script>
+  <script defer src="/gc-theme.js"></script>
 </body>
 </html>

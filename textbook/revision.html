@@ -16,7 +16,7 @@
   .bar{position:sticky;top:0;z-index:5;background:rgba(251,247,251,.95);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line);margin-bottom:1rem}
   .timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--purple)}
   .prog{font-size:.8rem;color:var(--muted)}
-  .q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin:.8rem 0}
+  .q{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin:.8rem 0}
   .q .qh{font-weight:600;margin-bottom:.6rem}
   .q .qn{color:var(--purple);margin-right:.35rem}
   label.opt{display:flex;gap:.6rem;align-items:flex-start;font-size:.92rem;margin:.3rem 0;padding:.55rem .75rem;border:1.5px solid var(--line);border-radius:10px;background:var(--cream);cursor:pointer;transition:.12s}
@@ -28,9 +28,9 @@
   .exp.show{display:block}
   .btn{font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;border-radius:100px;padding:.7rem 1.6rem;border:none;background:var(--purple);color:#fff;transition:.15s}
   .btn:hover{filter:brightness(1.08)}
-  .btn.ghost{background:#fff;color:var(--purple);border:1.5px solid var(--lavender)}
+  .btn.ghost{background:var(--white);color:var(--purple);border:1.5px solid var(--lavender)}
   .actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem}
-  .result{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.3rem;margin:1rem 0;text-align:center;box-shadow:0 12px 40px rgba(59,26,58,.1)}
+  .result{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:1.3rem;margin:1rem 0;text-align:center;box-shadow:0 12px 40px rgba(59,26,58,.1)}
   .result .big{font-size:2.4rem;font-weight:800;color:var(--purple)}
   .result .pct{font-size:.95rem;color:var(--muted)}
   .flag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:100px;padding:.15rem .6rem;margin-left:.4rem}
@@ -42,16 +42,18 @@
   svg.annot{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
   body.draw svg.annot{pointer-events:auto;cursor:crosshair}
   body.draw label.opt{cursor:crosshair}
-  #annotbar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:50;display:none;gap:.45rem;align-items:center;background:#fff;border:1px solid var(--line);box-shadow:0 8px 30px rgba(59,26,58,.18);border-radius:100px;padding:.45rem .7rem;flex-wrap:wrap;max-width:94vw}
+  #annotbar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:50;display:none;gap:.45rem;align-items:center;background:var(--white);border:1px solid var(--line);box-shadow:0 8px 30px rgba(59,26,58,.18);border-radius:100px;padding:.45rem .7rem;flex-wrap:wrap;max-width:94vw}
   #annotbar.show{display:flex}
-  #annotbar button{font:inherit;font-size:.8rem;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--deep);border-radius:100px;padding:.35rem .7rem;cursor:pointer}
+  #annotbar button{font:inherit;font-size:.8rem;font-weight:600;border:1px solid var(--line);background:var(--white);color:var(--deep);border-radius:100px;padding:.35rem .7rem;cursor:pointer}
   #annotbar button.on{background:var(--purple);color:#fff;border-color:var(--purple)}
-  .sw{width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+  .sw{width:20px;height:20px;border-radius:50%;border:2px solid var(--white);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
   .sw.sel{box-shadow:0 0 0 2px var(--deep)}
   .banner{background:rgba(160,80,159,.1);border:1px solid var(--lavender);color:var(--deep);border-radius:12px;padding:.6rem .9rem;font-size:.85rem;margin:.6rem 0}
   .banner a{color:var(--purple);font-weight:700}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>try{var t=localStorage.getItem('gc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="stylesheet" href="/gc-tokens.css" />
 </head>
 <body>
 <div class="wrap">
@@ -364,5 +366,6 @@
   });
 })();
 </script>
+  <script defer src="/gc-theme.js"></script>
 </body>
 </html>

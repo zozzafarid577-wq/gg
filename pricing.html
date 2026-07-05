@@ -111,7 +111,7 @@
   
   /* MODULE TABS */
   .module-tabs { display:flex; gap:0; border-radius:14px; overflow:hidden; border:1px solid rgba(218,181,213,0.45); margin-bottom:2rem; }
-  .module-tab { flex:1; padding:0.85rem 1rem; background:#fff; border:none; font-family:'Montserrat',sans-serif; font-size:0.8rem; font-weight:500; color:var(--muted); cursor:pointer; transition:all 0.2s; border-right:1px solid rgba(218,181,213,0.35); text-align:center; }
+  .module-tab { flex:1; padding:0.85rem 1rem; background:var(--white); border:none; font-family:'Montserrat',sans-serif; font-size:0.8rem; font-weight:500; color:var(--muted); cursor:pointer; transition:all 0.2s; border-right:1px solid rgba(218,181,213,0.35); text-align:center; }
   .module-tab:last-child { border-right:none; }
   .module-tab.active { background:var(--purple); color:#fff; }
   .module-tab:hover:not(.active) { background:var(--blush); color:var(--purple); }
@@ -120,7 +120,7 @@
   .module-content { display:none; }
   .module-content.active { display:block; }
   .content-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; }
-  .content-card { background:#fff; border:1px solid rgba(218,181,213,0.4); border-radius:18px; overflow:hidden; transition:transform 0.2s,box-shadow 0.2s; cursor:pointer; }
+  .content-card { background:var(--white); border:1px solid rgba(218,181,213,0.4); border-radius:18px; overflow:hidden; transition:transform 0.2s,box-shadow 0.2s; cursor:pointer; }
   .content-card:hover { transform:translateY(-3px); box-shadow:0 8px 26px rgba(160,80,159,0.12); }
   .content-card-img { width:100%; height:200px; object-fit:cover; object-position:top; display:block; border-bottom:1px solid rgba(218,181,213,0.3); }
   .content-card-body { padding:1.1rem 1.2rem; }
@@ -137,7 +137,7 @@
   .pdf-section-title { font-size:0.78rem; font-weight:600; color:var(--muted); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem; }
   .pdf-section-title::before { content:''; display:block; width:22px; height:1px; background:var(--lavender); }
   .pdf-downloads { display:flex; gap:1rem; flex-wrap:wrap; }
-  .pdf-card { display:flex; align-items:center; gap:0.9rem; background:#fff; border:1px solid rgba(218,181,213,0.4); border-radius:14px; padding:1rem 1.3rem; transition:all 0.2s; text-decoration:none; flex:1; min-width:220px; }
+  .pdf-card { display:flex; align-items:center; gap:0.9rem; background:var(--white); border:1px solid rgba(218,181,213,0.4); border-radius:14px; padding:1rem 1.3rem; transition:all 0.2s; text-decoration:none; flex:1; min-width:220px; }
   .pdf-card:hover { border-color:var(--purple); transform:translateY(-2px); box-shadow:0 6px 18px rgba(160,80,159,0.1); }
   .pdf-icon { font-size:1.8rem; flex-shrink:0; }
   .pdf-card-name { font-size:0.83rem; font-weight:500; color:var(--deep); }
@@ -160,7 +160,7 @@
   /* MODAL VIEWER */
   .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:999; align-items:center; justify-content:center; padding:1rem; }
   .modal-overlay.open { display:flex; }
-  .modal-box { background:#fff; border-radius:18px; max-width:860px; width:100%; max-height:90vh; display:flex; flex-direction:column; overflow:hidden; }
+  .modal-box { background:var(--white); border-radius:18px; max-width:860px; width:100%; max-height:90vh; display:flex; flex-direction:column; overflow:hidden; }
   .modal-header { display:flex; align-items:center; justify-content:space-between; padding:1.2rem 1.6rem; border-bottom:1px solid rgba(218,181,213,0.3); }
   .modal-title { font-size:0.9rem; font-weight:500; color:var(--deep); }
   .modal-close { background:none; border:none; font-size:1.4rem; color:var(--muted); cursor:pointer; line-height:1; padding:0.2rem 0.5rem; border-radius:8px; transition:background 0.2s; }
@@ -172,7 +172,7 @@
   /* FAQ */
   .faq-section { padding:5rem 3rem; background:var(--blush); }
   .faq-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:2rem; }
-  .faq-item { background:#fff; border-radius:14px; padding:1.5rem; border:1px solid rgba(218,181,213,0.35); }
+  .faq-item { background:var(--white); border-radius:14px; padding:1.5rem; border:1px solid rgba(218,181,213,0.35); }
   .faq-q { font-size:0.85rem; font-weight:500; color:var(--deep); margin-bottom:0.5rem; }
   .faq-a { font-size:0.8rem; color:var(--muted); font-weight:300; line-height:1.65; }
 
@@ -216,6 +216,8 @@
 .nav-links a.login-link:hover{background:var(--blush);border-color:var(--purple);color:var(--purple);}
 </style>
   <link rel="stylesheet" href="/gc-experience.css" />
+  <script>try{var t=localStorage.getItem('gc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="stylesheet" href="/gc-tokens.css" />
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -705,5 +707,6 @@ document.querySelectorAll('.modal-overlay').forEach(overlay => {
 })();
 </script>
 <script src="/gc-experience.js" defer></script>
+  <script defer src="/gc-theme.js"></script>
 </body>
 </html>

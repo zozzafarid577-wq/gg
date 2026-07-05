@@ -117,7 +117,7 @@
   .chapters-intro { max-width:620px; margin-bottom:3rem; }
   .chapters-intro p { margin-top:0.8rem; font-size:0.93rem; font-weight:300; color:var(--muted); line-height:1.8; }
   .chapters-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.1rem; }
-  .chapter-card { border-radius:18px; padding:1.6rem 1.3rem; border:1px solid rgba(218,181,213,0.45); background:#fff; transition:transform 0.2s,box-shadow 0.2s; }
+  .chapter-card { border-radius:18px; padding:1.6rem 1.3rem; border:1px solid rgba(218,181,213,0.45); background:var(--white); transition:transform 0.2s,box-shadow 0.2s; }
   .chapter-card:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(160,80,159,0.11); }
   .chapter-num { font-family:'Lato',serif; font-size:2.4rem; font-weight:300; color:rgba(160,80,159,0.15); line-height:1; margin-bottom:0.4rem; }
   .chapter-title { font-size:0.87rem; font-weight:600; color:var(--deep); line-height:1.4; margin-bottom:0.8rem; }
@@ -127,7 +127,7 @@
 
   /* WHAT'S INCLUDED ROW */
   .includes-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:2.5rem; }
-  .inc-card { background:#fff; border-radius:14px; padding:1.4rem 1.2rem; border:1px solid rgba(218,181,213,0.35); transition:transform 0.2s; }
+  .inc-card { background:var(--white); border-radius:14px; padding:1.4rem 1.2rem; border:1px solid rgba(218,181,213,0.35); transition:transform 0.2s; }
   .inc-card:hover { transform:translateY(-3px); }
   .inc-icon { font-size:1.4rem; margin-bottom:0.5rem; }
   .inc-title { font-size:0.83rem; font-weight:500; color:var(--deep); margin-bottom:0.25rem; }
@@ -140,10 +140,10 @@
   .curriculum-cta h2 em { color:var(--lavender); }
   .curriculum-cta p { color:rgba(255,255,255,0.65); font-weight:300; margin:0.8rem auto 2rem; font-size:0.93rem; max-width:500px; line-height:1.75; }
   .cta-btn-row { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
-  .btn-white { background:#fff; color:var(--purple); border:none; border-radius:100px; padding:0.88rem 2.2rem; font-family:'Montserrat',sans-serif; font-size:0.88rem; font-weight:600; cursor:pointer; transition:all 0.2s; box-shadow:0 4px 22px rgba(0,0,0,0.15); text-decoration:none; display:inline-block; }
+  .btn-white { background:var(--white); color:var(--purple); border:none; border-radius:100px; padding:0.88rem 2.2rem; font-family:'Montserrat',sans-serif; font-size:0.88rem; font-weight:600; cursor:pointer; transition:all 0.2s; box-shadow:0 4px 22px rgba(0,0,0,0.15); text-decoration:none; display:inline-block; }
   .btn-white:hover { transform:translateY(-2px); }
   .btn-outline-white { background:transparent; border:2px solid rgba(255,255,255,0.4); border-radius:100px; padding:0.88rem 2.2rem; font-family:'Montserrat',sans-serif; font-size:0.88rem; font-weight:500; color:#fff; cursor:pointer; transition:all 0.2s; text-decoration:none; display:inline-block; }
-  .btn-outline-white:hover { border-color:#fff; background:rgba(255,255,255,0.08); }
+  .btn-outline-white:hover { border-color:var(--white); background:rgba(255,255,255,0.08); }
 
   @media(max-width:900px){ .ebook-banner-inner{grid-template-columns:1fr;} .ebook-img-wrap{display:flex;justify-content:center;} .chapters-grid{grid-template-columns:1fr 1fr;} .includes-grid{grid-template-columns:1fr 1fr;} }
   @media(max-width:600px){ .chapters-grid{grid-template-columns:1fr;} .includes-grid{grid-template-columns:1fr;} }
@@ -177,6 +177,8 @@
 .nav-links a.login-link:hover{background:var(--blush);border-color:var(--purple);color:var(--purple);}
 </style>
   <link rel="stylesheet" href="/gc-experience.css" />
+  <script>try{var t=localStorage.getItem('gc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="stylesheet" href="/gc-tokens.css" />
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -336,5 +338,6 @@
 })();
 </script>
 <script src="/gc-experience.js" defer></script>
+  <script defer src="/gc-theme.js"></script>
 </body>
 </html>

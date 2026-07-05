@@ -70,7 +70,7 @@
   <script defer src="/_vercel/insights/script.js"></script>
   <style>
   :root {
-    --purple: #a0509f; --lavender: #dab5d5; --blush: #f3e7f3;
+    --purple: #a0509f; --lavender: #dab5d5; --blush: var(--blush);
     --deep: #3b1a3a; --mid: #6b3569; --text: #2e1a2e;
     --muted: #8a6a88; --white: #fdfafd;
   }
@@ -171,7 +171,7 @@
 
   /* WHY */
   .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2rem 0; }
-  .why-card { background: #fff; border: 1px solid rgba(218,181,213,0.45); border-radius: 18px; padding: 1.5rem 1.3rem; display: flex; flex-direction: column; gap: 0.6rem; transition: transform 0.2s, box-shadow 0.2s; }
+  .why-card { background: var(--white); border: 1px solid rgba(218,181,213,0.45); border-radius: 18px; padding: 1.5rem 1.3rem; display: flex; flex-direction: column; gap: 0.6rem; transition: transform 0.2s, box-shadow 0.2s; }
   .why-card:hover { transform: translateY(-4px); box-shadow: 0 8px 26px rgba(160,80,159,0.1); }
   .why-icon { font-size: 1.8rem; }
   .why-problem { font-size: 0.82rem; font-weight: 500; color: var(--text); line-height: 1.45; }
@@ -204,7 +204,7 @@
   .phone-notch { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); width: 70px; height: 18px; background: #000; border-radius: 12px; z-index: 2; }
   .phone-screen { background: #000; border-radius: 30px; overflow: hidden; flex: 1; display: flex; }
   .phone-screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .tt-card { background: #fafafa; border-radius: 10px; padding: 8px; border: 1px solid #f0f0f0; }
+  .tt-card { background: var(--white); border-radius: 10px; padding: 8px; border: 1px solid #f0f0f0; }
   .tt-top-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
   .tt-avatar { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--lavender)); display: flex; align-items: center; justify-content: center; font-size: 0.58rem; color: #fff; font-weight: 700; flex-shrink: 0; }
   .tt-handle { font-size: 0.57rem; font-weight: 600; color: #111; flex: 1; }
@@ -221,7 +221,7 @@
   .cta-banner h2 { color: #fff; margin-bottom: 0.7rem; }
   .cta-banner h2 em { color: var(--lavender); }
   .cta-banner p { color: rgba(255,255,255,0.65); font-weight: 300; margin-bottom: 2rem; font-size: 0.93rem; }
-  .btn-white { background: #fff; color: var(--purple); border: none; border-radius: 100px; padding: 0.88rem 2.2rem; font-family: 'Montserrat', sans-serif; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 22px rgba(0,0,0,0.15); text-decoration: none; display: inline-block; }
+  .btn-white { background: var(--white); color: var(--purple); border: none; border-radius: 100px; padding: 0.88rem 2.2rem; font-family: 'Montserrat', sans-serif; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 22px rgba(0,0,0,0.15); text-decoration: none; display: inline-block; }
   .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
 
   /* NAV — Mock Test highlight */
@@ -240,7 +240,7 @@
   /* HERO — moving Mock Test chip */
   .mock-hero-chip {
     display: inline-flex; align-items: center; gap: 0.55rem; margin-top: 1.6rem;
-    background: #fff; border: 1.5px solid var(--lavender); border-radius: 100px;
+    background: var(--white); border: 1.5px solid var(--lavender); border-radius: 100px;
     padding: 0.6rem 1.2rem; font-size: 0.82rem; font-weight: 600; color: var(--purple);
     text-decoration: none; box-shadow: 0 6px 22px rgba(160,80,159,0.18);
     animation: chipFloat 2.8s ease-in-out infinite; transition: transform 0.2s;
@@ -339,6 +339,8 @@
 .nav-links a.login-link{color:var(--purple);border:1.5px solid var(--lavender);border-radius:100px;padding:0.35rem 0.95rem;border-bottom:1.5px solid var(--lavender) !important;}
 .nav-links a.login-link:hover{background:var(--blush);border-color:var(--purple);color:var(--purple);}
 </style>
+  <script>try{var t=localStorage.getItem('gc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="stylesheet" href="/gc-tokens.css" />
 </head>
 <body data-gc-intro>
   <!-- Google Tag Manager (noscript) -->
@@ -402,8 +404,8 @@
   </div>
   <div class="hero-visual fade-up-2" style="justify-content:center;">
     <div style="position:relative;max-width:660px; width:100%;">
-      <div class="hero-card-inner" style="background:radial-gradient(130% 120% at 0% 0%,#ffffff 0%,#faf1fb 52%,#f3e7f3 100%);border-radius:22px;padding:2.4rem 2.6rem 2.1rem 2.6rem;box-shadow:0 8px 44px rgba(160,80,159,0.18);border:1px solid rgba(218,181,213,0.45);position:relative;overflow:hidden;">
-        <style id="hj-css">.hj{--c:#a0509f;--l:#dab5d5;position:relative;}.hj-tag{display:inline-block;font-size:0.66rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--purple);font-weight:700;margin-bottom:1.1rem;}.hj-rail{position:relative;display:flex;justify-content:space-between;align-items:center;margin:0 2px 1.5rem;}.hj-rail-line{position:absolute;left:15px;right:15px;top:50%;height:3px;background:rgba(160,80,159,0.16);border-radius:3px;transform:translateY(-50%);overflow:hidden;}.hj-rail-line span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--l));border-radius:3px;transition:width .55s cubic-bezier(.65,0,.35,1);}.hj-dot{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;border:2px solid var(--l);background:#fff;color:var(--c);font-size:.72rem;font-weight:700;font-family:'Montserrat',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.3s;flex:0 0 auto;padding:0;}.hj-dot.is-done{background:var(--c);border-color:var(--c);color:#fff;}.hj-dot.is-active{transform:scale(1.3);background:#fff;border-color:var(--c);color:var(--c);box-shadow:0 0 0 5px rgba(160,80,159,0.15),0 6px 16px rgba(160,80,159,0.34);}.hj-stage{position:relative;min-height:122px;}.hj-stage-kicker{font-size:0.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--purple);font-weight:700;margin-bottom:.4rem;}.hj-stage-title{font-family:'Lato',sans-serif;font-size:1.85rem;font-weight:700;line-height:1.12;color:var(--deep);margin:0 0 .85rem;}.hj-chips{display:flex;flex-wrap:wrap;gap:.45rem;}.hj-chips span{font-size:.74rem;font-weight:500;background:rgba(160,80,159,0.08);color:var(--mid);border:1px solid rgba(160,80,159,0.22);border-radius:100px;padding:.32rem .8rem;}.hj-stage.swap .hj-stage-kicker,.hj-stage.swap .hj-stage-title,.hj-stage.swap .hj-chips{animation:hj-in .5s ease both;}.hj-stage.swap .hj-stage-title{animation-delay:.04s;}.hj-stage.swap .hj-chips{animation-delay:.08s;}@keyframes hj-in{from{opacity:0;transform:translateY(9px);}to{opacity:1;transform:none;}}.hj-foot{display:flex;align-items:center;gap:1rem;margin-top:1.5rem;}.hj-bar{flex:1;height:6px;background:rgba(160,80,159,0.1);border-radius:100px;overflow:hidden;}.hj-bar span{display:block;height:100%;width:12%;background:linear-gradient(90deg,var(--c),var(--l));border-radius:100px;transition:width .55s ease;}.hj-cta{font-size:.78rem;font-weight:600;color:var(--purple);text-decoration:none;white-space:nowrap;}.hj-cta:hover{text-decoration:underline;}@media(max-width:560px){.hj-dot{width:25px;height:25px;font-size:.62rem;}.hj-stage-title{font-size:1.45rem;}}</style><div class="hj" id="hj"><span class="hj-tag"> The Curriculum Journey</span><div class="hj-rail" id="hj-rail"><div class="hj-rail-line"><span id="hj-rail-fill"></span></div><button class="hj-dot" data-i="0" aria-label="Chapter 1">1</button><button class="hj-dot" data-i="1" aria-label="Chapter 2">2</button><button class="hj-dot" data-i="2" aria-label="Chapter 3">3</button><button class="hj-dot" data-i="3" aria-label="Chapter 4">4</button><button class="hj-dot" data-i="4" aria-label="Chapter 5">5</button><button class="hj-dot" data-i="5" aria-label="Chapter 6">6</button><button class="hj-dot" data-i="6" aria-label="Chapter 7">7</button><button class="hj-dot" data-i="7" aria-label="Chapter 8">8</button></div><div class="hj-stage" id="hj-stage"><div class="hj-stage-kicker">Chapter <span id="hj-num">01</span> &middot; of 8</div><h3 class="hj-stage-title" id="hj-name">Evolution &amp; Adaptation</h3><div class="hj-chips" id="hj-chips"></div></div><div class="hj-foot"><div class="hj-bar"><span id="hj-fill"></span></div><a class="hj-cta" href="curriculum.html">Full curriculum &rarr;</a></div></div>
+      <div class="hero-card-inner" style="background:radial-gradient(130% 120% at 0% 0%,var(--white) 0%,var(--white) 52%,var(--blush) 100%);border-radius:22px;padding:2.4rem 2.6rem 2.1rem 2.6rem;box-shadow:0 8px 44px rgba(160,80,159,0.18);border:1px solid rgba(218,181,213,0.45);position:relative;overflow:hidden;">
+        <style id="hj-css">.hj{--c:#a0509f;--l:#dab5d5;position:relative;}.hj-tag{display:inline-block;font-size:0.66rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--purple);font-weight:700;margin-bottom:1.1rem;}.hj-rail{position:relative;display:flex;justify-content:space-between;align-items:center;margin:0 2px 1.5rem;}.hj-rail-line{position:absolute;left:15px;right:15px;top:50%;height:3px;background:rgba(160,80,159,0.16);border-radius:3px;transform:translateY(-50%);overflow:hidden;}.hj-rail-line span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--l));border-radius:3px;transition:width .55s cubic-bezier(.65,0,.35,1);}.hj-dot{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;border:2px solid var(--l);background:var(--white);color:var(--c);font-size:.72rem;font-weight:700;font-family:'Montserrat',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.3s;flex:0 0 auto;padding:0;}.hj-dot.is-done{background:var(--c);border-color:var(--c);color:#fff;}.hj-dot.is-active{transform:scale(1.3);background:var(--white);border-color:var(--c);color:var(--c);box-shadow:0 0 0 5px rgba(160,80,159,0.15),0 6px 16px rgba(160,80,159,0.34);}.hj-stage{position:relative;min-height:122px;}.hj-stage-kicker{font-size:0.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--purple);font-weight:700;margin-bottom:.4rem;}.hj-stage-title{font-family:'Lato',sans-serif;font-size:1.85rem;font-weight:700;line-height:1.12;color:var(--deep);margin:0 0 .85rem;}.hj-chips{display:flex;flex-wrap:wrap;gap:.45rem;}.hj-chips span{font-size:.74rem;font-weight:500;background:rgba(160,80,159,0.08);color:var(--mid);border:1px solid rgba(160,80,159,0.22);border-radius:100px;padding:.32rem .8rem;}.hj-stage.swap .hj-stage-kicker,.hj-stage.swap .hj-stage-title,.hj-stage.swap .hj-chips{animation:hj-in .5s ease both;}.hj-stage.swap .hj-stage-title{animation-delay:.04s;}.hj-stage.swap .hj-chips{animation-delay:.08s;}@keyframes hj-in{from{opacity:0;transform:translateY(9px);}to{opacity:1;transform:none;}}.hj-foot{display:flex;align-items:center;gap:1rem;margin-top:1.5rem;}.hj-bar{flex:1;height:6px;background:rgba(160,80,159,0.1);border-radius:100px;overflow:hidden;}.hj-bar span{display:block;height:100%;width:12%;background:linear-gradient(90deg,var(--c),var(--l));border-radius:100px;transition:width .55s ease;}.hj-cta{font-size:.78rem;font-weight:600;color:var(--purple);text-decoration:none;white-space:nowrap;}.hj-cta:hover{text-decoration:underline;}@media(max-width:560px){.hj-dot{width:25px;height:25px;font-size:.62rem;}.hj-stage-title{font-size:1.45rem;}}</style><div class="hj" id="hj"><span class="hj-tag"> The Curriculum Journey</span><div class="hj-rail" id="hj-rail"><div class="hj-rail-line"><span id="hj-rail-fill"></span></div><button class="hj-dot" data-i="0" aria-label="Chapter 1">1</button><button class="hj-dot" data-i="1" aria-label="Chapter 2">2</button><button class="hj-dot" data-i="2" aria-label="Chapter 3">3</button><button class="hj-dot" data-i="3" aria-label="Chapter 4">4</button><button class="hj-dot" data-i="4" aria-label="Chapter 5">5</button><button class="hj-dot" data-i="5" aria-label="Chapter 6">6</button><button class="hj-dot" data-i="6" aria-label="Chapter 7">7</button><button class="hj-dot" data-i="7" aria-label="Chapter 8">8</button></div><div class="hj-stage" id="hj-stage"><div class="hj-stage-kicker">Chapter <span id="hj-num">01</span> &middot; of 8</div><h3 class="hj-stage-title" id="hj-name">Evolution &amp; Adaptation</h3><div class="hj-chips" id="hj-chips"></div></div><div class="hj-foot"><div class="hj-bar"><span id="hj-fill"></span></div><a class="hj-cta" href="curriculum.html">Full curriculum &rarr;</a></div></div>
       </div>
     </div>
   </div>
@@ -644,5 +646,6 @@
 })();
 </script>
 <script src="/gc-experience.js" defer></script>
+  <script defer src="/gc-theme.js"></script>
 </body>
 </html>

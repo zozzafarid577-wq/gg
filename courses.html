@@ -139,7 +139,7 @@
 
   /* COURSE CARDS */
   .courses-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
-  .course-card { background: #fff; border-radius: 20px; padding: 2rem; border: 1px solid rgba(218,181,213,0.45); position: relative; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+  .course-card { background: var(--white); border-radius: 20px; padding: 2rem; border: 1px solid rgba(218,181,213,0.45); position: relative; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
   .course-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(160,80,159,0.13); }
   .course-card.featured { border-color: var(--purple); }
   .course-card.featured::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--purple), var(--lavender)); }
@@ -159,7 +159,7 @@
   .shared-banner { display: flex; align-items: flex-start; gap: 1.2rem; background: linear-gradient(135deg, rgba(160,80,159,0.06), rgba(218,181,213,0.1)); border: 1px solid rgba(218,181,213,0.5); border-radius: 16px; padding: 1.4rem 1.6rem; margin-bottom: 2rem; }
   .shared-title { font-size: 0.75rem; font-weight: 600; color: var(--purple); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.6rem; }
   .shared-items { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-  .shared-items span { background: #fff; border: 1px solid rgba(218,181,213,0.5); border-radius: 100px; padding: 0.22rem 0.75rem; font-size: 0.73rem; color: var(--text); }
+  .shared-items span { background: var(--white); border: 1px solid rgba(218,181,213,0.5); border-radius: 100px; padding: 0.22rem 0.75rem; font-size: 0.73rem; color: var(--text); }
   .compare-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; border-radius: 16px; overflow: hidden; border: 1px solid rgba(218,181,213,0.45); }
   .compare-header { padding: 1.1rem 1.4rem; font-size: 0.82rem; font-weight: 600; }
   .col-feature { background: var(--blush); border-bottom: 1px solid rgba(218,181,213,0.35); }
@@ -167,8 +167,8 @@
   .col-est { background: rgba(218,181,213,0.12); border-left: 1px solid rgba(218,181,213,0.35); border-bottom: 1px solid rgba(218,181,213,0.35); color: var(--mid); }
   .col-sub { font-size: 0.68rem; font-weight: 300; color: var(--muted); margin-top: 0.15rem; }
   .compare-row { display: contents; }
-  .compare-label { padding: 0.9rem 1.4rem; font-size: 0.78rem; font-weight: 500; color: var(--text); background: #fff; border-bottom: 1px solid rgba(218,181,213,0.2); display: flex; align-items: center; }
-  .compare-cell { padding: 0.9rem 1.4rem; font-size: 0.78rem; color: var(--muted); font-weight: 300; line-height: 1.5; background: #fff; border-left: 1px solid rgba(218,181,213,0.2); border-bottom: 1px solid rgba(218,181,213,0.2); display: flex; align-items: center; gap: 0.5rem; }
+  .compare-label { padding: 0.9rem 1.4rem; font-size: 0.78rem; font-weight: 500; color: var(--text); background: var(--white); border-bottom: 1px solid rgba(218,181,213,0.2); display: flex; align-items: center; }
+  .compare-cell { padding: 0.9rem 1.4rem; font-size: 0.78rem; color: var(--muted); font-weight: 300; line-height: 1.5; background: var(--white); border-left: 1px solid rgba(218,181,213,0.2); border-bottom: 1px solid rgba(218,181,213,0.2); display: flex; align-items: center; gap: 0.5rem; }
   .compare-cell.yes { color: var(--text); font-weight: 400; }
   .compare-cell.yes::before { content: '✓'; color: var(--purple); font-weight: 700; flex-shrink: 0; }
 
@@ -203,6 +203,8 @@
 .nav-links a.login-link:hover{background:var(--blush);border-color:var(--purple);color:var(--purple);}
 </style>
   <link rel="stylesheet" href="/gc-experience.css" />
+  <script>try{var t=localStorage.getItem('gc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="stylesheet" href="/gc-tokens.css" />
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -396,5 +398,6 @@
 })();
 </script>
 <script src="/gc-experience.js" defer></script>
+  <script defer src="/gc-theme.js"></script>
 </body>
 </html>
