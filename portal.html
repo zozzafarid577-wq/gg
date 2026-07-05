@@ -103,6 +103,21 @@
     .drow .pct{font-weight:700;font-variant-numeric:tabular-nums;flex:none}
     .drow .pct.good{color:var(--ok)} .drow .pct.bad{color:var(--err)}
     .dsec-h{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:1.3rem 0 .3rem}
+    /* ---- student management ---- */
+    .stu-form{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem}
+    .stu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.7rem 1rem}
+    .stu-form .field{margin-bottom:0}
+    .stu-form textarea{width:100%;padding:.6rem .8rem;border:1.5px solid var(--lavender);border-radius:10px;font:inherit;font-size:.9rem;color:var(--text);background:var(--white);resize:vertical}
+    .stu-form select{width:100%;padding:.6rem .8rem;border:1.5px solid var(--lavender);border-radius:10px;font:inherit;font-size:.9rem;color:var(--text);background:var(--white)}
+    .stu-courses{display:flex;flex-wrap:wrap;gap:.5rem .9rem;margin:.2rem 0 .2rem}
+    .stu-course{display:inline-flex;align-items:center;gap:.35rem;font-size:.85rem;color:var(--text);cursor:pointer}
+    .scard{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:.9rem 1.05rem;margin-top:.7rem}
+    .stu-top{display:flex;align-items:center;gap:.5rem}
+    .stu-email{font-weight:700;color:var(--deep)}
+    .stu-sub{font-size:.82rem;color:var(--muted)}
+    .stu-tag{font-size:.66rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:.18rem .5rem;border-radius:100px;background:color-mix(in srgb,var(--muted) 15%,transparent);color:var(--muted)}
+    .stu-tag.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+    .stu-acts{margin-top:.55rem;display:flex;gap:.5rem}
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
     .ccard{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:1.2rem;cursor:pointer;transition:.18s;box-shadow:0 4px 18px rgba(160,80,159,.05)}
     .ccard:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(160,80,159,.13);border-color:var(--lavender)}
@@ -1454,30 +1469,73 @@
       a.appendChild(edit);a.appendChild(ren);a.appendChild(del);card.appendChild(a);w.appendChild(card);
     });
   }
+  /* Call the admin-only serverless function with the caller's access token. */
+  function adminApi(action,payload){
+    return sb.auth.getSession().then(function(s){
+      var tok=(s&&s.data&&s.data.session&&s.data.session.access_token)||'';
+      return fetch('/api/admin-students',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify(Object.assign({action:action},payload||{}))})
+        .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||('HTTP '+r.status));return d;});});
+    });
+  }
+  var STU_FIELDS=[['full_name','Full name','text'],['grade','Grade / year','text'],['school','School','text'],['phone','Student phone','tel'],
+    ['parent_name','Parent name','text'],['parent_email','Parent email','email'],['parent_phone','Parent phone','tel']];
+  function fieldHTML(k,label,type,val,ro){return '<div class="field"><label>'+esc(label)+'</label><input data-k="'+k+'" type="'+type+'" value="'+esc(val||'')+'"'+(ro?' readonly':'')+'></div>';}
+  function optHTML(vals,cur){return vals.map(function(v){return '<option'+(v===cur?' selected':'')+'>'+v+'</option>';}).join('');}
+  function courseChecks(selected){var wrap=el('div','stu-courses');state.courses.forEach(function(c){var lab=el('label','stu-course');var cb=el('input');cb.type='checkbox';cb.value=c.id;if(selected&&selected.indexOf(c.id)>=0)cb.checked=true;lab.appendChild(cb);lab.appendChild(document.createTextNode(' '+(c.title||'Course')));wrap.appendChild(lab);});return wrap;}
+  function studentProgress(uid,email){
+    var data=state.studentData||{};var prog=(data.progress||[]).filter(function(p){return p.user_id===uid;});
+    var enr=(data.enrollments||[]).filter(function(e){return (e.student_email||'').toLowerCase()===(email||'').toLowerCase();});
+    var total=0;enr.forEach(function(e){var c=state.courses.filter(function(x){return x.id===e.course_id;})[0];if(c)total+=courseStats(c).lessons;});
+    return {done:prog.length,total:total,pct:total?Math.round(Math.min(prog.length,total)/total*100):0};
+  }
+  function studentForm(existing,host){
+    var f=el('div','scard stu-form'),isEdit=!!existing,email=(existing&&existing.email)||'';
+    var enrolled=[];if(existing){var data=state.studentData||{};enrolled=(data.enrollments||[]).filter(function(e){return (e.student_email||'').toLowerCase()===email.toLowerCase();}).map(function(e){return e.course_id;});}
+    var rows=fieldHTML('email','Email','email',email,isEdit)+fieldHTML('password','Password'+(isEdit?' (blank = keep)':''),'text','',false);
+    STU_FIELDS.forEach(function(fl){rows+=fieldHTML(fl[0],fl[1],fl[2],(existing&&existing[fl[0]])||'',false);});
+    rows+='<div class="field"><label>Status</label><select data-k="status">'+optHTML(['active','paused'],existing&&existing.status)+'</select></div>';
+    rows+='<div class="field"><label>Fee status</label><select data-k="fee_status">'+optHTML(['unpaid','partial','paid'],existing&&existing.fee_status)+'</select></div>';
+    f.innerHTML='<div class="stu-grid">'+rows+'</div><div class="field"><label>Notes</label><textarea data-k="notes" rows="2">'+esc((existing&&existing.notes)||'')+'</textarea></div><div class="field" style="margin-bottom:.3rem"><label>Courses</label></div>';
+    var cc=courseChecks(enrolled);f.appendChild(cc);
+    var save=el('button','btn','Save student'),msg=el('span','hint');msg.style.marginLeft='.6rem';
+    var actions=el('div');actions.style.marginTop='.7rem';actions.appendChild(save);actions.appendChild(msg);f.appendChild(actions);
+    save.addEventListener('click',function(){
+      var payload={};f.querySelectorAll('[data-k]').forEach(function(i){payload[i.getAttribute('data-k')]=i.value.trim();});
+      payload.course_ids=[];cc.querySelectorAll('input:checked').forEach(function(cb){payload.course_ids.push(parseInt(cb.value,10));});
+      if(isEdit){payload.id=existing.id;payload.email=existing.email;if(!payload.password)delete payload.password;}
+      save.disabled=true;msg.textContent='Saving…';
+      adminApi(isEdit?'update':'create',payload).then(function(){toast(isEdit?'Student updated':'Student created');if(host)host.innerHTML='';renderManageStudents();}).catch(function(e){save.disabled=false;msg.textContent=e.message;});
+    });
+    return f;
+  }
+  function renderStudentList(host){
+    host.innerHTML='';var data=state.studentData||{},profs=(data.profiles||[]).filter(function(p){return !p.is_admin;});
+    if(!profs.length){host.appendChild(el('p','hint','No students yet — add one above.'));return;}
+    profs.forEach(function(p){
+      var email=(p.email||'').toLowerCase(),pr=studentProgress(p.id,email);
+      var enr=(data.enrollments||[]).filter(function(e){return (e.student_email||'').toLowerCase()===email;});
+      var courses=enr.map(function(e){var c=state.courses.filter(function(x){return x.id===e.course_id;})[0];return esc(c?c.title:'course #'+e.course_id);}).join(', ')||'—';
+      var card=el('div','scard');
+      card.innerHTML='<div class="stu-top"><span class="stu-email">'+esc(p.full_name||p.email)+'</span>'+(p.status==='paused'?'<span class="stu-tag">paused</span>':'')+'<span class="stu-tag'+(p.fee_status==='paid'?' ok':'')+'">'+esc(p.fee_status||'unpaid')+'</span></div>'+
+        '<div class="stu-sub">'+esc(p.email)+(p.grade?(' · '+esc(p.grade)):'')+'</div>'+
+        '<div class="dbar" style="margin-top:.5rem"><div class="db-top"><b>Progress</b><span>'+pr.pct+'% · '+pr.done+'/'+pr.total+' lessons</span></div><div class="db-track"><div class="db-fill" style="width:'+pr.pct+'%"></div></div></div>'+
+        '<div class="stu-sub" style="margin-top:.4rem">Courses: '+courses+(p.parent_name?(' · Parent: '+esc(p.parent_name)+(p.parent_phone?(' ('+esc(p.parent_phone)+')'):'')):'')+'</div>';
+      var acts=el('div','stu-acts'),ed=el('button','btn ghost sm','Edit'),del=el('button','btn danger sm','Delete'),editHost=el('div');editHost.style.marginTop='.6rem';
+      ed.addEventListener('click',function(){if(editHost.firstChild){editHost.innerHTML='';return;}editHost.appendChild(studentForm(p,editHost));});
+      del.addEventListener('click',function(){if(!confirm('Delete '+p.email+' and their account? This cannot be undone.'))return;adminApi('delete',{id:p.id,email:p.email}).then(function(){toast('Student deleted');renderManageStudents();}).catch(function(e){toast(e.message,true);});});
+      acts.appendChild(ed);acts.appendChild(del);card.appendChild(acts);card.appendChild(editHost);host.appendChild(card);
+    });
+  }
   function renderManageStudents(){
     var w=$('#tab-students');w.innerHTML='';
-    w.appendChild(el('div','mgr-head','<div><h2>Students</h2><p>Enroll students by email into a course. They only see the courses you enroll them in.</p></div>'));
-    if(!state.courses.length){w.appendChild(el('p','hint','Create a course first (Courses tab), then enroll students here.'));return;}
-    var bar=el('div','enroll-card');
-    var em=el('input');em.type='email';em.placeholder='student@email.com';
-    var sel=el('select');state.courses.forEach(function(c){var o=el('option',null,esc(c.title||'Course'));o.value=c.id;sel.appendChild(o);});
-    var btn=el('button','btn','Enroll');
-    btn.addEventListener('click',function(){var email=em.value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){toast('Enter a valid email',true);return;}var cid=parseInt(sel.value,10);btn.disabled=true;sb.from('enrollments').insert({course_id:cid,student_email:email}).select().then(function(r){btn.disabled=false;if(r.error){toast(/duplicate|unique/i.test(r.error.message)?'Already enrolled in that course.':r.error.message,true);return;}if(r.data&&r.data[0])state.enrollments.push(r.data[0]);em.value='';toast('Enrolled '+email);renderManageStudents();});});
-    bar.appendChild(em);bar.appendChild(sel);bar.appendChild(btn);w.appendChild(bar);
-    var emails={};state.students.forEach(function(p){if(p.email)emails[p.email.toLowerCase()]={account:true,admin:!!p.is_admin};});
-    state.enrollments.forEach(function(e){var k=(e.student_email||'').toLowerCase();if(!emails[k])emails[k]={account:false};});
-    var keys=Object.keys(emails).sort();
-    if(!keys.length){w.appendChild(el('p','hint','No students yet. Enroll someone by email above (they can sign up afterwards).'));return;}
-    keys.forEach(function(k){
-      var info=emails[k];var card=el('div','scard');
-      var top=el('div','stu-top');top.innerHTML='<span class="stu-email">'+esc(k)+'</span>'+(info.admin?'<span class="stu-tag">admin</span>':'')+(info.account?'':'<span class="stu-tag">no account yet</span>');
-      card.appendChild(top);
-      var chips=el('div','chips');
-      var mine=state.enrollments.filter(function(e){return (e.student_email||'').toLowerCase()===k;});
-      if(!mine.length)chips.appendChild(el('span','hint','Not enrolled in any course'));
-      mine.forEach(function(e){var c=state.courses.filter(function(x){return x.id===e.course_id;})[0];var chip=el('span','chip',esc(c?c.title:'course #'+e.course_id)+' ');var x=el('button',null,'✕');x.title='Remove';x.addEventListener('click',function(){sb.from('enrollments').delete().eq('id',e.id).then(function(res){if(res.error){toast(res.error.message,true);return;}state.enrollments=state.enrollments.filter(function(z){return z.id!==e.id;});renderManageStudents();});});chip.appendChild(x);chips.appendChild(chip);});
-      card.appendChild(chips);w.appendChild(card);
-    });
+    w.appendChild(el('div','mgr-head','<div><h2>Students</h2><p>Create accounts, capture parent &amp; enrollment details, and track progress.</p></div>'));
+    if(!state.courses.length){w.appendChild(el('p','hint','Create a course first (Courses tab).'));return;}
+    var addBtn=el('button','btn','+ Add student');w.appendChild(addBtn);
+    var formHost=el('div');formHost.style.marginTop='.8rem';w.appendChild(formHost);
+    addBtn.addEventListener('click',function(){if(formHost.firstChild){formHost.innerHTML='';addBtn.textContent='+ Add student';return;}formHost.appendChild(studentForm(null,formHost));addBtn.textContent='Cancel';});
+    var listHost=el('div');listHost.style.marginTop='1rem';w.appendChild(listHost);
+    listHost.appendChild(el('p','hint','Loading students…'));
+    adminApi('list').then(function(d){state.studentData=d;renderStudentList(listHost);}).catch(function(e){listHost.innerHTML='';listHost.appendChild(el('p','hint','Could not load students — '+esc(e.message)+'. Check the serverless function is deployed and SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY are set in Vercel.'));});
   }
 
   function renderManageResults(){
