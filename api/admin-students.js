@@ -195,7 +195,13 @@ function inviteHtml(site, name, link) {
 async function sendInvite(req, userId, email, name) {
   const site = siteUrl(req);
   const d = await authAdmin('generate_link', { body: { type: 'magiclink', email, redirect_to: `${site}/portal.html?welcome=1` } });
-  const link = (d && (d.action_link || (d.properties && d.properties.action_link))) || '';
+  // Link straight to the portal with the one-time token hash; the portal signs the
+  // student in itself (verifyOtp), so Supabase's Site URL / redirect list can't send
+  // them anywhere else (e.g. localhost).
+  const hashed = d && (d.hashed_token || (d.properties && d.properties.hashed_token));
+  const link = hashed
+    ? `${site}/portal.html?welcome=1&th=${encodeURIComponent(hashed)}`
+    : ((d && (d.action_link || (d.properties && d.properties.action_link))) || '');
   if (!link) throw new Error('Could not create the sign-in link.');
   try { await rest(`profiles?id=eq.${userId}`, { method: 'PATCH', body: { invited_at: new Date().toISOString() }, prefer: 'return=minimal' }); } catch (_) {}
   const apiKey = process.env.BREVO_API_KEY;

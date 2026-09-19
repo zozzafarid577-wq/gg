@@ -1328,7 +1328,18 @@
   function friendly(m){m=String(m||'');if(/Invalid login/i.test(m))return 'Wrong email or password.';if(/already registered/i.test(m))return 'That email already has an account — try logging in.';if(/Password should/i.test(m))return 'Password must be at least 6 characters.';if(/Email not confirmed/i.test(m))return 'Email not confirmed — ask your tutor to turn off email confirmation in Supabase.';return m;}
 
   /* ---------- BOOT / DATA ---------- */
-  function boot(){setMode('in');sb.auth.getSession().then(function(r){if(r.data.session)start();else{$('#boot').style.display='none';$('#auth').style.display='flex';}});}
+  function boot(){setMode('in');
+    /* Invite links carry a one-time token hash (?th=…): sign in with it directly. */
+    var th=(location.search.match(/[?&]th=([^&]+)/)||[])[1];
+    if(th){
+      if(history.replaceState)history.replaceState(null,'',location.pathname+'?welcome=1');
+      sb.auth.signOut({scope:'local'}).catch(function(){}).then(function(){var h=decodeURIComponent(th);return sb.auth.verifyOtp({token_hash:h,type:'magiclink'}).then(function(r){return (r&&r.error)?sb.auth.verifyOtp({token_hash:h,type:'email'}):r;});}).then(function(r){
+        if(r&&r.error){$('#boot').style.display='none';$('#auth').style.display='flex';authMsg('err','This invite link has expired or was already used. Type your email below and choose “Email me a sign-in link”.');return;}
+        start();
+      }).catch(function(){$('#boot').style.display='none';$('#auth').style.display='flex';authMsg('err','Could not use this invite link — try “Email me a sign-in link”.');});
+      return;
+    }
+    sb.auth.getSession().then(function(r){if(r.data.session)start();else{$('#boot').style.display='none';$('#auth').style.display='flex';}});}
   function start(){
     $('#boot').style.display='flex';$('#auth').style.display='none';
     sb.auth.getUser().then(function(u){
