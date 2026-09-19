@@ -3,6 +3,7 @@
    2. On screen, a 1 / 2 column switch (remembered per device). */
 (function () {
   var page = document.querySelector('.page'); if (!page) return;
+  if (window.self !== window.top) document.documentElement.style.zoom = '0.9';   /* a little smaller inside the portal */
   [].forEach.call(page.querySelectorAll('ul'), function (ul) {
     if (ul.closest('.card,.cols,.fig-side,.key')) return;
     var li = ul.children, n = li.length, total = 0;

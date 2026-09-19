@@ -161,8 +161,8 @@
     .viewer .ldesc{color:var(--mid);font-size:.95rem;line-height:1.6;margin-bottom:1.3rem}
     .embed{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#1a0d1a;box-shadow:0 14px 44px rgba(59,26,58,.18);margin-bottom:1.2rem}
     .embed iframe,.embed video{position:absolute;inset:0;width:100%;height:100%;border:0}
-    .pdfframe{width:100%;height:78vh;border:1px solid var(--line);border-radius:var(--r);margin-bottom:1.2rem;background:var(--white)}
-.simframe{width:100%;height:82vh;min-height:560px;border:1px solid var(--line);border-radius:var(--r);margin-bottom:1rem;background:var(--white)}
+    .pdfframe{width:100%;max-width:760px;display:block;margin-left:auto;margin-right:auto;height:66vh;border:1px solid var(--line);border-radius:var(--r);margin-bottom:1.2rem;background:var(--white)}
+.simframe{width:100%;height:72vh;min-height:480px;border:1px solid var(--line);border-radius:var(--r);margin-bottom:1rem;background:var(--white)}
     .richtext{font-size:1rem;line-height:1.75;color:var(--text)}.richtext p{margin:0 0 1rem}.richtext a{word-break:break-word}
     .richtext code{background:var(--blush);padding:.1rem .4rem;border-radius:6px;font-size:.9em}
     .filebar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
@@ -444,7 +444,7 @@
     .swatch.on{box-shadow:0 0 0 2px var(--purple)}
     .asg-bar .grow{flex:1}
     .asg-save{font-size:.72rem;color:var(--muted)}
-    .asg-pages{background:#e9dfe9;padding:1rem;display:flex;flex-direction:column;align-items:center;gap:1rem;max-height:80vh;overflow:auto}
+    .asg-pages{background:#e9dfe9;padding:1rem;display:flex;flex-direction:column;align-items:center;gap:1rem;max-height:68vh;overflow:auto}
     :root[data-theme="dark"] .asg-pages{background:#140d16}
     .asg-page{position:relative;background:#fff;box-shadow:0 6px 22px rgba(59,26,58,.18);border-radius:4px;max-width:100%}
     .asg-page canvas,.asg-page img{display:block;width:100%;height:auto}
@@ -456,6 +456,12 @@
     .asg-foot .hint{margin:0}
     .asg-empty{padding:2rem 1rem;text-align:center;color:var(--muted);font-size:.9rem}
     .subm-list{margin-top:.9rem}
+    .ic{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;flex:none}
+    .tbtn i .ic{width:22px;height:22px}
+    .otype{display:inline-flex;align-items:center;justify-content:center;color:var(--purple)} .onode.sel .otype{color:#fff}
+    .drow .ic,.tmpl b .ic{margin-right:.35rem;color:var(--purple)}
+    .subm .sic .ic{width:18px;height:18px}
+    .lockdot{display:inline-block;width:8px;height:8px;border-radius:2px;border:1.5px solid var(--muted);margin-right:.35rem;vertical-align:1px}
     .editor.v2{max-width:none;padding:0}
     .auth-link{display:block;margin:.8rem auto 0;border:none;background:none;color:var(--purple);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
   </style>
@@ -565,7 +571,7 @@
 <canvas id="confetti"></canvas>
 <div id="celebrate">
   <div class="cele-card">
-    <div class="cele-ic" id="cele-ic">🎉</div>
+    <div class="cele-ic" id="cele-ic">✓</div>
     <div class="cele-kicker" id="cele-kicker"></div>
     <h3 id="cele-title"></h3>
     <p id="cele-sub"></p>
@@ -1177,14 +1183,14 @@
   var GK='gc_portal_game', XP_PER=100;
   var LVL_TITLES=['Seedling','Sprout','Sapling','Bookworm','Scholar','Mentor','Sage','Luminary','Mastermind','Legend'];
   var BADGES=[
-    {id:'first',ic:'🌱',name:'First Steps',desc:'Complete your first lesson',test:function(c){return c.done>=1;}},
-    {id:'five',ic:'📚',name:'Getting Serious',desc:'Complete 5 lessons',test:function(c){return c.done>=5;}},
-    {id:'module',ic:'🧩',name:'Module Master',desc:'Finish a whole module',test:function(c){return c.modulesDone>=1;}},
-    {id:'course',ic:'🏆',name:'Course Champion',desc:'Finish an entire course',test:function(c){return c.coursesDone>=1;}},
-    {id:'streak3',ic:'🔥',name:'On a Roll',desc:'Study 3 days in a row',test:function(c){return c.streak>=3;}},
-    {id:'streak7',ic:'⚡',name:'Week Warrior',desc:'Study 7 days in a row',test:function(c){return c.streak>=7;}},
-    {id:'marathon',ic:'🚀',name:'Marathon',desc:'Complete 5 lessons in one day',test:function(c){return c.today>=5;}},
-    {id:'brain',ic:'🧠',name:'Brainiac',desc:'Reach Level 5',test:function(c){return c.level>=5;}}
+    {id:'first',ic:'•',name:'First Steps',desc:'Complete your first lesson',test:function(c){return c.done>=1;}},
+    {id:'five',ic:'•',name:'Getting Serious',desc:'Complete 5 lessons',test:function(c){return c.done>=5;}},
+    {id:'module',ic:'•',name:'Module Master',desc:'Finish a whole module',test:function(c){return c.modulesDone>=1;}},
+    {id:'course',ic:'•',name:'Course Champion',desc:'Finish an entire course',test:function(c){return c.coursesDone>=1;}},
+    {id:'streak3',ic:'•',name:'On a Roll',desc:'Study 3 days in a row',test:function(c){return c.streak>=3;}},
+    {id:'streak7',ic:'•',name:'Week Warrior',desc:'Study 7 days in a row',test:function(c){return c.streak>=7;}},
+    {id:'marathon',ic:'•',name:'Marathon',desc:'Complete 5 lessons in one day',test:function(c){return c.today>=5;}},
+    {id:'brain',ic:'•',name:'Brainiac',desc:'Reach Level 5',test:function(c){return c.level>=5;}}
   ];
   function getGame(){try{var g=JSON.parse(localStorage.getItem(GK)||'{}');return (g&&typeof g==='object')?g:{};}catch(e){return {};}}
   function saveGame(g){try{localStorage.setItem(GK,JSON.stringify(g));}catch(e){}}
@@ -1219,10 +1225,10 @@
     var host=$('#game-panel');if(!host)return;
     var xp=totalXp(),li=levelInfo(xp),streak=currentStreak(),gb=getGame().badges||{};
     var pct=li.span?Math.round(li.into/li.span*100):100;
-    var chips=BADGES.map(function(b){var on=!!gb[b.id];return '<span class="gp-chip'+(on?' on':'')+'">'+b.ic+'<span class="gp-tip">'+esc(b.name)+(on?'':' · locked')+'</span></span>';}).join('');
+    var chips=BADGES.map(function(b){var on=!!gb[b.id];return '<span class="gp-chip'+(on?' on':'')+'">'+(b.ic.length>2?'':b.ic)+'<span class="gp-tip">'+esc(b.name)+(on?'':' · locked')+'</span></span>';}).join('');
     host.innerHTML='<div class="gp-top"><div class="gp-badge">'+li.level+'</div>'+
       '<div class="gp-meta"><div class="gp-level">Level '+li.level+'</div><div class="gp-title">'+esc(li.title)+'</div></div>'+
-      '<div class="gp-streak'+(streak?'':' cold')+'" title="'+streak+'-day streak">🔥<span class="s-num">'+streak+'</span></div></div>'+
+      '<div class="gp-streak'+(streak?'':' cold')+'" title="'+streak+'-day streak"><span class="s-num">'+streak+'</span></div></div>'+
       '<div class="gp-xpbar"><span style="width:'+pct+'%"></span></div>'+
       '<div class="gp-xplabel"><span>'+xp+' XP</span><span>'+(li.span?(li.into+' / '+li.span+' XP to Level '+(li.level+1)):'Max level')+'</span></div>'+
       '<div class="gp-badges">'+chips+'</div>';
@@ -1253,7 +1259,7 @@
   }
   function renderText(raw){return String(raw||'').split(/\n{2,}/).map(function(b){var h=esc(b).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*]+)\*/g,'$1<em>$2</em>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g,'<br>');return '<p>'+h+'</p>';}).join('');}
   function embedSrc(url){url=String(url||'').trim();var yt=url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/))([\w-]{6,})/);if(yt)return {type:'iframe',src:'https://www.youtube.com/embed/'+yt[1]};var vm=url.match(/vimeo\.com\/(?:video\/)?(\d+)/);if(vm)return {type:'iframe',src:'https://player.vimeo.com/video/'+vm[1]};var gd=driveId(url);if(gd)return {type:'iframe',src:'https://drive.google.com/file/d/'+gd+'/preview'};var lm=url.match(/loom\.com\/share\/([\w-]+)/);if(lm)return {type:'iframe',src:'https://www.loom.com/embed/'+lm[1]};if(/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url))return {type:'video',src:url};return {type:'iframe',src:url};}
-  function pdfSrc(url){url=String(url||'').trim();var gd=driveId(url);return gd?'https://drive.google.com/file/d/'+gd+'/preview':url;}
+  function pdfSrc(url){url=String(url||'').trim();var gd=driveId(url);return gd?'https://drive.google.com/file/d/'+gd+'/preview':(url&&url.indexOf('#')<0&&/\.pdf(\?|$)/i.test(url)?url+'#zoom=75':url);}
   /* Google Drive file id from any share-link shape (file/d/…, open?id=…, uc?id=…, docs …/d/…). */
   function driveId(url){url=String(url||'');var m=url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{10,})/)||url.match(/docs\.google\.com\/\w+\/d\/([\w-]{10,})/);return m?m[1]:'';}
   function coverFor(c){var d=(c&&c.data)||{};if(d.cover)return d.cover;return /revision/i.test((c&&c.title)||'')?'/assets/covers/revision.svg':'/assets/covers/full-course.svg';}
@@ -1455,19 +1461,19 @@
     var streak=currentStreak(), best=(getGame().best||0), nx=nextLessonOf(primary);
     var name=displayName();
     var hero='<div class="dash-hero"><div class="dh-txt"><div class="dh-k">'+(incomplete>0?(totD?'Continue where you left off':'Ready to start'):'All caught up')+'</div>'+
-      '<div class="dh-t">'+(incomplete>0&&nx?esc(cleanTitle(nx.title)):'You’ve finished everything 🎉')+'</div><div class="dh-sub">'+
+      '<div class="dh-t">'+(incomplete>0&&nx?esc(cleanTitle(nx.title)):'You’ve finished everything')+'</div><div class="dh-sub">'+
       (incomplete>0?esc(primary.title||'your course'):'Great work, '+esc(name)+'!')+
       '</div></div>'+(incomplete>0?'<button class="dh-go" id="dash-continue">'+(totD?'Continue':'Start')+' learning →</button>':'')+'</div>';
     var stats='<div class="stat-grid">'+statTile(pct+'%','Overall progress')+statTile(totMD+'/'+totM,'Modules done')+
-      statTile((streak||0)+(streak?' 🔥':''),'Day streak'+(best?(' · best '+best):''))+statTile(fmtTime(incomplete*10),'Est. time left')+'</div>';
+      statTile((streak||0),'Day streak'+(best?(' · best '+best):''))+statTile(fmtTime(incomplete*10),'Est. time left')+'</div>';
     var bars='';
     var sc=Object.keys(state.testScores||{}).map(function(k){return {k:k,p:state.testScores[k].best};});
     sc.sort(function(a,b){return b.p-a.p;});
     var strong=sc.filter(function(x){return x.p>=75;}).slice(0,4);
     var weak=sc.filter(function(x){return x.p<75;}).sort(function(a,b){return a.p-b.p;}).slice(0,4);
-    var cols='<div class="dash-cols"><div class="dcard"><h4>💪 Your strengths</h4>'+
+    var cols='<div class="dash-cols"><div class="dcard"><h4>Your strengths</h4>'+
       (strong.length?strong.map(function(x){return dRow(labelize(x.k),Math.round(x.p)+'%','good');}).join(''):fallbackStrong())+'</div>'+
-      '<div class="dcard"><h4>🎯 Focus next</h4>'+
+      '<div class="dcard"><h4>Focus next</h4>'+
       (weak.length?weak.map(function(x){return dRow(labelize(x.k),Math.round(x.p)+'%','bad');}).join(''):fallbackWeak(primary))+'</div></div>';
     host.innerHTML=hero+stats+bars+cols;
     var cb=$('#dash-continue'); if(cb)cb.addEventListener('click',function(){openCourse(primary,nx&&nx.id);});
@@ -1508,7 +1514,7 @@
         '<div class="quick">'+
           '<button class="qa" data-q="add"><span class="qi">＋</span><span><b>Add a student</b><span>Name, email &amp; batch</span></span></button>'+
           '<button class="qa" data-q="review"><span class="qi">✓</span><span><b>Review submissions</b><span>Tests students handed in</span></span>'+(state.pendingSubs?'<span class="qn">'+state.pendingSubs+'</span>':'')+'</button>'+
-          '<button class="qa" data-q="progress"><span class="qi">📈</span><span><b>Student progress</b><span>Who’s ahead, who’s stuck</span></span></button>'+
+          '<button class="qa" data-q="progress"><span class="qi">%</span><span><b>Student progress</b><span>Who’s ahead, who’s stuck</span></span></button>'+
           '<button class="qa" data-q="content"><span class="qi">✎</span><span><b>Edit content</b><span>Notes, PDFs &amp; videos</span></span></button>'+
         '</div><div class="home-sec"><h2>Courses</h2><a data-q="courses">Manage courses →</a></div>';
       ex.querySelector('[data-q="add"]').addEventListener('click',function(){showManage('students');openStudentModal(null);});
@@ -1581,7 +1587,7 @@
         if(locked)mod.style.opacity='.72';
         head.style.flexWrap='wrap';
         var mchip=stateChip(mSt);
-        head.innerHTML='<span class="chev">▾</span><span class="mtitle">'+(locked?'🔒 ':'')+esc(m.title||'Untitled module')+'</span><span class="mring" style="--pct:'+mpct+'%" title="'+mdone+' of '+mls.length+' done"><i>'+(mfull?'✓':mdone+'/'+mls.length)+'</i></span>'+(mchip?'<span class="mstate" style="flex-basis:100%;margin:.35rem 0 0 1.55rem">'+mchip+'</span>':'');
+        head.innerHTML='<span class="chev">▾</span><span class="mtitle">'+(locked?'<span class="lockdot" title="Locked"></span>':'')+esc(m.title||'Untitled module')+'</span><span class="mring" style="--pct:'+mpct+'%" title="'+mdone+' of '+mls.length+' done"><i>'+(mfull?'✓':mdone+'/'+mls.length)+'</i></span>'+(mchip?'<span class="mstate" style="flex-basis:100%;margin:.35rem 0 0 1.55rem">'+mchip+'</span>':'');
         head.addEventListener('click',function(){state.open.mod[mk]=mod.classList.contains('collapsed');mod.classList.toggle('collapsed');}); mod.appendChild(head);
         var ll=el('div','lessons');
         mls.forEach(function(l){var it=el('div','lesson'+(isDone(l.id)?' done':'')+(state.current===l.id?' active':''));it.innerHTML='<span class="tick">✓</span><span class="ltitle">'+esc(cleanTitle(l.title))+'</span>';it.addEventListener('click',function(){
@@ -1699,7 +1705,7 @@
      });
   }
   function asgRender(A,doc,pagesEl){
-    var cssW=Math.min(880,Math.max(280,pagesEl.clientWidth-32)),dpr=Math.min(window.devicePixelRatio||1,1.75);
+    var cssW=Math.min(640,Math.max(280,pagesEl.clientWidth-32)),dpr=Math.min(window.devicePixelRatio||1,1.75);
     var chain=Promise.resolve();
     for(var n=1;n<=doc.numPages;n++)(function(n){chain=chain.then(function(){return doc.getPage(n).then(function(page){
       if(ASG!==A)return;
@@ -1800,7 +1806,7 @@
       if(ASG!==A)return;host.innerHTML='';if(r.error||!(r.data||[]).length)return;
       host.appendChild(el('div','dsec-h','Your submissions'));
       r.data.forEach(function(s){var row=el('div','subm');
-        row.innerHTML='<div class="sic">'+(s.kind==='annotated'?'✎':'📎')+'</div><div class="sm"><b>'+esc(s.file_name||'Submission')+'</b><span>'+fmtWhen(s.submitted_at)+' · '+(s.kind==='annotated'?'solved in the portal':'uploaded file')+'</span> '+subStatusTag(s)+(s.feedback?'<div class="fb"><b style="display:inline;font-size:.78rem;color:var(--purple)">Feedback:</b> '+esc(s.feedback)+'</div>':'')+'</div>';
+        row.innerHTML='<div class="sic">'+(s.kind==='annotated'?ICON.pen:ICON.clip)+'</div><div class="sm"><b>'+esc(s.file_name||'Submission')+'</b><span>'+fmtWhen(s.submitted_at)+' · '+(s.kind==='annotated'?'solved in the portal':'uploaded file')+'</span> '+subStatusTag(s)+(s.feedback?'<div class="fb"><b style="display:inline;font-size:.78rem;color:var(--purple)">Feedback:</b> '+esc(s.feedback)+'</div>':'')+'</div>';
         var acts=el('div','sacts'),op=el('button','btn ghost sm','Open');op.addEventListener('click',function(){openSubmission(s.file_path);});acts.appendChild(op);
         if(s.status!=='reviewed'){var wd=el('button','btn danger sm','Withdraw');wd.addEventListener('click',function(){if(!confirm('Withdraw this submission?'))return;sb.from('submissions').delete().eq('id',s.id).then(function(d){if(d.error){toast(d.error.message,true);return;}sb.storage.from('submissions').remove([s.file_path]);asgLoadSubs(A);});});acts.appendChild(wd);}
         row.appendChild(acts);host.appendChild(row);});
@@ -1823,16 +1829,35 @@
       $('#cbar-title').textContent=payload.title; $('#ed-bar-title').textContent=payload.title; markClean(); toast('Saved ✓');
     });
   }
-  var LT=[['text','Notes','📝'],['pdf','PDF','📄'],['video','Video','🎬'],['interactive','Interactive','🧪'],['link','Link','🔗']];
-  function typeIcon(l){return isAssignment(l)?'✍️':(LT.filter(function(t){return t[0]===l.type;})[0]||['','','📝'])[2];}
+  var ICON={
+    video:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>',
+    text:'<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg>',
+    pdf:'<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg>',
+    test:'<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 8l1.5 1.5L13 7M9 14l1.5 1.5L13 13M15 8h0M15 14h0"/></svg>',
+    interactive:'<svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>',
+    link:'<svg class="ic" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>',
+    pen:'<svg class="ic" viewBox="0 0 24 24"><path d="M15 4l5 5L8.5 20.5 3 22l1.5-5.5z"/></svg>',
+    clip:'<svg class="ic" viewBox="0 0 24 24"><path d="M20 12l-8 8a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"/></svg>'};
+  var LT=[['video','Video','video'],['text','Notes','text'],['pdf','PDF','pdf'],['interactive','Interactive','interactive'],['link','Link','link']];
+  function typeIcon(l){return ICON[isAssignment(l)?'test':(ICON[l.type]?l.type:'text')];}
   var TEMPLATES={
     notes:function(){return {id:id(),type:'pdf',title:'Notes',description:'',url:'',text:''};},
     test:function(){return {id:id(),type:'pdf',title:'Test Your Knowledge',description:'Solve it right here on the page, then submit your work.',url:'',text:'',assignment:true};},
-    video:function(){return {id:id(),type:'video',title:'Walkthrough Video',description:'',url:'',text:''};},
+    video:function(m){return {id:id(),type:'video',title:videoName(m),description:'Lesson explanation',url:'',text:''};},
     interactive:function(){return {id:id(),type:'interactive',title:'Interactive lesson',description:'',url:'',text:''};},
     link:function(){return {id:id(),type:'link',title:'Extra resource',description:'',url:'',text:''};}
   };
-  function standardModule(title){return {id:id(),title:title||'New module',lessons:[TEMPLATES.notes(),TEMPLATES.test(),TEMPLATES.video()]};}
+  function standardModule(title){var m={id:id(),title:title||'New module',lessons:[]};m.lessons=[TEMPLATES.video(m),TEMPLATES.notes(),TEMPLATES.test()];return m;}
+  /* Videos are named after the module: "Evolution Video", or "Evolution Video 1 / 2 …" when there are several. */
+  function modName(m){return String((m&&m.title)||'Lesson').replace(/^\s*(chapter\s+\d+\s*[·:.-]?\s*)?(module\s+\d+\s*[:.-]?\s*)?/i,'').trim()||'Lesson';}
+  function videoName(m){return modName(m)+' Video';}
+  function isAutoVideoTitle(l,m){return /walkthrough|^new lesson$|^video$/i.test(l.title||'')||new RegExp('^'+modName(m).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+' video( \\d+)?$','i').test(l.title||'');}
+  function renumberVideos(m){var vids=(m.lessons||[]).filter(function(l){return l.type==='video'&&isAutoVideoTitle(l,m);});vids.forEach(function(l,i){l.title=videoName(m)+(vids.length>1?' '+(i+1):'');});}
+  function addVideo(m){var v=TEMPLATES.video(m),ls=m.lessons=m.lessons||[],last=-1;ls.forEach(function(l,i){if(l.type==='video')last=i;});ls.splice(last+1,0,v);renumberVideos(m);return last+1;}
+  /* One click: every module becomes Video(s) → Notes → Test Your Knowledge, with videos named after the module. */
+  function tidyModule(m){var ls=m.lessons||[],rank=function(l){return l.type==='video'?0:(isAssignment(l)?2:1);};
+    var ordered=ls.map(function(l,i){return {l:l,i:i};}).sort(function(a,b){return rank(a.l)-rank(b.l)||a.i-b.i;}).map(function(x){return x.l;});
+    m.lessons=ordered;ordered.forEach(function(l){if(l.type==='video'&&/walkthrough/i.test(l.title||'')){l.title=videoName(m);if(!l.description||/revision|solving|walkthrough|recording/i.test(l.description))l.description='Lesson explanation';}});renumberVideos(m);}
   function selObj(){var s=state.sel||{k:'course'},chs=state.curriculum.chapters||[],ch=chs[s.ci],m=ch&&(ch.modules||[])[s.mi],l=m&&(m.lessons||[])[s.li];
     if(s.k==='les'&&!l)s={k:'course'};else if(s.k==='mod'&&!m)s={k:'course'};else if(s.k==='ch'&&!ch)s={k:'course'};state.sel=s;return {s:s,ch:ch,m:m,l:l};}
   function select(s){state.sel=s;var o=selObj();if(o.ch)o.ch._open=true;if(o.m)o.m._open=true;renderEditor();var p=$('.ed2-panel');if(p)p.scrollIntoView({block:'start'});}
@@ -1851,7 +1876,7 @@
     cn.addEventListener('click',function(){select({k:'course'});});out.appendChild(cn);
     var hb=el('div','out-health');
     var b1=el('button',filt?'':'on','All');b1.addEventListener('click',function(){state.edFilter='all';renderOutline();});
-    var b2=el('button',filt?'on':'',(n.miss?'⚠ ':'✓ ')+n.miss+' missing content');b2.title='Lessons with no file, link or notes yet';b2.addEventListener('click',function(){state.edFilter='missing';(c.chapters||[]).forEach(function(ch){ch._open=true;(ch.modules||[]).forEach(function(m){m._open=true;});});renderOutline();});
+    var b2=el('button',filt?'on':'',n.miss+' missing content');b2.title='Lessons with no file, link or notes yet';b2.addEventListener('click',function(){state.edFilter='missing';(c.chapters||[]).forEach(function(ch){ch._open=true;(ch.modules||[]).forEach(function(m){m._open=true;});});renderOutline();});
     hb.appendChild(b1);hb.appendChild(b2);out.appendChild(hb);
     (c.chapters||[]).forEach(function(ch,ci){
       var mods=ch.modules||[],chMiss=0;mods.forEach(function(m){(m.lessons||[]).forEach(function(l){if(lessonMissing(l))chMiss++;});});
@@ -1879,7 +1904,7 @@
       if(!filt){var am=el('button','oadd m','+ Add module');am.addEventListener('click',function(){ch.modules=ch.modules||[];ch.modules.push(standardModule());markDirty();select({k:'mod',ci:ci,mi:ch.modules.length-1});});out.appendChild(am);}
     });
     if(!filt){var ac=el('button','ed-add-lesson','+ Add chapter');ac.addEventListener('click',function(){c.chapters.push({id:id(),title:'Chapter '+(c.chapters.length+1),modules:[standardModule('Module 1')],_open:true});markDirty();select({k:'ch',ci:c.chapters.length-1});});out.appendChild(ac);}
-    if(filt&&!n.miss)out.appendChild(el('p','hint','Every lesson has content 🎉'));
+    if(filt&&!n.miss)out.appendChild(el('p','hint','Every lesson has content.'));
   }
   function inspHead(crumb,obj,key,ph,acts){
     var h=el('div','insp-h'),left=el('div');left.style.flex='1';left.style.minWidth='0';
@@ -1912,6 +1937,8 @@
       right.appendChild(field('…or paste an image link',inputFor(meta,'cover','https://…')));
       if(meta.cover){var def=el('button','btn ghost sm','Use the Gcourses default');def.addEventListener('click',function(){meta.cover='';markDirty();renderEditor();});right.appendChild(def);}
       row.appendChild(img);row.appendChild(right);cv.appendChild(row);p.appendChild(cv);
+      var tc2=icard('Lesson order');tc2.appendChild(el('p','hint','Put every module in the same order — <b>video(s) → notes → Test Your Knowledge</b> — and rename “Walkthrough Video” to “&lt;Module&gt; Video” (numbered when there are several).'));
+      var tdy=el('button','btn sm','Apply to all modules');tdy.style.marginTop='.6rem';tdy.addEventListener('click',function(){(c.chapters||[]).forEach(function(ch){(ch.modules||[]).forEach(tidyModule);});markDirty();renderEditor();toast('All modules re-ordered — click Save changes');});tc2.appendChild(tdy);p.appendChild(tc2);
       var pg=icard('Learning path');var sel=el('select','inp');[['soft','Guided — suggest the order, never block'],['strict','Strict — unlock modules one by one'],['open','Open — everything available']].forEach(function(x){var op=el('option',null,esc(x[1]));op.value=x[0];if(meta.progression===x[0])op.selected=true;sel.appendChild(op);});sel.addEventListener('change',function(){meta.progression=sel.value;markDirty();});pg.appendChild(sel);p.appendChild(pg);
       if(n.miss){var mc=icard('Needs content','<span class="tag warn">'+n.miss+'</span>');var lst=el('div');
         (c.chapters||[]).forEach(function(ch,ci){(ch.modules||[]).forEach(function(m,mi){(m.lessons||[]).forEach(function(l,li){if(!lessonMissing(l))return;var r=el('div','drow');r.style.cursor='pointer';r.innerHTML='<span>'+typeIcon(l)+' '+esc(m.title||'')+' › <b>'+esc(cleanTitle(l.title))+'</b></span><span class="pct" style="color:var(--purple)">Add →</span>';r.addEventListener('click',function(){select({k:'les',ci:ci,mi:mi,li:li});});lst.appendChild(r);});});});
@@ -1926,7 +1953,7 @@
       if(!ch.modules.length)mcard.appendChild(el('p','hint','No modules yet.'));
       p.appendChild(mcard);
       var t=icard('Add a module');var g=el('div','tmpl');
-      [['std','Standard module','Notes + Test Your Knowledge + Walkthrough video'],['empty','Empty module','Start blank and add lessons yourself']].forEach(function(x){var b=el('button',null,'<b>'+x[1]+'</b><span>'+x[2]+'</span>');b.addEventListener('click',function(){ch.modules.push(x[0]==='std'?standardModule():{id:id(),title:'New module',lessons:[]});markDirty();select({k:'mod',ci:s.ci,mi:ch.modules.length-1});});g.appendChild(b);});
+      [['std','Standard module','Video + Notes + Test Your Knowledge'],['empty','Empty module','Start blank and add lessons yourself']].forEach(function(x){var b=el('button',null,'<b>'+x[1]+'</b><span>'+x[2]+'</span>');b.addEventListener('click',function(){ch.modules.push(x[0]==='std'?standardModule():{id:id(),title:'New module',lessons:[]});markDirty();select({k:'mod',ci:s.ci,mi:ch.modules.length-1});});g.appendChild(b);});
       t.appendChild(g);p.appendChild(t);return;
     }
     if(s.k==='mod'){
@@ -1937,14 +1964,15 @@
       if(!m.lessons.length)lc.appendChild(el('p','hint','No lessons yet — add one below.'));
       p.appendChild(lc);
       var t2=icard('Quick add');var g2=el('div','tmpl');
-      [['notes','📝 Notes','PDF or written notes'],['test','✍️ Test Your Knowledge','Students solve & submit'],['video','🎬 Walkthrough video','Google Drive, YouTube…'],['interactive','🧪 Interactive','Simulation page'],['link','🔗 Link','Any web resource']].forEach(function(x){var b=el('button',null,'<b>'+x[1]+'</b><span>'+x[2]+'</span>');b.addEventListener('click',function(){m.lessons.push(TEMPLATES[x[0]]());markDirty();select({k:'les',ci:s.ci,mi:s.mi,li:m.lessons.length-1});});g2.appendChild(b);});
-      t2.appendChild(g2);p.appendChild(t2);return;
+      var nv=m.lessons.filter(function(l){return l.type==='video';}).length;
+      [['video','video',nv?'Add another video':'Video','Lesson explanation — Google Drive, YouTube…'],['notes','text','Notes','PDF or written notes'],['test','test','Test Your Knowledge','Students solve & submit'],['interactive','interactive','Interactive','Simulation page'],['link','link','Link','Any web resource']].forEach(function(x){var b=el('button',null,'<b>'+ICON[x[1]]+x[2]+'</b><span>'+x[3]+'</span>');b.addEventListener('click',function(){var at;if(x[0]==='video')at=addVideo(m);else{m.lessons.push(TEMPLATES[x[0]]());at=m.lessons.length-1;}markDirty();select({k:'les',ci:s.ci,mi:s.mi,li:at});});g2.appendChild(b);});
+      var tb=el('button','btn ghost sm','Put in order: videos → notes → test');tb.style.marginTop='.7rem';tb.addEventListener('click',function(){tidyModule(m);markDirty();renderEditor();toast('Module re-ordered');});t2.appendChild(g2);t2.appendChild(tb);p.appendChild(t2);return;
     }
     /* lesson */
     var l=o.l,m2=o.m;
     p.appendChild(inspHead(esc(o.ch.title||'')+' › '+esc(m2.title||''),l,'title','Lesson title',reorderActs(m2.lessons,s.li,function(ni){select({k:'les',ci:s.ci,mi:s.mi,li:ni});},function(){var cp=JSON.parse(JSON.stringify(l));cp.id=id();cp.title=(l.title||'Lesson')+' (copy)';m2.lessons.splice(s.li+1,0,cp);markDirty();select({k:'les',ci:s.ci,mi:s.mi,li:s.li+1});},'Delete this lesson',function(){select({k:'mod',ci:s.ci,mi:s.mi});})));
     var tc=icard('Lesson type');var tg=el('div','type-grid');
-    LT.forEach(function(t){var b=el('button','tbtn'+(l.type===t[0]?' on':''),'<i>'+t[2]+'</i>'+t[1]);b.type='button';b.addEventListener('click',function(){if(l.type!==t[0]){l.type=t[0];markDirty();renderEditor();}});tg.appendChild(b);});
+    LT.forEach(function(t){var b=el('button','tbtn'+(l.type===t[0]?' on':''),'<i>'+ICON[t[2]]+'</i>'+t[1]);b.type='button';b.addEventListener('click',function(){if(l.type!==t[0]){l.type=t[0];markDirty();renderEditor();}});tg.appendChild(b);});
     tc.appendChild(tg);p.appendChild(tc);
     var cc=icard('Content');
     var prevBox=el('div');prevBox.style.marginTop='.9rem';
@@ -2176,10 +2204,10 @@
     var kb=el('div','kebab'),kbtn=el('button','btn ghost sm','•••'),menu=el('div','menu');kb.appendChild(kbtn);kb.appendChild(menu);
     kbtn.addEventListener('click',function(e){e.stopPropagation();document.querySelectorAll('.menu.open').forEach(function(m){if(m!==menu)m.classList.remove('open');});menu.classList.toggle('open');});
     function item(label,fn,cls){var b=el('button',cls||'',label);b.addEventListener('click',function(){menu.classList.remove('open');fn();});menu.appendChild(b);}
-    item('✉  '+(p.invited_at?'Resend':'Send')+' “complete your info” email',function(){adminApi('invite',{id:p.id,email:p.email,full_name:p.full_name}).then(function(d){showInviteResult(d.invite,p.full_name,p.email);renderManageStudents();}).catch(function(e){toast(e.message,true);});});
-    item('📈  View progress',function(){state.progressFocus=p.id;showManage('results');});
-    item(p.status==='paused'?'▶  Re-activate':'⏸  Pause access',function(){adminApi('update',{id:p.id,status:p.status==='paused'?'active':'paused'}).then(function(){toast('Updated');renderManageStudents();}).catch(function(e){toast(e.message,true);});});
-    item('🗑  Delete student',function(){if(!confirm('Delete '+(p.full_name||p.email)+' and their account? This cannot be undone.'))return;adminApi('delete',{id:p.id,email:p.email}).then(function(){toast('Student deleted');renderManageStudents();}).catch(function(e){toast(e.message,true);});},'del');
+    item((p.invited_at?'Resend':'Send')+' “complete your info” email',function(){adminApi('invite',{id:p.id,email:p.email,full_name:p.full_name}).then(function(d){showInviteResult(d.invite,p.full_name,p.email);renderManageStudents();}).catch(function(e){toast(e.message,true);});});
+    item('View progress',function(){state.progressFocus=p.id;showManage('results');});
+    item(p.status==='paused'?'Re-activate':'Pause access',function(){adminApi('update',{id:p.id,status:p.status==='paused'?'active':'paused'}).then(function(){toast('Updated');renderManageStudents();}).catch(function(e){toast(e.message,true);});});
+    item('Delete student',function(){if(!confirm('Delete '+(p.full_name||p.email)+' and their account? This cannot be undone.'))return;adminApi('delete',{id:p.id,email:p.email}).then(function(){toast('Student deleted');renderManageStudents();}).catch(function(e){toast(e.message,true);});},'del');
     acts.appendChild(ed);acts.appendChild(kb);r.appendChild(acts);
     return r;
   }
@@ -2194,7 +2222,7 @@
   }
   function submissionCard(s,who,after){
     var row=el('div','subm');
-    row.innerHTML='<div class="sic">'+(s.kind==='annotated'?'✎':'📎')+'</div><div class="sm"><b>'+esc(s.lesson_title||s.lesson_id)+'</b><span>'+(who?esc(who)+' · ':'')+fmtWhen(s.submitted_at)+' · '+(s.kind==='annotated'?'solved in the portal':'uploaded file')+'</span> '+subStatusTag(s)+'</div>';
+    row.innerHTML='<div class="sic">'+(s.kind==='annotated'?ICON.pen:ICON.clip)+'</div><div class="sm"><b>'+esc(s.lesson_title||s.lesson_id)+'</b><span>'+(who?esc(who)+' · ':'')+fmtWhen(s.submitted_at)+' · '+(s.kind==='annotated'?'solved in the portal':'uploaded file')+'</span> '+subStatusTag(s)+'</div>';
     var sm=row.querySelector('.sm');sm.appendChild(reviewForm(s,after));
     var acts=el('div','sacts'),op=el('button','btn sm','Open');op.addEventListener('click',function(){openSubmission(s.file_path);});acts.appendChild(op);row.appendChild(acts);
     return row;
@@ -2245,7 +2273,7 @@
     }).catch(function(e){body.innerHTML='';body.appendChild(el('p','hint','Could not load progress: '+esc(e.message||e)+'. Have you run supabase-portal-v2.sql?'));});
   }
   function progressDetail(x,tests,subs){
-    var p=x.p,d=el('div','pdetail'),info=[p.phone&&('📞 '+esc(p.phone)),p.grade&&esc(p.grade),p.school&&esc(p.school),p.parent_name&&('Parent: '+esc(p.parent_name)+(p.parent_phone?' ('+esc(p.parent_phone)+')':''))].filter(Boolean).join(' · ');
+    var p=x.p,d=el('div','pdetail'),info=[p.phone&&('Phone: '+esc(p.phone)),p.grade&&esc(p.grade),p.school&&esc(p.school),p.parent_name&&('Parent: '+esc(p.parent_name)+(p.parent_phone?' ('+esc(p.parent_phone)+')':''))].filter(Boolean).join(' · ');
     if(info)d.appendChild(el('p','hint',info));
     d.appendChild(el('h5',null,'Courses'));
     if(!x.pr.per.length)d.appendChild(el('p','hint','Not enrolled in any course.'));
@@ -2303,7 +2331,7 @@
         return pw?sb.auth.updateUser({password:pw}).then(function(u){if(u.error)throw u.error;}):null;
       }).then(function(){
         Object.assign(state.me,d,{profile_completed:true});save.disabled=false;msg.textContent='';
-        toast(onboarding?'All set — welcome! 🎉':'Profile saved ✓');
+        toast(onboarding?'All set — welcome!':'Profile saved ✓');
         if(onboarding){state.fromInvite=false;showHome();}
       }).catch(function(e){save.disabled=false;msg.style.color='var(--err)';msg.textContent=(e&&e.message)||'Could not save.';});
     });
