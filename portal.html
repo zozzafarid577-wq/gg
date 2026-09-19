@@ -132,8 +132,11 @@
     .editbar{display:none;align-items:center;gap:.7rem;flex-wrap:wrap;padding:.7rem 1.4rem;background:#2e1a2e;color:#fff}
     body.editing .editbar{display:flex} body.editing #course-layout{display:none} body.editing .cbar{display:none}
     .editbar .save-note{font-size:.78rem;color:var(--lavender);margin-left:auto}
-    .layout{display:grid;grid-template-columns:320px 1fr;gap:0;min-height:calc(100vh - 110px)}
-    .side{border-right:1px solid var(--line);background:var(--white);padding:1.2rem;overflow-y:auto}
+    .layout{display:grid;grid-template-columns:250px 1fr;gap:0;min-height:calc(100vh - 110px)}
+    .side{border-right:1px solid var(--line);background:var(--white);padding:1rem .8rem;overflow-y:auto}
+    .side h1{font-size:1.05rem!important} .side .intro{font-size:.76rem!important}
+    .module-head{padding:.55rem .65rem!important} .module-head .mtitle{font-size:.85rem!important} .lesson{font-size:.8rem!important;padding:.42rem .5rem!important}
+    .donecheck{width:17px;height:17px;border-radius:50%;background:var(--ok);color:#fff;font-size:.62rem;display:inline-flex;align-items:center;justify-content:center;flex:none}
     .side h1{font-family:'Lato',serif;font-size:1.3rem;font-weight:600;color:var(--deep);line-height:1.2;margin-bottom:.3rem}
     .side .intro{font-size:.82rem;color:var(--muted);line-height:1.5;margin-bottom:1rem}
     .progress-wrap{margin:0 0 1.2rem}
@@ -1617,7 +1620,7 @@
       var chOpen=!shut&&!!state.open.ch[ck];
       var chHead=el('div','chapter-head');
       chHead.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:.4rem;cursor:pointer;user-select:none;font-family:Montserrat,sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--purple);padding:.6rem .25rem;margin-top:.5rem;border-bottom:1px solid var(--line)';
-      chHead.innerHTML='<span style="display:flex;align-items:center;gap:.35rem;min-width:0"><span class="ch-chev" style="display:inline-block;transition:transform .2s;'+(chOpen?'':'transform:rotate(-90deg);')+'">▾</span> <span style="overflow:hidden;text-overflow:ellipsis">'+esc(ch.title||'Chapter')+'</span></span><span style="display:flex;align-items:center;gap:.4rem;flex:none">'+(shut?'<span class="gc-state s-locked"><span class="gc-dot"></span>Coming soon</span>':stateChip(chSt)+'<span style="opacity:.6;font-variant-numeric:tabular-nums">'+chd+'/'+chl+'</span>')+'</span>';
+      chHead.innerHTML='<span style="display:flex;align-items:center;gap:.35rem;min-width:0"><span class="ch-chev" style="display:inline-block;transition:transform .2s;'+(chOpen?'':'transform:rotate(-90deg);')+'">▾</span> <span style="overflow:hidden;text-overflow:ellipsis">'+esc(ch.title||'Chapter')+'</span></span><span style="display:flex;align-items:center;gap:.4rem;flex:none">'+((chl&&chd===chl)?'<span class="donecheck" title="Chapter complete">✓</span>':'')+'</span>';
       if(shut){chHead.style.opacity='.6';chHead.style.cursor='default';}
       if(state.isAdmin){var vt=el('button','chvis'+(closed?' off':''),closed?'Hidden':'Visible');vt.type='button';vt.title=closed?'Students can’t see this chapter at all — click to show it':'Students can see this chapter — click to hide it';
         vt.addEventListener('click',function(e){e.stopPropagation();setChapterOpen(ch,!!ch.closed);});chHead.lastChild.insertBefore(vt,chHead.lastChild.firstChild);}
@@ -1632,7 +1635,7 @@
         if(locked)mod.style.opacity='.72';
         head.style.flexWrap='wrap';
         var mchip=stateChip(mSt);
-        head.innerHTML='<span class="chev">▾</span><span class="mtitle">'+(locked?'<span class="lockdot" title="Locked"></span>':'')+esc(m.title||'Untitled module')+'</span><span class="mring" style="--pct:'+mpct+'%" title="'+mdone+' of '+mls.length+' done"><i>'+(mfull?'✓':mdone+'/'+mls.length)+'</i></span>'+(mchip?'<span class="mstate" style="flex-basis:100%;margin:.35rem 0 0 1.55rem">'+mchip+'</span>':'');
+        head.innerHTML='<span class="chev">▾</span><span class="mtitle">'+(locked?'<span class="lockdot" title="Locked"></span>':'')+esc(m.title||'Untitled module')+'</span>'+(mfull?'<span class="donecheck" title="Module complete">✓</span>':'');
         head.addEventListener('click',function(){state.open.mod[mk]=mod.classList.contains('collapsed');mod.classList.toggle('collapsed');}); mod.appendChild(head);
         var ll=el('div','lessons');
         mls.forEach(function(l){var it=el('div','lesson'+(isDone(l.id)?' done':'')+(state.current===l.id?' active':''));it.innerHTML='<span class="tick">✓</span><span class="ltitle">'+esc(cleanTitle(l.title))+'</span>';it.addEventListener('click',function(){
