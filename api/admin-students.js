@@ -156,11 +156,15 @@ async function reconcileEnrollments(email, courseIds) {
 }
 
 // ---- invite: one-click sign-in link → portal "Complete your information" ----
+// Where the invite link lands. Only a public https address is trusted — never
+// localhost — so a stray SITE_URL or a local admin session can't break invites.
 function siteUrl(req) {
-  const env = (process.env.SITE_URL || '').replace(/\/+$/, '');
-  if (env) return env;
-  const o = String((req.headers && req.headers.origin) || '');
-  return /^https?:\/\/[^/]+$/.test(o) ? o : 'https://gcourses.site';
+  const ok = (u) => /^https:\/\/[^/]+$/.test(u) && !/localhost|127\.0\.0\.1|\.local\b/i.test(u);
+  const env = String(process.env.SITE_URL || '').trim().replace(/\/+$/, '');
+  if (ok(env)) return env;
+  const o = String((req.headers && req.headers.origin) || '').replace(/\/+$/, '');
+  if (ok(o) && !/\.vercel\.app$/i.test(o)) return o;
+  return 'https://gcourses.site';
 }
 function escHtml(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
