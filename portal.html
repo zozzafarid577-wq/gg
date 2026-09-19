@@ -163,7 +163,20 @@
     .embed iframe,.embed video{position:absolute;inset:0;width:100%;height:100%;border:0}
     .pdfframe{width:100%;max-width:760px;display:block;margin-left:auto;margin-right:auto;height:66vh;border:1px solid var(--line);border-radius:var(--r);margin-bottom:1.2rem;background:var(--white)}
 .simframe{width:100%;height:72vh;min-height:480px;border:1px solid var(--line);border-radius:var(--r);margin-bottom:1rem;background:var(--white)}
-    .richtext{font-size:1rem;line-height:1.75;color:var(--text)}.richtext p{margin:0 0 1rem}.richtext a{word-break:break-word}
+    .richtext{font-size:.92rem;line-height:1.65;color:var(--text)}.richtext p{margin:0 0 .75rem}.richtext a{word-break:break-word}
+    .richtext strong{color:var(--purple);font-weight:700}
+    .richtext .rt-h{font-family:'Lato',serif;font-size:1.3rem;font-weight:900;color:var(--purple);margin:1.3rem 0 .5rem;padding-bottom:.3rem;border-bottom:1px solid var(--line);break-after:avoid;column-span:all}
+    .richtext .rt-h:first-child{margin-top:0}
+    .richtext .rt-s{font-size:.98rem;font-weight:800;color:#b8489a;margin:.9rem 0 .35rem;break-after:avoid}
+    .richtext .rt-s::after{content:'';display:block;width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--purple),#d46bb0);margin-top:3px}
+    .richtext ul{list-style:none;margin:0 0 .75rem;padding:0}
+    .richtext li{position:relative;padding-left:14px;margin-bottom:.3rem;break-inside:avoid}
+    .richtext li::before{content:'';position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--purple)}
+    .richtext em{color:var(--mid)}
+    .richtext.two{columns:2;column-gap:2.6rem;column-rule:1px solid var(--line)}
+    .richtext.two p,.richtext.two ul{break-inside:avoid-column}
+    @media(max-width:900px){.richtext.two{columns:1}}
+    .rt-wrap{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:1.2rem 1.4rem;margin-top:1rem}
     .richtext code{background:var(--blush);padding:.1rem .4rem;border-radius:6px;font-size:.9em}
     .filebar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
     .lesson-actions{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-top:1.6rem;padding-top:1.4rem;border-top:1px solid var(--line)}
@@ -463,6 +476,9 @@
     .otype{display:inline-flex;align-items:center;justify-content:center;color:var(--purple)} .onode.sel .otype{color:#fff}
     .drow .ic,.tmpl b .ic{margin-right:.35rem;color:var(--purple)}
     .subm .sic .ic{width:18px;height:18px}
+    .chvis{border:1px solid var(--ok);color:var(--ok);background:transparent;border-radius:100px;padding:.12rem .55rem;font:700 .6rem Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+    .chvis.off{border-color:var(--err);color:var(--err)}
+    .chvis:hover{background:var(--blush)}
     .lockdot{display:inline-block;width:8px;height:8px;border-radius:2px;border:1.5px solid var(--muted);margin-right:.35rem;vertical-align:1px}
     .editor.v2{max-width:none;padding:0}
     .auth-link{display:block;margin:.8rem auto 0;border:none;background:none;color:var(--purple);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -1259,7 +1275,17 @@
     /* gamification removed — keep the portal simple. Just a quiet confirmation. */
     toast('Marked complete ✓');
   }
-  function renderText(raw){return String(raw||'').split(/\n{2,}/).map(function(b){var h=esc(b).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*]+)\*/g,'$1<em>$2</em>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g,'<br>');return '<p>'+h+'</p>';}).join('');}
+  /* Notes markup: a paragraph that is only **Bold** becomes a heading (the first one, and ALL-CAPS ones, are main headings);
+     lines starting with • or - become a bullet list; **x** bold, *x* italic, `x` code. */
+  function inlineMd(t){return esc(t).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*]+)\*/g,'$1<em>$2</em>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');}
+  function renderText(raw){var first=true;return String(raw||'').split(/\n{2,}/).map(function(b){b=b.trim();if(!b)return '';
+    var hm=b.match(/^\*\*([^*\n]+)\*\*$/);
+    if(hm){var t=hm[1].trim(),main=first||(t===t.toUpperCase()&&/[A-Z]/.test(t));first=false;return main?'<h3 class="rt-h">'+esc(t)+'</h3>':'<h4 class="rt-s">'+esc(t)+'</h4>';}
+    first=false;
+    var lines=b.split('\n'),out='',list=[];
+    function flush(){if(list.length){out+='<ul>'+list.map(function(x){return '<li>'+inlineMd(x)+'</li>';}).join('')+'</ul>';list=[];}}
+    lines.forEach(function(ln){var m=ln.match(/^\s*(?:[•·\-–]|\d+[.)])\s+(.*)$/);if(m)list.push(m[1]);else{flush();if(ln.trim())out+='<p>'+inlineMd(ln)+'</p>';}});
+    flush();return out;}).join('');}
   function embedSrc(url){url=String(url||'').trim();var yt=url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/))([\w-]{6,})/);if(yt)return {type:'iframe',src:'https://www.youtube.com/embed/'+yt[1]};var vm=url.match(/vimeo\.com\/(?:video\/)?(\d+)/);if(vm)return {type:'iframe',src:'https://player.vimeo.com/video/'+vm[1]};var gd=driveId(url);if(gd)return {type:'iframe',src:'https://drive.google.com/file/d/'+gd+'/preview'};var lm=url.match(/loom\.com\/share\/([\w-]+)/);if(lm)return {type:'iframe',src:'https://www.loom.com/embed/'+lm[1]};if(/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url))return {type:'video',src:url};return {type:'iframe',src:url};}
   function pdfSrc(url){url=String(url||'').trim();var gd=driveId(url);return gd?'https://drive.google.com/file/d/'+gd+'/preview':(url&&url.indexOf('#')<0&&/\.pdf(\?|$)/i.test(url)?url+'#zoom=75':url);}
   /* Google Drive file id from any share-link shape (file/d/…, open?id=…, uc?id=…, docs …/d/…). */
@@ -1273,7 +1299,9 @@
   function railSet(id){['r-home','r-courses','r-profile','r-manage'].forEach(function(i){var e=$('#'+i);if(e)e.classList.toggle('on',i===id);});}
   function chapters(){return (state.curriculum&&state.curriculum.chapters)||[];}
   function allModules(){var o=[];chapters().forEach(function(ch){(ch.modules||[]).forEach(function(m){o.push(m);});});return o;}
-  function allLessons(){var o=[];chapters().forEach(function(ch){(ch.modules||[]).forEach(function(m){(m.lessons||[]).forEach(function(l){o.push(l);});});});return o;}
+  /* A chapter the admin has closed is hidden from students ("Coming soon"); admins always see everything. */
+  function chVisible(ch){return state.isAdmin||!(ch&&ch.closed);}
+  function allLessons(){var o=[];chapters().filter(chVisible).forEach(function(ch){(ch.modules||[]).forEach(function(m){(m.lessons||[]).forEach(function(l){o.push(l);});});});return o;}
   function toChapters(data){
     data=data||{};
     if(Array.isArray(data.chapters))return data.chapters;
@@ -1296,9 +1324,9 @@
   function moduleDone(m){var ls=(m&&m.lessons)||[];return ls.length>0&&ls.every(function(l){return isDone(l.id);});}
   function moduleStarted(m){return ((m&&m.lessons)||[]).some(function(l){return isDone(l.id);});}
   function moduleNeedsReview(m){return !!(m&&m.review===true);}   /* teacher hook; testKey-linked scoring: follow-up */
-  function progressionMode(){var d=(state.course&&state.course.data)||{};return d.progression||'soft';}
+  function progressionMode(){var d=(state.course&&state.course.data)||{};return d.progression||'open';}
   function moduleUnlocked(flatIdx){
-    if(state.isAdmin||progressionMode()==='open'||flatIdx<=0)return true;
+    if(state.isAdmin||progressionMode()!=='strict'||flatIdx<=0)return true;
     var mods=allModules();return !!(mods[flatIdx-1]&&moduleDone(mods[flatIdx-1]));
   }
   function moduleStateAt(m,flatIdx){
@@ -1440,8 +1468,8 @@
   /* ---------- STUDENT DASHBOARD (command center) ---------- */
   function buildScores(rows){var o={};(rows||[]).forEach(function(r){var k=r.test_key;if(!k)return;var e=o[k]||{best:0,count:0,last:null};var p=+r.percent||0;if(p>e.best)e.best=p;e.count++;if(!e.last||(r.taken_at>e.last))e.last=r.taken_at;o[k]=e;});return o;}
   function labelize(k){return String(k||'').replace(/^ch\d+-m\d+-/i,'').replace(/[-_]+/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}).trim()||'Test';}
-  function courseStats(c){var L=0,D=0,M=0,MD=0;toChapters(c&&c.data).forEach(function(ch){(ch.modules||[]).forEach(function(m){M++;var ls=(m.lessons||[]);var d=ls.filter(function(l){return isDone(l.id);}).length;L+=ls.length;D+=d;if(ls.length&&d===ls.length)MD++;});});return {lessons:L,done:D,mods:M,mDone:MD,pct:L?Math.round(D/L*100):0,incomplete:L-D};}
-  function courseLessons(c){var o=[];toChapters(c&&c.data).forEach(function(ch){(ch.modules||[]).forEach(function(m){(m.lessons||[]).forEach(function(l){o.push(l);});});});return o;}
+  function courseStats(c){var L=0,D=0,M=0,MD=0;toChapters(c&&c.data).filter(chVisible).forEach(function(ch){(ch.modules||[]).forEach(function(m){M++;var ls=(m.lessons||[]);var d=ls.filter(function(l){return isDone(l.id);}).length;L+=ls.length;D+=d;if(ls.length&&d===ls.length)MD++;});});return {lessons:L,done:D,mods:M,mDone:MD,pct:L?Math.round(D/L*100):0,incomplete:L-D};}
+  function courseLessons(c){var o=[];toChapters(c&&c.data).filter(chVisible).forEach(function(ch){(ch.modules||[]).forEach(function(m){(m.lessons||[]).forEach(function(l){o.push(l);});});});return o;}
   function nextLessonOf(c){var a=courseLessons(c);for(var i=0;i<a.length;i++)if(!isDone(a[i].id))return a[i];return a[0];}
   function fmtTime(min){if(min<=0)return '—';if(min<60)return min+'m';var h=Math.floor(min/60),m=min%60;return h+'h'+(m?(' '+m+'m'):'');}
   function cap(s){return String(s||'').charAt(0).toUpperCase()+String(s||'').slice(1);}
@@ -1484,7 +1512,7 @@
   function greeting(){var h=new Date().getHours();return h<12?'Good morning':(h<18?'Good afternoon':'Good evening');}
   function coverCard(c,opts){
     opts=opts||{};
-    var s=courseStats(c),chs=toChapters(c.data).length,card=el('div','cover-card');
+    var s=courseStats(c),chs=toChapters(c.data).filter(chVisible).length,card=el('div','cover-card');
     var pct=(!state.isAdmin&&s.lessons)?'<span class="cover-pct">'+s.pct+'% done</span>':'';
     var meta='<span>'+chs+' chapter'+(chs===1?'':'s')+'</span><span>'+s.lessons+' lesson'+(s.lessons===1?'':'s')+'</span>';
     if(state.isAdmin){var n=enrolledCount(c.id);meta+='<span>'+n+' student'+(n===1?'':'s')+'</span>';}
@@ -1559,6 +1587,15 @@
   /* Open/closed state of chapters + modules survives re-renders (clicking a lesson no longer collapses everything). */
   function chKey(ch,ci){return ch.id||('c'+ci);}
   function modKey(m,ci,mi){return m.id||('c'+ci+'m'+mi);}
+  function setChapterOpen(ch,open){
+    if(open)delete ch.closed;else ch.closed=true;
+    var data=Object.assign({},state.course.data||{});delete data.modules;data.chapters=state.curriculum.chapters;
+    sb.from('courses').update({data:data,updated_at:new Date().toISOString()}).eq('id',state.course.id).then(function(r){
+      if(r.error){if(open)ch.closed=true;else delete ch.closed;toast(r.error.message||'Could not save',true);renderSidebar();return;}
+      state.course.data=data;toast((ch.title||'Chapter')+(open?' is now open to students':' is now closed to students'));renderSidebar();
+    });
+    renderSidebar();
+  }
   function renderSidebar(){
     var c=state.curriculum; state.open=state.open||{ch:{},mod:{}};
     $('#course-title').textContent=c.title||'Course'; $('#course-intro').textContent=c.intro||'';
@@ -1575,11 +1612,16 @@
       cmods.forEach(function(m){(m.lessons||[]).forEach(function(l){chl++;if(isDone(l.id))chd++;});});
       var cstates=cmods.map(function(m,i){return moduleStateAt(m,flatBase+i);});
       var chSt=chapterStateFrom(cstates);
-      var chOpen=!!state.open.ch[ck];
+      var closed=!!ch.closed,shut=closed&&!state.isAdmin;
+      var chOpen=!shut&&!!state.open.ch[ck];
       var chHead=el('div','chapter-head');
       chHead.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:.4rem;cursor:pointer;user-select:none;font-family:Montserrat,sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--purple);padding:.6rem .25rem;margin-top:.5rem;border-bottom:1px solid var(--line)';
-      chHead.innerHTML='<span style="display:flex;align-items:center;gap:.35rem;min-width:0"><span class="ch-chev" style="display:inline-block;transition:transform .2s;'+(chOpen?'':'transform:rotate(-90deg);')+'">▾</span> <span style="overflow:hidden;text-overflow:ellipsis">'+esc(ch.title||'Chapter')+'</span></span><span style="display:flex;align-items:center;gap:.4rem;flex:none">'+stateChip(chSt)+'<span style="opacity:.6;font-variant-numeric:tabular-nums">'+chd+'/'+chl+'</span></span>';
+      chHead.innerHTML='<span style="display:flex;align-items:center;gap:.35rem;min-width:0"><span class="ch-chev" style="display:inline-block;transition:transform .2s;'+(chOpen?'':'transform:rotate(-90deg);')+'">▾</span> <span style="overflow:hidden;text-overflow:ellipsis">'+esc(ch.title||'Chapter')+'</span></span><span style="display:flex;align-items:center;gap:.4rem;flex:none">'+(shut?'<span class="gc-state s-locked"><span class="gc-dot"></span>Coming soon</span>':stateChip(chSt)+'<span style="opacity:.6;font-variant-numeric:tabular-nums">'+chd+'/'+chl+'</span>')+'</span>';
+      if(shut){chHead.style.opacity='.6';chHead.style.cursor='default';}
+      if(state.isAdmin){var vt=el('button','chvis'+(closed?' off':''),closed?'Closed':'Open');vt.type='button';vt.title=closed?'Students can’t see this chapter — click to open it':'Students can see this chapter — click to close it';
+        vt.addEventListener('click',function(e){e.stopPropagation();setChapterOpen(ch,!!ch.closed);});chHead.lastChild.insertBefore(vt,chHead.lastChild.firstChild);}
       var chBody=el('div','chapter-modules'); chBody.style.display=chOpen?'block':'none';
+      if(shut){list.appendChild(chHead);flatBase+=cmods.length;return;}
       chHead.addEventListener('click',function(){var o=!state.open.ch[ck];state.open.ch[ck]=o;chBody.style.display=o?'block':'none';var cv=chHead.querySelector('.ch-chev');if(cv)cv.style.transform=o?'none':'rotate(-90deg)';});
       list.appendChild(chHead);
       cmods.forEach(function(m,mi){
@@ -1623,9 +1665,9 @@
     w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(cleanTitle(l.title))+' — '+esc(m.title||'')+'</title><link href="https://fonts.googleapis.com/css2?family=Lato:wght@900&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet"><style>body{font-family:Montserrat,Arial,sans-serif;color:#2e1a2e;max-width:760px;margin:32px auto;padding:0 24px;line-height:1.65;font-size:11pt}h1{font-family:Lato,sans-serif;font-weight:900;color:#a0509f;font-size:28pt;margin:0 0 4px}.k{font-size:8pt;letter-spacing:.18em;text-transform:uppercase;color:#7d6379;font-weight:700}strong{color:#a0509f}p{margin:0 0 10px}code{background:#f7eef7;padding:1px 5px;border-radius:5px}@page{size:A4;margin:16mm}</style></head><body><div class="k">'+esc(m.title||'')+'</div><h1>'+esc(cleanTitle(l.title))+'</h1>'+renderText(l.text)+'<script>window.onload=function(){setTimeout(function(){window.print();},400);};<\/script></body></html>');
     w.document.close();}
   function openLesson(lid){
-    var hit=findLesson(lid); if(!hit)return; state.current=lid; var l=hit.l,m=hit.m,ch=hit.ch,v=$('#viewer');
+    var hit=findLesson(lid); if(!hit)return; if(!chVisible(hit.ch)){toast('This chapter isn’t open yet.');return;} state.current=lid; var l=hit.l,m=hit.m,ch=hit.ch,v=$('#viewer');
     state.open=state.open||{ch:{},mod:{}}; state.open.ch[chKey(ch,hit.ci)]=true; state.open.mod[modKey(m,hit.ci,hit.mi)]=true;
-    var notes=l.text?'<div class="richtext">'+renderText(l.text)+'</div>':'';var done=isDone(l.id);
+    var notes=l.text?'<div class="rt-wrap"><div class="richtext'+(String(l.text).length>900?' two':'')+'">'+renderText(l.text)+'</div></div>':'';var done=isDone(l.id);
     var dl=downloadBtns(l);
     v.innerHTML='<div class="crumb">'+(ch&&ch.title?esc(ch.title)+' › ':'')+esc(m.title||'')+'</div><h2>'+esc(cleanTitle(l.title))+'</h2>'+(l.description?'<p class="ldesc">'+esc(l.description)+'</p>':'')+
       '<div class="lesson-top"><button class="btn sm'+(done?' ghost':'')+'" id="mark-done">'+(done?'✓ Completed — undo':'Mark as complete')+'</button>'+dl+'<span class="lt-nav">'+navBtns(lid)+'</span></div>'+
@@ -1830,13 +1872,13 @@
   }
 
   /* ---------- COURSE EDITING (outline + inspector) ---------- */
-  function enterEdit(){ document.body.classList.add('editing'); state.sel=state.sel&&state.selCourse===(state.course&&state.course.id)?state.sel:{k:'course'}; state.selCourse=state.course&&state.course.id; if(!state.curriculum.meta){var d=state.course.data||{};state.curriculum.meta={cover:d.cover||'',progression:d.progression||'soft'};} renderEditor(); window.scrollTo(0,0); }
+  function enterEdit(){ document.body.classList.add('editing'); state.sel=state.sel&&state.selCourse===(state.course&&state.course.id)?state.sel:{k:'course'}; state.selCourse=state.course&&state.course.id; if(!state.curriculum.meta){var d=state.course.data||{};state.curriculum.meta={cover:d.cover||'',progression:d.progression||'open'};} renderEditor(); window.scrollTo(0,0); }
   function markDirty(){state.dirty=true;var n=$('#save-note');n.textContent='Unsaved changes';n.classList.add('dirty');}
   function markClean(){state.dirty=false;var n=$('#save-note');n.textContent='All changes saved';n.classList.remove('dirty');}
   function saveCourse(){
     var btn=$('#save-btn');btn.disabled=true;btn.textContent='Saving…';
     var meta=state.curriculum.meta||{},data=Object.assign({},state.course.data||{});delete data.modules;
-    data.chapters=state.curriculum.chapters; data.cover=meta.cover||''; if(!data.cover)delete data.cover; data.progression=meta.progression||data.progression||'soft';
+    data.chapters=state.curriculum.chapters; data.cover=meta.cover||''; if(!data.cover)delete data.cover; data.progression=meta.progression||data.progression||'open';
     var payload={title:(state.curriculum.title||'').trim()||'Untitled course',intro:state.curriculum.intro||'',data:data,updated_at:new Date().toISOString()};
     sb.from('courses').update(payload).eq('id',state.course.id).then(function(res){
       btn.disabled=false;btn.textContent='Save changes';
@@ -1898,7 +1940,7 @@
       var mods=ch.modules||[],chMiss=0;mods.forEach(function(m){(m.lessons||[]).forEach(function(l){if(lessonMissing(l))chMiss++;});});
       if(filt&&!chMiss)return;
       var cnode=el('div','onode ch'+(s.k==='ch'&&s.ci===ci?' sel':'')+(ch._open?'':' closed'));
-      cnode.innerHTML='<span class="ochev">▾</span><span class="olabel">'+esc(ch.title||'Chapter')+'</span>'+(chMiss?'<span class="odot miss" title="'+chMiss+' missing"></span>':'')+'<span class="ocount">'+mods.length+'</span>';
+      cnode.innerHTML='<span class="ochev">▾</span><span class="olabel">'+esc(ch.title||'Chapter')+'</span>'+(ch.closed?'<span class="chvis off" style="pointer-events:none">Closed</span>':'')+(chMiss?'<span class="odot miss" title="'+chMiss+' missing"></span>':'')+'<span class="ocount">'+mods.length+'</span>';
       cnode.querySelector('.ochev').addEventListener('click',function(e){e.stopPropagation();ch._open=!ch._open;renderOutline();});
       cnode.addEventListener('click',function(){select({k:'ch',ci:ci});});out.appendChild(cnode);
       if(!ch._open)return;
@@ -1942,7 +1984,7 @@
   function renderPanel(){
     var p=$('#ed-panel'),o=selObj(),s=o.s,c=state.curriculum;p.innerHTML='';
     if(s.k==='course'){
-      var meta=c.meta||(c.meta={cover:'',progression:'soft'}),n=courseCounts();
+      var meta=c.meta||(c.meta={cover:'',progression:'open'}),n=courseCounts();
       p.appendChild(inspHead('Course settings',c,'title','Course title'));
       var k=el('div','kpis');k.innerHTML=statTile(n.ch,'Chapters')+statTile(n.m,'Modules')+statTile(n.l,'Lessons')+statTile(n.miss,'Missing content');p.appendChild(k);
       var ic=icard('Welcome text');var ta=el('textarea','inp');ta.rows=2;ta.value=c.intro||'';ta.placeholder='One or two lines students see at the top of the course';ta.addEventListener('input',function(){c.intro=ta.value;markDirty();});ic.appendChild(ta);p.appendChild(ic);
@@ -1953,6 +1995,9 @@
       right.appendChild(field('…or paste an image link',inputFor(meta,'cover','https://…')));
       if(meta.cover){var def=el('button','btn ghost sm','Use the Gcourses default');def.addEventListener('click',function(){meta.cover='';markDirty();renderEditor();});right.appendChild(def);}
       row.appendChild(img);row.appendChild(right);cv.appendChild(row);p.appendChild(cv);
+      var oc=icard('Chapters open to students');
+      (c.chapters||[]).forEach(function(ch){var r=el('label','switch');r.style.margin='.25rem 0';var cb=el('input');cb.type='checkbox';cb.checked=!ch.closed;r.appendChild(cb);r.appendChild(document.createTextNode(' '+(ch.title||'Chapter')));cb.addEventListener('change',function(){if(cb.checked)delete ch.closed;else ch.closed=true;markDirty();renderOutline();});oc.appendChild(r);});
+      oc.appendChild(el('p','hint','Closed chapters show as “Coming soon” to students. Remember to Save changes.'));p.appendChild(oc);
       var tc2=icard('Lesson order');tc2.appendChild(el('p','hint','Put every module in the same order — <b>video(s) → notes → Test Your Knowledge</b> — and rename “Walkthrough Video” to “&lt;Module&gt; Video” (numbered when there are several).'));
       var tdy=el('button','btn sm','Apply to all modules');tdy.style.marginTop='.6rem';tdy.addEventListener('click',function(){(c.chapters||[]).forEach(function(ch){(ch.modules||[]).forEach(tidyModule);});markDirty();renderEditor();toast('All modules re-ordered — click Save changes');});tc2.appendChild(tdy);p.appendChild(tc2);
       var pg=icard('Learning path');var sel=el('select','inp');[['soft','Guided — suggest the order, never block'],['strict','Strict — unlock modules one by one'],['open','Open — everything available']].forEach(function(x){var op=el('option',null,esc(x[1]));op.value=x[0];if(meta.progression===x[0])op.selected=true;sel.appendChild(op);});sel.addEventListener('change',function(){meta.progression=sel.value;markDirty();});pg.appendChild(sel);p.appendChild(pg);
@@ -1964,6 +2009,8 @@
     if(s.k==='ch'){
       var ch=o.ch;ch.modules=ch.modules||[];
       p.appendChild(inspHead('Chapter '+(s.ci+1),ch,'title','Chapter title',reorderActs(c.chapters,s.ci,function(ni){select({k:'ch',ci:ni});},null,'Delete this chapter and all its modules',function(){select({k:'course'});})));
+      var vis=icard('Visible to students');var vsw=el('label','switch');var vcb=el('input');vcb.type='checkbox';vcb.checked=!ch.closed;vsw.appendChild(vcb);vsw.appendChild(document.createTextNode(' Chapter is open — students can see and study it'));
+      vcb.addEventListener('change',function(){if(vcb.checked)delete ch.closed;else ch.closed=true;markDirty();renderOutline();});vis.appendChild(vsw);p.appendChild(vis);
       var mcard=icard('Modules in this chapter','<span class="tag">'+ch.modules.length+'</span>');
       ch.modules.forEach(function(m,mi){var r=el('div','drow');r.style.cursor='pointer';var miss=(m.lessons||[]).filter(lessonMissing).length;r.innerHTML='<span><b>'+(mi+1)+'.</b> '+esc(m.title||'Module')+'</span><span class="pct" style="color:'+(miss?'#a86a00':'var(--ok)')+'">'+(m.lessons||[]).length+' lessons'+(miss?' · '+miss+' missing':' ✓')+'</span>';r.addEventListener('click',function(){select({k:'mod',ci:s.ci,mi:mi});});mcard.appendChild(r);});
       if(!ch.modules.length)mcard.appendChild(el('p','hint','No modules yet.'));
