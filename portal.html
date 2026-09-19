@@ -167,6 +167,11 @@
     .richtext code{background:var(--blush);padding:.1rem .4rem;border-radius:6px;font-size:.9em}
     .filebar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
     .lesson-actions{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-top:1.6rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+    .lesson-top{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;margin:0 0 1.3rem;padding:.7rem .8rem;background:var(--white);border:1px solid var(--line);border-radius:var(--r)}
+    .lesson-top .lt-nav{margin-left:auto;display:flex;gap:.45rem}
+    .lesson-top .btn{white-space:nowrap}
+    body.side-off .layout{grid-template-columns:1fr} body.side-off .layout .side{display:none}
+    #side-toggle{display:inline-flex;align-items:center;gap:.35rem}
     /* editor */
     .editor{display:none;padding:1.4rem clamp(1rem,4vw,2.4rem);max-width:920px;margin:0 auto}
     body.editing .editor{display:block}
@@ -522,6 +527,7 @@
   <div id="course">
     <div class="cbar">
       <button class="btn ghost sm" id="course-back">&larr; All courses</button>
+      <button class="btn ghost sm" id="side-toggle" type="button" title="Show / hide the chapters list">☰ <span>Hide chapters</span></button>
       <span class="cbar-title" id="cbar-title"></span>
       <button class="btn ghost sm" id="course-edit" style="display:none">&#9998; Edit content</button>
     </div>
@@ -1412,6 +1418,9 @@
     $('#course-back').addEventListener('click',function(){ if(state.dirty&&!confirm('Leave without saving?'))return; document.body.classList.remove('editing'); markClean(); showMyCourses(); });
     $('#manage-back').addEventListener('click',function(){showHome();});
     $('#course-edit').addEventListener('click',enterEdit);
+    (function(){var t=$('#side-toggle');function apply(off){document.body.classList.toggle('side-off',off);t.querySelector('span').textContent=off?'Show chapters':'Hide chapters';}
+      try{apply(localStorage.getItem('gc-side-off')==='1');}catch(e){}
+      t.addEventListener('click',function(){var off=!document.body.classList.contains('side-off');apply(off);try{localStorage.setItem('gc-side-off',off?'1':'0');}catch(e){}});})();
     $('#exit-edit').addEventListener('click',function(){ if(state.dirty&&!confirm('You have unsaved changes. Leave the editor?'))return; document.body.classList.remove('editing'); markClean(); openCourse(state.course); });
     var amBtn=$('#add-module'); if(amBtn){amBtn.textContent='+ Add chapter'; amBtn.addEventListener('click',function(){ state.curriculum.chapters=state.curriculum.chapters||[]; state.curriculum.chapters.push({id:id(),title:'New chapter',modules:[],_open:true}); markDirty(); renderEditor(); });}
     $('#save-btn').addEventListener('click',saveCourse);
@@ -1596,11 +1605,24 @@
     if(l.type==='interactive')return l.url?'<iframe class="simframe" src="'+esc(l.url)+'" allow="fullscreen"></iframe><div class="filebar"><a class="btn ghost sm" href="'+esc(l.url)+'" target="_blank" rel="noopener">Open full screen ↗</a></div>':'<p class="hint">No interactive page attached yet.</p>';
     return '';
   }
+  /* Download buttons: the lesson's file, and the written notes (as a printable page). */
+  function downloadHref(url){url=String(url||'');var gd=driveId(url);if(gd)return 'https://drive.google.com/uc?export=download&id='+gd;if(/\.supabase\.co\/storage\/v1\/object\/public\//.test(url))return url+(url.indexOf('?')<0?'?':'&')+'download=';return url;}
+  function downloadBtns(l){var o='';
+    if(l.url&&(l.type==='pdf'||(l.type==='video'&&!/youtu|vimeo|loom/.test(l.url)))){o+='<a class="btn ghost sm" href="'+esc(downloadHref(l.url))+'" download target="_blank" rel="noopener">⬇ Download '+(l.type==='pdf'?(isAssignment(l)?'test PDF':'PDF'):'video')+'</a>';}
+    if(String(l.text||'').trim())o+='<button class="btn ghost sm" id="dl-notes" type="button">⬇ Download notes</button>';
+    return o;}
+  function downloadNotes(l,m){var w=window.open('','_blank');if(!w){toast('Allow pop-ups to download the notes',true);return;}
+    w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(cleanTitle(l.title))+' — '+esc(m.title||'')+'</title><link href="https://fonts.googleapis.com/css2?family=Lato:wght@900&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet"><style>body{font-family:Montserrat,Arial,sans-serif;color:#2e1a2e;max-width:760px;margin:32px auto;padding:0 24px;line-height:1.65;font-size:11pt}h1{font-family:Lato,sans-serif;font-weight:900;color:#a0509f;font-size:28pt;margin:0 0 4px}.k{font-size:8pt;letter-spacing:.18em;text-transform:uppercase;color:#7d6379;font-weight:700}strong{color:#a0509f}p{margin:0 0 10px}code{background:#f7eef7;padding:1px 5px;border-radius:5px}@page{size:A4;margin:16mm}</style></head><body><div class="k">'+esc(m.title||'')+'</div><h1>'+esc(cleanTitle(l.title))+'</h1>'+renderText(l.text)+'<script>window.onload=function(){setTimeout(function(){window.print();},400);};<\/script></body></html>');
+    w.document.close();}
   function openLesson(lid){
     var hit=findLesson(lid); if(!hit)return; state.current=lid; var l=hit.l,m=hit.m,ch=hit.ch,v=$('#viewer');
     state.open=state.open||{ch:{},mod:{}}; state.open.ch[chKey(ch,hit.ci)]=true; state.open.mod[modKey(m,hit.ci,hit.mi)]=true;
     var notes=l.text?'<div class="richtext">'+renderText(l.text)+'</div>':'';var done=isDone(l.id);
-    v.innerHTML='<div class="crumb">'+(ch&&ch.title?esc(ch.title)+' › ':'')+esc(m.title||'')+'</div><h2>'+esc(cleanTitle(l.title))+'</h2>'+(l.description?'<p class="ldesc">'+esc(l.description)+'</p>':'')+lessonBody(l)+notes+'<div class="lesson-actions"><button class="btn'+(done?' ghost':'')+'" id="mark-done">'+(done?'✓ Completed — undo':'Mark as complete')+'</button>'+navBtns(lid)+'</div>';
+    var dl=downloadBtns(l);
+    v.innerHTML='<div class="crumb">'+(ch&&ch.title?esc(ch.title)+' › ':'')+esc(m.title||'')+'</div><h2>'+esc(cleanTitle(l.title))+'</h2>'+(l.description?'<p class="ldesc">'+esc(l.description)+'</p>':'')+
+      '<div class="lesson-top"><button class="btn sm'+(done?' ghost':'')+'" id="mark-done">'+(done?'✓ Completed — undo':'Mark as complete')+'</button>'+dl+'<span class="lt-nav">'+navBtns(lid)+'</span></div>'+
+      lessonBody(l)+notes;
+    var dn=$('#dl-notes');if(dn)dn.addEventListener('click',function(){downloadNotes(l,m);});
     $('#mark-done').addEventListener('click',function(){var was=isDone(l.id);setDone(l.id,!was);if(!was)onLessonComplete(m);openLesson(l.id);});
     var pv=$('#prev-l'),nx=$('#next-l');if(pv)pv.addEventListener('click',function(){openLesson(pv.dataset.id);});if(nx)nx.addEventListener('click',function(){openLesson(nx.dataset.id);});
     var ah=$('#asg-host'); if(ah)mountAssignment(l,m,ah);

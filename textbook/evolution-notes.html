@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Evolution — Lesson Explained · Gcourses</title>
+<meta name="robots" content="noindex" />
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@700;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  /* Source for textbook/evolution-notes.pdf — edit here, then re-print (see bottom). */
+  :root{--purple:#a0509f;--lav:#dab5d5;--blush:#f7eef7;--deep:#3b1a3a;--mid:#6b3569;--text:#2e1a2e;--muted:#7d6379;--line:#ecdcea;--r:13px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#fff}
+  body{font-family:'Montserrat',Arial,sans-serif;color:var(--text);font-size:10.5pt;line-height:1.55;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{max-width:820px;margin:0 auto;padding:36px 44px 48px}
+  @page{size:A4;margin:14mm 13mm 16mm}
+  @media print{.page{padding:0;max-width:none}}
+
+  /* ---------- cover header ---------- */
+  .hero{position:relative;padding:6px 0 18px;margin-bottom:10px;border-bottom:2px solid var(--line)}
+  .hero .kicker{font-size:8pt;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .hero h1{font-family:'Lato',sans-serif;font-weight:900;font-size:44pt;line-height:1;color:var(--purple);letter-spacing:-.01em;margin:6px 0 4px}
+  .hero h1 span{background:linear-gradient(transparent 68%,var(--lav) 68%);padding:0 4px}
+  .hero .sub{color:var(--mid);font-weight:500}
+  .hero .logo{position:absolute;right:0;top:4px;height:26px}
+  .toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .toc span{font-size:7.5pt;font-weight:700;color:var(--purple);background:var(--blush);border:1px solid var(--line);border-radius:100px;padding:3px 9px}
+
+  /* ---------- section titles ---------- */
+  h2{display:flex;align-items:center;gap:10px;font-family:'Lato',sans-serif;font-weight:900;font-size:17pt;color:var(--deep);margin:22px 0 10px;break-after:avoid}
+  h2 .n{flex:none;width:28px;height:28px;border-radius:9px;background:var(--purple);color:#fff;font:800 10.5pt 'Montserrat',sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(160,80,159,.3)}
+  h2::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,var(--lav),transparent);margin-left:4px}
+  h3{font-size:11.5pt;font-weight:800;color:var(--purple);margin:14px 0 5px;padding-left:9px;border-left:3.5px solid var(--purple);line-height:1.25;break-after:avoid}
+  h4{font-size:10pt;font-weight:800;color:var(--deep);margin:0 0 4px;display:flex;align-items:center;gap:6px}
+  h4 .tag{font-size:7pt;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--purple);border-radius:100px;padding:2px 7px}
+  p{margin:0 0 6px}
+  b,strong{color:var(--deep);font-weight:700}
+  .term{color:var(--purple);font-weight:700}
+  ul{margin:0 0 6px;padding-left:0;list-style:none}
+  li{position:relative;padding-left:15px;margin-bottom:3px}
+  li::before{content:'';position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--purple)}
+
+  /* ---------- layout helpers ---------- */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 8px}
+  .cols.three{grid-template-columns:1fr 1fr 1fr}
+  .card{background:var(--blush);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;break-inside:avoid}
+  .card.w{background:#fff}
+  .card p:last-child,.card ul:last-child{margin-bottom:0}
+  .vs{position:relative}
+  .key{background:linear-gradient(135deg,#fff,var(--blush));border:1.5px solid var(--lav);border-radius:var(--r);padding:10px 13px;margin:6px 0 8px;break-inside:avoid}
+  .key .kt{font-size:7.5pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--purple);margin-bottom:2px}
+  .ex{font-size:9pt;color:var(--mid);margin-top:4px}
+  .ex::before{content:'Example · ';font-weight:800;color:var(--purple)}
+  figure{margin:8px 0 10px;break-inside:avoid;text-align:center}
+  figure img{max-width:100%;max-height:200px;border-radius:var(--r);border:1px solid var(--line)}
+  figcaption{font-size:8pt;color:var(--muted);margin-top:4px;font-style:italic}
+  .fig-side{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+  .fig-side figure{margin:0}
+  .fig-side figure img{max-height:180px}
+  @media print{.fig-side{break-inside:auto}}
+  .timeline{border-left:2px solid var(--lav);margin:6px 0 8px 6px;padding-left:14px}
+  .timeline div{position:relative;margin-bottom:5px}
+  .timeline div::before{content:'';position:absolute;left:-20px;top:.4em;width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid var(--purple)}
+  .timeline b{color:var(--purple)}
+  .foot{margin-top:22px;padding-top:10px;border-top:2px solid var(--line);font-size:8pt;color:var(--muted);display:flex;justify-content:space-between}
+  .avoid{break-inside:avoid}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <img class="logo" src="/gcourses-logo.png" alt="Gcourses" />
+    <div class="kicker">ACT / EST Biology · Chapter 1 · Module 1</div>
+    <h1><span>Evolution</span></h1>
+    <div class="sub">Lesson explained — read it through, then take Test Your Knowledge.</div>
+    <div class="toc"><span>1 · What is evolution</span><span>2 · Evidence</span><span>3 · Origin of life</span><span>4 · Theories</span><span>5 · Natural selection</span><span>6 · Variation</span><span>7 · Hardy-Weinberg</span><span>8 · Speciation</span><span>9 · Patterns</span></div>
+  </header>
+
+  <h2><span class="n">1</span>What is Evolution?</h2>
+  <div class="key"><div class="kt">Definition</div><span class="term">Evolution</span> is the change in the gene pool (allele frequency) that occurs only in a <b>population</b> over time.</div>
+  <div class="cols">
+    <div class="card"><h4>Population</h4>All members of one species in one place.</div>
+    <div class="card"><h4>Species</h4>Members can interbreed and produce <b>fertile</b> offspring.</div>
+  </div>
+  <h3>Microevolution vs Macroevolution</h3>
+  <div class="cols">
+    <div class="card w"><h4><span class="tag">Micro</span>Small scale</h4>Happens <b>within the same species</b>.</div>
+    <div class="card w"><h4><span class="tag">Macro</span>Large scale</h4>Transcends the boundaries of a single species — converting to <b>other species</b>.</div>
+  </div>
+
+  <h2><span class="n">2</span>Evidence of Evolution</h2>
+  <h3>Fossil Record</h3>
+  <ul>
+    <li>Provides evidence for evolutionary change through now-extinct forms that led to modern species.</li>
+    <li><b>99%</b> of all organisms that ever lived on Earth are now extinct.</li>
+    <li><span class="term">Radioactive dating</span> determines the approximate age of an object using certain radioactive nuclides.</li>
+    <li>A <span class="term">transitional fossil</span> shows traits common to both an ancestral group and its derived descendant group — e.g. <b>Archaeopteryx</b>, between dinosaurs and modern birds.</li>
+  </ul>
+
+  <h3>Comparative Biochemistry</h3>
+  <div class="fig-side">
+    <div>
+      <ul>
+        <li>Studies similarities in biological processes among living organisms.</li>
+        <li>Uses <b>genes</b> (nucleotide sequence) and <b>proteins</b> (amino-acid sequence).</li>
+        <li>Organisms with a common ancestor share common biochemical pathways.</li>
+        <li>Humans and mice are both mammals — so new medicines are tested on mice and the results extrapolated to humans.</li>
+      </ul>
+    </div>
+    <figure><img src="img/evolution/cytochrome-c.png" alt="Cytochrome c comparison" /><figcaption>Cytochrome c — the more similar the sequence, the closer the relationship.</figcaption></figure>
+  </div>
+
+  <div class="cols">
+    <div class="card"><h4>Comparative Embryology</h4>
+      <ul><li>Similarities in embryos of different species.</li><li>Evidence of common ancestry.</li><li>All vertebrate embryos have <b>gill slits and tails</b>.</li></ul></div>
+    <div class="card"><h4>Comparative Biogeography</h4>
+      <p>Where organisms live now and where their ancestors lived.</p>
+      <p>~200 million years ago all continents formed one supercontinent, <span class="term">Pangaea</span>, which slowly broke apart into today’s continents.</p></div>
+  </div>
+
+  <h3>Comparative Anatomy</h3>
+  <p>Anatomical similarities show whether organisms share a common ancestor.</p>
+  <figure><img src="img/evolution/homologous-analogous.png" alt="Homologous vs analogous structures" /><figcaption>Homologous (common ancestry) vs analogous (convergent evolution) structures.</figcaption></figure>
+  <div class="cols">
+    <div class="card"><h4><span class="tag">A</span>Analogous structure</h4>
+      <ul><li><b>Same</b> function</li><li><b>Different</b> structure</li><li>Different ancestry — <span class="term">convergent evolution</span></li></ul>
+      <div class="ex">wings of bat, bird and butterfly</div></div>
+    <div class="card"><h4><span class="tag">B</span>Homologous structure</h4>
+      <ul><li><b>Different</b> function</li><li><b>Same</b> structure</li><li>Same ancestry — <span class="term">divergent evolution</span></li></ul>
+      <div class="ex">forelimbs of vertebrates</div></div>
+  </div>
+  <div class="card w avoid"><h4><span class="tag">C</span>Vestigial structure</h4>A body structure greatly reduced in function (useless) that may have been useful in an ancestor.
+    <div class="ex">appendix, wisdom teeth, coccyx, ear muscles, femur bone in whales</div></div>
+
+  <h2><span class="n">3</span>Origin of Life</h2>
+  <div class="cols">
+    <div class="card"><h4>Heterotroph Hypothesis</h4>The first cells were <b>anaerobic prokaryotic heterotrophs</b> that fed on organic molecules made without cells.</div>
+    <div class="card"><h4>Theory of Endosymbiosis</h4><b>Chloroplasts</b> and <b>mitochondria</b> were free-living prokaryotes that lived symbiotically inside larger heterotrophic prokaryotes, forming modern eukaryotic cells.</div>
+  </div>
+  <h3>Timeline of Life on Earth</h3>
+  <div class="timeline">
+    <div><b>4.6 billion years</b> — age of the Earth. Life started in water.</div>
+    <div><b>3.5 billion years ago</b> — first prokaryotic cell.</div>
+    <div><b>1.5 billion years ago</b> — prokaryotes evolved into eukaryotic cells.</div>
+    <div><b>540 million years ago</b> — <span class="term">Cambrian explosion</span> (Palaeozoic era): most major animal groups first appear in the fossil record.</div>
+    <div>Amphibians, reptiles, mammals and birds evolved <b>after fish</b>.</div>
+  </div>
+  <h3>Moving to Land</h3>
+  <div class="cols">
+    <div class="card"><h4>🐸 In animals</h4><ul><li>Lungs</li><li>Limbs to move</li><li>Skin that prevents dehydration</li><li>Internal fertilization</li><li>Hard shell to protect the egg</li></ul></div>
+    <div class="card"><h4>🌱 In plants</h4><ul><li>Roots anchor the plant and absorb water</li><li>Vascular tissue carries water upward</li><li>Waxy layer stops leaves drying out</li><li>Seeds with a hard coat protect the embryo and its food</li></ul></div>
+  </div>
+  <div class="cols">
+    <div class="card w"><h4>Oparin–Haldane Hypothesis</h4>Life arose gradually from inorganic molecules — “building blocks” like amino acids formed first, then combined into complex polymers.</div>
+    <div class="card w"><h4>Miller–Urey Experiment</h4><ul><li>Early atmosphere: <b>CH₄, NH₃, H₂O, H₂</b> — but no free oxygen.</li><li>Heat, lightning and UV supplied the energy for reactions.</li><li>Miller and Urey mimicked this atmosphere to show how the first molecules could form.</li></ul></div>
+  </div>
+
+  <h2><span class="n">4</span>Theories of Evolution</h2>
+  <h3>Spontaneous Generation</h3>
+  <div class="fig-side">
+    <ul>
+      <li>The old idea that living creatures arise from <b>non-living matter</b>.</li>
+      <li><span class="term">Francesco Redi</span>: flies laying eggs on meat in the open jar caused maggots; the covered jar had none — decaying meat does not produce maggots.</li>
+      <li><span class="term">Louis Pasteur</span>: boiled broth in a swan-neck flask; the bend stopped microbes reaching it. Only a <b>broken neck</b> led to growth.</li>
+    </ul>
+    <figure><img src="img/evolution/swan-neck-flask.png" alt="Pasteur's swan-neck flask" /><figcaption>Pasteur’s swan-neck flask disproved spontaneous generation.</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div class="card"><h4>Gradualism</h4><ul><li>Darwin: organisms descend from a common ancestor <b>gradually</b>.</li><li>Big changes = many small ones added up.</li><li>Abandoned — transitional fossils are rarely found.</li></ul></div>
+    <div class="card"><h4>Punctuated Equilibrium</h4><ul><li>Gould &amp; Eldredge: new species arise <b>suddenly</b> after long periods of stasis.</li><li>The fossil record confirms this model.</li></ul></div>
+  </div>
+  <h3>Use and Disuse (Lamarck)</h3>
+  <ul>
+    <li>Based on <b>inheritance of acquired characteristics</b> — individuals change in response to their environment.</li>
+    <li>Giraffes stretched their necks for tall acacia leaves and passed the longer neck to their offspring.</li>
+    <li><span class="term">Weismann</span> disproved it: he cut the tails of mice for 22 generations and tail size never changed.</li>
+  </ul>
+
+  <h2><span class="n">5</span>Natural Selection</h2>
+  <div class="key"><div class="kt">The modern theory · Darwin</div>The frequency of an allele in a population changes because of <b>selective advantages</b>.</div>
+  <div class="cols">
+    <div class="card"><h4>① Over-production</h4>Populations grow exponentially and exceed their resources.</div>
+    <div class="card"><h4>② Variation</h4>Individuals differ in size, colour, strength… some are more favourable. Variation is the <b>raw material</b> of natural selection.</div>
+    <div class="card"><h4>③ Struggle for existence</h4>Organisms compete for food, water, space and other needs.</div>
+    <div class="card"><h4>④ Survival of the fittest</h4>Fitness = ability to <b>survive and reproduce</b>. The best-fit pass their traits on.</div>
+  </div>
+  <h3>Examples of Natural Selection</h3>
+  <div class="fig-side">
+    <div>
+      <h4><span class="tag">A</span>Giraffe and long neck</h4>
+      <ul><li>Ancestral giraffes had short necks, with individual variation.</li><li>They competed for limited food; taller ones survived better.</li><li>Over time long-necked giraffes took over. No single neck grew — the <b>population average</b> changed.</li></ul>
+    </div>
+    <figure><img src="img/evolution/antibiotic-resistance.png" alt="Antibiotic resistance" /><figcaption>Antibiotic resistance — natural selection in real time.</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div class="card"><h4><span class="tag">B</span>Peppered moth</h4>Before 1800 most moths were light. Soot from industry darkened trees and rocks; by 1950 almost all were dark — dark moths were now camouflaged and had the advantage.</div>
+    <div class="card"><h4><span class="tag">C</span>Drug resistance</h4>Antibiotics kill only susceptible bacteria; resistant individuals survive and reproduce.</div>
+  </div>
+  <h3>Types of Natural Selection</h3>
+  <div class="cols three">
+    <div class="card"><h4>Directional</h4>One <b>extreme</b> phenotype is favoured, so allele frequency shifts one way.<div class="ex">long giraffe necks favoured over short</div></div>
+    <div class="card"><h4>Stabilizing</h4>The <b>intermediate</b> is favoured; diversity decreases.<div class="ex">average birth weight babies survive best</div></div>
+    <div class="card"><h4>Disruptive</h4><b>Both extremes</b> are favoured over the middle.<div class="ex">light and dark oysters hide; intermediate ones are eaten</div></div>
+  </div>
+
+  <h2><span class="n">6</span>Causes of Variation</h2>
+  <div class="cols">
+    <div class="card"><h4>Mutation</h4>A change in genetic material — the raw material for variation, and so for evolution.</div>
+    <div class="card"><h4>Gene Flow</h4>Movement of alleles into or out of a population by migration of fertile individuals or gametes.<div class="ex">pollen blown across a mountain between two valleys</div></div>
+  </div>
+  <h3>Genetic Drift — change in the gene pool by chance</h3>
+  <div class="cols">
+    <div class="card w"><h4><span class="tag">A</span>Bottleneck effect</h4>Disasters (fire, earthquake, flood) shrink the population and genetic variation is lost — especially in small populations.</div>
+    <div class="card w"><h4><span class="tag">B</span>Founder effect</h4>A small group leaves to start a new colony; the new population can differ greatly from the original in genotype and phenotype.</div>
+  </div>
+
+  <h2><span class="n">7</span>Population Stability</h2>
+  <div class="key"><div class="kt">Hardy–Weinberg Equilibrium</div>Allele frequencies stay <b>constant</b> (no evolution) from one generation to the next when:</div>
+  <div class="cols">
+    <ul><li>The population is very large</li><li>The population is isolated</li><li>There are no mutations</li></ul>
+    <ul><li>Mating is random</li><li>There is no genetic drift</li><li>There is no natural selection</li></ul>
+  </div>
+
+  <h2><span class="n">8</span>Reproductive Isolation &amp; Speciation</h2>
+  <p><span class="term">Speciation</span> is how new species form — it happens when groups within a species become reproductively isolated.</p>
+  <div class="cols">
+    <div class="card"><h4>Geographic isolation</h4>Separated by mountains, canyons, rivers or glaciers.</div>
+    <div class="card"><h4>Polyploidy</h4>Common in flowering plants and ferns; polyploids can’t breed with non-polyploids.</div>
+    <div class="card"><h4>Temporal isolation</h4>Sexually active at different times of day or in different seasons.</div>
+    <div class="card"><h4>Habitat isolation</h4>Different habitats lower the chance of mating.</div>
+  </div>
+  <div class="card avoid"><h4>Behavioural isolation</h4>Populations develop different behaviours that members of the other population don’t prefer.</div>
+
+  <h2><span class="n">9</span>Patterns of Evolution</h2>
+  <div class="cols">
+    <div class="card"><h4>Coevolution</h4>Interacting populations change together over time.<div class="ex">flowers arch their stamens to dust visiting bees with pollen, which they carry to the next flower</div></div>
+    <div class="card"><h4>Parallel evolution</h4>A similar trait develops in species that aren’t closely related but share a similar original trait, under similar pressures.</div>
+    <div class="card"><h4>Adaptive radiation</h4>Many species emerge from one common ancestor.<div class="ex">Darwin’s 14 finch species, each filling a different niche</div></div>
+    <div class="card"><h4>Phylogenetic tree</h4>A branching diagram showing evolutionary relationships based on physical or genetic similarities and differences.</div>
+    <div class="card"><h4>Biodiversity hotspot</h4>A region that is a major reservoir of biodiversity <b>and</b> threatened by humans.</div>
+    <div class="card"><h4>Artificial selection</h4>Humans choose desirable traits in plants and animals and breed to keep them in future generations.</div>
+  </div>
+
+  <div class="foot"><span>Gcourses · Study with Gigi</span><span>Next: Test Your Knowledge →</span></div>
+</div>
+<!-- To rebuild the PDF: open this page in Chrome → Print → Save as PDF (A4, background graphics on),
+     or: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer --print-to-pdf=evolution-notes.pdf http://localhost:8080/textbook/evolution-notes.html -->
+</body>
+</html>
