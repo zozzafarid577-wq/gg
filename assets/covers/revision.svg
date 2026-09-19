@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="ACT / EST Biology — Revision">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b1a3a"/>
+      <stop offset=".5" stop-color="#6b3569"/>
+      <stop offset="1" stop-color="#a0509f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".72" cy=".4" r=".6">
+      <stop offset="0" stop-color="#dab5d5" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#dab5d5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+
+  <!-- brand "G" swoosh -->
+  <path d="M250 18c-40-22-150-20-205 40C-10 118-18 270 38 350c40 58 110 80 190 70l-6-40c-60 8-112-8-140-50C40 262 44 150 88 96c40-48 118-54 162-36 12 5 16-37 0-42z" fill="#dab5d5" opacity=".35"/>
+
+  <!-- back paper -->
+  <g transform="translate(470 60) rotate(8)">
+    <rect width="220" height="290" rx="13" fill="#dab5d5"/>
+  </g>
+  <!-- test paper -->
+  <g transform="translate(430 70) rotate(-4)">
+    <rect width="230" height="300" rx="13" fill="#fdfafd"/>
+    <rect x="22" y="24" width="120" height="12" rx="6" fill="#a0509f"/>
+    <rect x="22" y="46" width="80" height="8" rx="4" fill="#dab5d5"/>
+    <g font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="700" fill="#6b3569">
+      <!-- q1 -->
+      <circle cx="34" cy="92" r="11" fill="#3f9d6b"/>
+      <path d="M28 92l4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="56" y="87" width="140" height="9" rx="4.5" fill="#f3e7f3"/>
+      <!-- q2 -->
+      <circle cx="34" cy="136" r="11" fill="#3f9d6b"/>
+      <path d="M28 136l4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="56" y="131" width="120" height="9" rx="4.5" fill="#f3e7f3"/>
+      <!-- q3 -->
+      <circle cx="34" cy="180" r="11" fill="none" stroke="#dab5d5" stroke-width="3"/>
+      <rect x="56" y="175" width="150" height="9" rx="4.5" fill="#f3e7f3"/>
+      <!-- options -->
+      <g fill="none" stroke="#a0509f" stroke-width="2.5">
+        <circle cx="64" cy="214" r="8"/><circle cx="104" cy="214" r="8"/><circle cx="144" cy="214" r="8"/><circle cx="184" cy="214" r="8"/>
+      </g>
+      <circle cx="104" cy="214" r="5" fill="#a0509f"/>
+      <text x="22" y="272" fill="#a0509f">Score</text>
+      <text x="206" y="272" text-anchor="end" font-size="22" fill="#3b1a3a">92%</text>
+    </g>
+    <!-- pencil stroke annotation -->
+    <path d="M150 160c14-10 30-6 40 6" fill="none" stroke="#e5484d" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- pencil -->
+  <g transform="translate(712 404) rotate(-40)">
+    <rect x="0" y="-9" width="120" height="18" rx="3" fill="#f0a020"/>
+    <rect x="96" y="-9" width="24" height="18" fill="#e8a5c8"/>
+    <path d="M0 -9L-24 0 0 9z" fill="#fdfafd"/>
+    <path d="M-16 -3L-24 0-16 3z" fill="#3b1a3a"/>
+  </g>
+
+  <!-- stopwatch -->
+  <g transform="translate(330 300)">
+    <rect x="-8" y="-66" width="16" height="12" rx="3" fill="#dab5d5"/>
+    <circle r="50" fill="none" stroke="#fdfafd" stroke-width="8"/>
+    <circle r="36" fill="#fdfafd" opacity=".14"/>
+    <path d="M0 0V-30M0 0l18 12" stroke="#fdfafd" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#fdfafd">
+    <path d="M740 70l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" opacity=".8"/>
+    <path d="M395 120l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" opacity=".6"/>
+  </g>
+
+  <!-- label -->
+  <g font-family="Montserrat, Arial, sans-serif">
+    <rect x="44" y="330" rx="13" width="160" height="34" fill="#fdfafd" opacity=".95"/>
+    <text x="124" y="352" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="2" fill="#6b3569">REVISION</text>
+    <text x="44" y="400" font-size="15" font-weight="600" fill="#fdfafd" opacity=".9">Topic tests · Real ACT papers</text>
+  </g>
+</svg>

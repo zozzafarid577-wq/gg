@@ -9,8 +9,14 @@
 //
 // No npm dependencies — talks to the Supabase Auth Admin + REST APIs via fetch.
 
-const URL = process.env.SUPABASE_URL;
-const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+// Invite emails ("complete your information") go out through Brevo:
+//   BREVO_API_KEY, SENDER_EMAIL, SENDER_NAME   (optional SITE_URL, default https://gcourses.site)
+// Without BREVO_API_KEY the student is still created and the sign-in link is
+// returned to the admin to share by hand.
+
+const crypto = require('crypto');
+const URL = String(process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
+const KEY = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
 
 function json(res, code, body) {
   res.statusCode = code;
@@ -55,8 +61,12 @@ module.exports = async function handler(req, res) {
   let caller;
   try {
     const r = await fetch(`${URL}/auth/v1/user`, { headers: { apikey: KEY, Authorization: `Bearer ${token}` } });
-    if (!r.ok) throw 0; caller = await r.json();
-  } catch (_) { return json(res, 401, { error: 'Invalid session.' }); }
+    if (!r.ok) {
+      const t = await r.text().catch(() => '');
+      return json(res, 401, { error: `Invalid session (${r.status}). ${diagnose(token, t)}` });
+    }
+    caller = await r.json();
+  } catch (e) { return json(res, 401, { error: `Invalid session — could not reach Supabase at ${URL || '(SUPABASE_URL empty)'}: ${e.message || e}` }); }
   try {
     const p = await rest(`profiles?id=eq.${caller.id}&select=is_admin`);
     if (!p || !p[0] || !p[0].is_admin) return json(res, 403, { error: 'Admins only.' });
@@ -79,12 +89,23 @@ module.exports = async function handler(req, res) {
       const email = String(body.email || '').trim().toLowerCase();
       const password = String(body.password || '');
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json(res, 400, { error: 'Enter a valid email.' });
-      if (password.length < 6) return json(res, 400, { error: 'Password must be at least 6 characters.' });
-      const user = await authAdmin('users', { body: { email, password, email_confirm: true } });
+      if (password && password.length < 6) return json(res, 400, { error: 'Password must be at least 6 characters.' });
+      // No password given → a random one; the student sets their own from the invite link.
+      const pw = password || crypto.randomBytes(18).toString('base64url');
+      const user = await authAdmin('users', { body: { email, password: pw, email_confirm: true } });
       const prof = profileFields(body); prof.id = user.id; prof.email = email;
       await rest('profiles?on_conflict=id', { method: 'POST', body: prof, prefer: 'resolution=merge-duplicates,return=minimal' });
       await enroll(user.id, email, body.course_ids || []);
-      return json(res, 200, { ok: true, id: user.id });
+      let invite = null;
+      if (body.send_invite !== false) invite = await sendInvite(req, user.id, email, prof.full_name);
+      return json(res, 200, { ok: true, id: user.id, invite });
+    }
+
+    if (action === 'invite') {
+      const id = body.id, email = String(body.email || '').trim().toLowerCase();
+      if (!id || !email) return json(res, 400, { error: 'Missing student.' });
+      const invite = await sendInvite(req, id, email, body.full_name);
+      return json(res, 200, { ok: true, invite });
     }
 
     if (action === 'update') {
@@ -116,7 +137,7 @@ module.exports = async function handler(req, res) {
 // Whitelist the profile fields an admin may set (never is_admin here).
 function profileFields(b) {
   const out = {};
-  ['full_name', 'phone', 'grade', 'school', 'parent_name', 'parent_email', 'parent_phone', 'status', 'fee_status', 'notes', 'tags']
+  ['full_name', 'phone', 'grade', 'school', 'parent_name', 'parent_email', 'parent_phone', 'status', 'fee_status', 'notes', 'tags', 'batch']
     .forEach((k) => { if (b[k] !== undefined) out[k] = b[k]; });
   return out;
 }
@@ -132,4 +153,81 @@ async function reconcileEnrollments(email, courseIds) {
   const want = new Set(courseIds.map(Number));
   for (const e of cur || []) if (!want.has(e.course_id)) await rest(`enrollments?id=eq.${e.id}`, { method: 'DELETE', prefer: 'return=minimal' });
   for (const cid of want) if (!have.has(cid)) await enroll(null, email, [cid]);
+}
+
+// ---- invite: one-click sign-in link → portal "Complete your information" ----
+function siteUrl(req) {
+  const env = (process.env.SITE_URL || '').replace(/\/+$/, '');
+  if (env) return env;
+  const o = String((req.headers && req.headers.origin) || '');
+  return /^https?:\/\/[^/]+$/.test(o) ? o : 'https://gcourses.site';
+}
+function escHtml(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function inviteHtml(site, name, link) {
+  const hi = name ? `Hi ${escHtml(String(name).split(' ')[0])},` : 'Hi there,';
+  return `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#f3e7f3;font-family:Helvetica,Arial,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3e7f3;padding:28px 12px;"><tr><td align="center">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#fdfafd;border-radius:13px;overflow:hidden;box-shadow:0 10px 40px rgba(160,80,159,0.15);">
+      <tr><td style="background:linear-gradient(135deg,#a0509f,#6b3569);padding:28px 32px;text-align:center;">
+        <img src="${site}/gcourses-logo.png" alt="Gcourses" height="42" style="height:42px;display:inline-block;" />
+        <div style="color:#f3e7f3;font-size:13px;letter-spacing:0.08em;margin-top:8px;">WELCOME TO YOUR STUDENT PORTAL</div>
+      </td></tr>
+      <tr><td style="padding:30px 32px 10px;">
+        <p style="margin:0 0 14px;font-size:16px;color:#2e1a2e;">${hi}</p>
+        <p style="margin:0 0 14px;font-size:15px;color:#6b3569;line-height:1.6;">Your Gcourses account is ready. Tap the button below to sign in, complete your information and choose your password — then your courses are waiting for you.</p>
+      </td></tr>
+      <tr><td style="padding:8px 32px 26px;">
+        <a href="${link}" style="display:inline-block;background:#a0509f;color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:13px 28px;border-radius:100px;">Complete my information →</a>
+        <p style="margin:18px 0 0;font-size:12px;color:#8a6a88;line-height:1.6;">This link works once and expires soon. If it has expired, open <a href="${site}/portal.html" style="color:#a0509f;">${site.replace(/^https?:\/\//, '')}/portal.html</a> and choose “Email me a sign-in link”.</p>
+      </td></tr>
+      <tr><td style="background:#3b1a3a;padding:16px 32px;text-align:center;">
+        <div style="color:#dab5d5;font-size:12px;">Study with Gigi · Gcourses</div>
+      </td></tr>
+    </table>
+  </td></tr></table></body></html>`;
+}
+async function sendInvite(req, userId, email, name) {
+  const site = siteUrl(req);
+  const d = await authAdmin('generate_link', { body: { type: 'magiclink', email, redirect_to: `${site}/portal.html?welcome=1` } });
+  const link = (d && (d.action_link || (d.properties && d.properties.action_link))) || '';
+  if (!link) throw new Error('Could not create the sign-in link.');
+  try { await rest(`profiles?id=eq.${userId}`, { method: 'PATCH', body: { invited_at: new Date().toISOString() }, prefer: 'return=minimal' }); } catch (_) {}
+  const apiKey = process.env.BREVO_API_KEY;
+  if (!apiKey) return { sent: false, link, reason: 'BREVO_API_KEY is not set — share this link with the student yourself.' };
+  const SENDER_EMAIL = process.env.SENDER_EMAIL || 'gigiimofarid@gmail.com';
+  const SENDER_NAME = process.env.SENDER_NAME || 'Gcourses · Gigi';
+  const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: { 'api-key': apiKey, 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      sender: { name: SENDER_NAME, email: SENDER_EMAIL },
+      to: [{ email, name: name || undefined }],
+      replyTo: { email: SENDER_EMAIL, name: SENDER_NAME },
+      subject: 'Your Gcourses portal is ready — complete your information',
+      htmlContent: inviteHtml(site, name, link),
+    }),
+  });
+  if (!r.ok) return { sent: false, link, reason: 'Email failed (' + r.status + ') — share this link with the student yourself.' };
+  return { sent: true };
+}
+
+// Explain an auth failure in plain words (most often: env vars point at another project).
+function diagnose(token, body) {
+  let tokenRef = '';
+  try {
+    const p = JSON.parse(Buffer.from(String(token).split('.')[1], 'base64url').toString());
+    const m = String(p.iss || '').match(/https:\/\/([a-z0-9]+)\.supabase\.co/);
+    tokenRef = m ? m[1] : '';
+  } catch (_) {}
+  const envRef = (URL.match(/https:\/\/([a-z0-9]+)\.supabase\.co/) || [])[1] || '';
+  let keyRef = '';
+  try { keyRef = JSON.parse(Buffer.from(KEY.split('.')[1], 'base64url').toString()).ref || ''; } catch (_) {}
+  if (tokenRef && envRef && tokenRef !== envRef)
+    return `SUPABASE_URL in Vercel is project "${envRef}" but the portal signs in to "${tokenRef}". Set SUPABASE_URL=https://${tokenRef}.supabase.co and that project's service_role key, then redeploy.`;
+  if (keyRef && envRef && keyRef !== envRef)
+    return `SUPABASE_SERVICE_ROLE_KEY belongs to project "${keyRef}", not "${envRef}". Copy the service_role key from the right project (Supabase → Settings → API), then redeploy.`;
+  if (/expired/i.test(body)) return 'Your login expired — log out and back in.';
+  return 'Check SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel (same project as the portal), then redeploy. ' + String(body || '').slice(0, 160);
 }
