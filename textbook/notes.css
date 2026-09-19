@@ -6,7 +6,7 @@
 html{background:#fff}
 body{font-family:'Montserrat',Arial,sans-serif;color:var(--text);font-size:9pt;line-height:1.5;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .page{max-width:860px;margin:0 auto;padding:34px 44px 44px}
-@page{size:A4;margin:13mm 14mm 15mm}
+@page{size:A4 landscape;margin:11mm 13mm 12mm}
 @media print{.page{padding:0;max-width:none}}
 
 /* title colours: purple main titles, rose-purple sub-titles */
@@ -78,3 +78,16 @@ body.two .page{max-width:1180px}
 body.two .flow{columns:2;column-gap:40px;column-rule:1px solid var(--line)}
 body.two .flow h2{break-after:avoid;column-span:none}
 @media(max-width:700px){.cols,.cols.three,.fig-side{grid-template-columns:1fr}ul.split,.steps,.timeline,body.two .flow{columns:1}}
+
+/* ---------- print: landscape page, content flows in two columns ---------- */
+@media print{
+  .flow{columns:2;column-gap:11mm;column-rule:1px solid var(--line)}
+  .flow h2{margin-top:10px}
+  .flow h2:first-child{margin-top:0}
+  .flow .fig-side{grid-template-columns:1fr;gap:6px}
+  .flow ul.split,.flow .steps,.flow .timeline{columns:1}
+  .flow .cols,.flow .key,.flow .fig-side,.flow figure,.flow .diagram{break-inside:avoid}
+  .hero{display:grid;grid-template-columns:auto 1fr;column-gap:26px;align-items:end}
+  .hero .kicker,.hero h1{grid-column:1}
+  .hero .sub,.hero .toc{grid-column:2}
+}

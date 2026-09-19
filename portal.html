@@ -444,8 +444,10 @@
     .swatch.on{box-shadow:0 0 0 2px var(--purple)}
     .asg-bar .grow{flex:1}
     .asg-save{font-size:.72rem;color:var(--muted)}
-    .asg-pages{background:#e9dfe9;padding:1rem;display:flex;flex-direction:column;align-items:center;gap:1rem;max-height:68vh;overflow:auto}
-    :root[data-theme="dark"] .asg-pages{background:#140d16}
+    .asg-pages{background:#f1e8f1;padding:1rem;display:flex;flex-direction:column;align-items:center;gap:1rem;aspect-ratio:16/10;max-height:80vh;overflow:auto}
+    .pdfbox{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:1.2rem;background:var(--white)}
+    @media(max-width:640px){.asg-pages{aspect-ratio:auto;max-height:75vh}}
+    :root[data-theme="dark"] .asg-pages{background:#1f1622}
     .asg-page{position:relative;background:#fff;box-shadow:0 6px 22px rgba(59,26,58,.18);border-radius:4px;max-width:100%}
     .asg-page canvas,.asg-page img{display:block;width:100%;height:auto}
     .asg-page canvas.ink{position:absolute;inset:0;height:100%;touch-action:none}
@@ -1606,8 +1608,7 @@
   function findLesson(lid){var f=null;chapters().forEach(function(ch,ci){(ch.modules||[]).forEach(function(m,mi){(m.lessons||[]).forEach(function(l,li){if(l.id===lid)f={l:l,m:m,ch:ch,ci:ci,mi:mi,li:li};});});});return f;}
   function lessonBody(l){
     if(l.type==='video'){ if(!l.url)return '<p class="hint">No video attached yet.</p>'; var e=embedSrc(l.url);return '<div class="embed">'+(e.type==='video'?'<video src="'+esc(e.src)+'" controls playsinline></video>':'<iframe src="'+esc(e.src)+'" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen></iframe>')+'</div>'+(driveId(l.url)?'<div class="filebar"><a class="btn ghost sm" href="'+esc(l.url)+'" target="_blank" rel="noopener">Open in Google Drive ↗</a></div>':''); }
-    if(l.type==='pdf'&&/^\/textbook\/[\w-]+-notes\.pdf$/.test(l.url||''))return '<iframe class="simframe" src="'+esc(l.url.replace(/\.pdf$/,'.html'))+'"></iframe>';   /* designed notes: show the web version (1/2-column switch); Download gives the PDF */
-    if(l.type==='pdf'){ if(isAssignment(l))return '<div id="asg-host"></div>'; return l.url?'<iframe class="pdfframe" src="'+esc(pdfSrc(l.url))+'"></iframe><div class="filebar"><a class="btn ghost sm" href="'+esc(l.url)+'" target="_blank" rel="noopener">Open / download PDF ↗</a></div>':'<p class="hint">No PDF attached yet.</p>'; }
+    if(l.type==='pdf'){ if(isAssignment(l))return '<div id="asg-host"></div>'; if(!l.url)return '<p class="hint">No PDF attached yet.</p>'; return driveId(l.url)?'<iframe class="pdfframe" src="'+esc(pdfSrc(l.url))+'"></iframe>':'<div id="pdf-host"></div>'; }
     if(l.type==='link')return '<div class="filebar"><a class="btn" href="'+esc(l.url)+'" target="_blank" rel="noopener">Open resource ↗</a></div>';
     if(l.type==='interactive')return l.url?'<iframe class="simframe" src="'+esc(l.url)+'" allow="fullscreen"></iframe><div class="filebar"><a class="btn ghost sm" href="'+esc(l.url)+'" target="_blank" rel="noopener">Open full screen ↗</a></div>':'<p class="hint">No interactive page attached yet.</p>';
     return '';
@@ -1633,6 +1634,7 @@
     $('#mark-done').addEventListener('click',function(){var was=isDone(l.id);setDone(l.id,!was);if(!was)onLessonComplete(m);openLesson(l.id);});
     var pv=$('#prev-l'),nx=$('#next-l');if(pv)pv.addEventListener('click',function(){openLesson(pv.dataset.id);});if(nx)nx.addEventListener('click',function(){openLesson(nx.dataset.id);});
     var ah=$('#asg-host'); if(ah)mountAssignment(l,m,ah);
+    var ph=$('#pdf-host'); if(ph)mountPdf(l.url,ph);
     renderSidebar(); $('.main').scrollTop=0; window.scrollTo(0,0);
   }
   function navBtns(lid){var a=allLessons(),i=a.findIndex(function(l){return l.id===lid;}),o='';if(i>0)o+='<button class="btn ghost sm" id="prev-l" data-id="'+a[i-1].id+'">← Previous</button>';if(i<a.length-1)o+='<button class="btn ghost sm" id="next-l" data-id="'+a[i+1].id+'">Next →</button>';return o;}
@@ -1704,8 +1706,22 @@
        var up=host.querySelector('[data-act="upload"]');if(up){up.className='btn';}
      });
   }
+  /* Read-only PDF view: same light, page-numbered, landscape frame as Test Your Knowledge. */
+  var PDFV=0;
+  function mountPdf(url,host){
+    var my=++PDFV;host.innerHTML='<div class="pdfbox"><div class="asg-pages"><div class="asg-empty">Loading…</div></div></div>';var pagesEl=host.querySelector('.asg-pages');
+    fetch(url).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer();})
+      .then(function(buf){return loadPdfJs().then(function(lib){return lib.getDocument({data:new Uint8Array(buf)}).promise;});})
+      .then(function(doc){if(my!==PDFV)return;pagesEl.innerHTML='';var cssW=Math.min(1000,Math.max(280,pagesEl.clientWidth-32)),dpr=Math.min(window.devicePixelRatio||1,1.75),chain=Promise.resolve();
+        for(var n=1;n<=doc.numPages;n++)(function(n){chain=chain.then(function(){if(my!==PDFV)return;return doc.getPage(n).then(function(page){
+          var vp1=page.getViewport({scale:1}),vp=page.getViewport({scale:cssW/vp1.width*dpr}),wrap=el('div','asg-page');wrap.style.width=cssW+'px';wrap.style.aspectRatio=vp1.width+' / '+vp1.height;
+          var cv=el('canvas');cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);wrap.appendChild(cv);wrap.appendChild(el('span','pno',String(n)));pagesEl.appendChild(wrap);
+          return page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise.then(function(){return new Promise(function(ok){cv.toBlob(function(b){if(!b)return ok();var im=el('img');im.alt='Page '+n;im.src=URL.createObjectURL(b);im.onload=function(){cv.replaceWith(im);cv.width=cv.height=0;ok();};im.onerror=ok;},'image/jpeg',.9);});});});});})(n);
+        return chain;})
+      .catch(function(){if(my!==PDFV)return;host.innerHTML='<iframe class="pdfframe" src="'+esc(pdfSrc(url))+'"></iframe>';});
+  }
   function asgRender(A,doc,pagesEl){
-    var cssW=Math.min(640,Math.max(280,pagesEl.clientWidth-32)),dpr=Math.min(window.devicePixelRatio||1,1.75);
+    var cssW=Math.min(1000,Math.max(280,pagesEl.clientWidth-32)),dpr=Math.min(window.devicePixelRatio||1,1.75);
     var chain=Promise.resolve();
     for(var n=1;n<=doc.numPages;n++)(function(n){chain=chain.then(function(){return doc.getPage(n).then(function(page){
       if(ASG!==A)return;
