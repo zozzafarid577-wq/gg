@@ -1,0 +1,80 @@
+/* notes.css — shared look for the printable 'Lesson Explained' notes (textbook/*-notes.html).
+   Minimal: white page, purple titles, hairline cards, lots of two-column space.
+   Print each page to PDF: Chrome → Print → Save as PDF (A4, background graphics on). */
+:root{--purple:#a0509f;--pink:#d46bb0;--lav:#dab5d5;--blush:#faf4fa;--deep:#3b1a3a;--mid:#6b3569;--text:#34233a;--muted:#8a7388;--line:#eee2ec;--r:13px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#fff}
+body{font-family:'Montserrat',Arial,sans-serif;color:var(--text);font-size:9pt;line-height:1.5;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{max-width:860px;margin:0 auto;padding:34px 44px 44px}
+@page{size:A4;margin:13mm 14mm 15mm}
+@media print{.page{padding:0;max-width:none}}
+
+/* title colours: purple main titles, rose-purple sub-titles */
+.hero h1{color:var(--purple)} h2{color:var(--purple)} h3{color:#b8489a}
+
+/* ---------- header ---------- */
+.hero{position:relative;padding:2px 0 14px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.hero .kicker{font-size:6.8pt;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-family:'Lato',sans-serif;font-weight:900;font-size:34pt;line-height:1.05;letter-spacing:-.015em;margin:4px 0 2px}
+.hero .sub{color:var(--muted);font-size:8.5pt}
+.hero .logo{position:absolute;right:0;top:0;height:20px;opacity:.9}
+.toc{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:9px}
+.toc span{font-size:7pt;font-weight:600;color:var(--mid)}
+
+/* ---------- titles ---------- */
+h2{display:flex;align-items:baseline;gap:8px;font-family:'Lato',sans-serif;font-weight:900;font-size:14.5pt;letter-spacing:-.01em;margin:18px 0 7px;padding-bottom:4px;border-bottom:1px solid var(--line);break-after:avoid}
+h2 .n{font:800 8pt 'Montserrat',sans-serif;color:var(--purple);border:1.5px solid var(--lav);border-radius:7px;padding:1px 6px;position:relative;top:-2px}
+h3{display:inline-block;font-size:10pt;font-weight:800;letter-spacing:.01em;margin:11px 0 3px;break-after:avoid}
+h3::after{content:'';display:block;width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--purple),var(--pink));margin-top:2px}
+h4{font-size:8.8pt;font-weight:700;color:var(--deep);margin:0 0 2px;display:flex;align-items:center;gap:6px}
+h4 .tag{font-size:6.3pt;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--purple);background:none;border:1px solid var(--lav);border-radius:100px;padding:0 6px}
+p{margin:0 0 5px}
+b,strong{color:var(--deep);font-weight:700}
+.term{color:var(--purple);font-weight:700}
+ul{margin:0 0 5px;padding-left:0;list-style:none}
+li{position:relative;padding-left:12px;margin-bottom:2px;break-inside:avoid}
+li::before{content:'';position:absolute;left:1px;top:.6em;width:4px;height:4px;border-radius:50%;background:var(--purple)}
+ul.split{columns:2;column-gap:22px}
+
+/* ---------- layout helpers ---------- */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;margin:4px 0 6px}
+.cols.three{grid-template-columns:1fr 1fr 1fr}
+.card{border-left:2px solid var(--lav);padding:3px 0 3px 10px;break-inside:avoid}
+.card.w{border-left-color:var(--line)}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.key{background:var(--blush);border-radius:var(--r);padding:8px 12px;margin:5px 0 7px;break-inside:avoid}
+.key .kt{font-size:6.5pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);margin-bottom:1px}
+.ex{font-size:8pt;color:var(--muted);margin-top:2px}
+.ex::before{content:'e.g. ';font-weight:700;color:var(--purple)}
+figure{margin:6px 0 8px;break-inside:avoid;text-align:center}
+figure img{max-width:100%;max-height:170px;border-radius:var(--r)}
+figcaption{font-size:7pt;color:var(--muted);margin-top:3px;font-style:italic}
+.fig-side{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center}
+.fig-side figure{margin:0}
+.fig-side figure img{max-height:150px}
+.timeline{border-left:1.5px solid var(--lav);margin:4px 0 6px 4px;padding-left:12px;columns:2;column-gap:26px}
+.timeline div{position:relative;margin-bottom:4px;break-inside:avoid}
+.timeline div::before{content:'';position:absolute;left:-16.5px;top:.45em;width:7px;height:7px;border-radius:50%;background:#fff;border:2px solid var(--purple)}
+.timeline b{color:var(--purple)}
+.foot{margin-top:18px;padding-top:8px;border-top:1px solid var(--line);font-size:7pt;color:var(--muted);display:flex;justify-content:space-between}
+.avoid{break-inside:avoid}
+
+/* diagrams drawn in SVG */
+.diagram{padding:4px;break-inside:avoid;text-align:center}
+.diagram svg{max-width:100%;height:auto;max-height:165px}
+.diagram .cap{font-size:7pt;color:var(--muted);font-style:italic;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 5px}
+.chips span{font-size:7.8pt;font-weight:600;color:var(--mid);border:1px solid var(--line);border-radius:100px;padding:1px 8px}
+.steps{counter-reset:st;margin:3px 0 6px;columns:2;column-gap:22px}
+.steps div{counter-increment:st;position:relative;padding:2px 0 3px 22px;break-inside:avoid}
+.steps div::before{content:counter(st);position:absolute;left:0;top:2px;width:15px;height:15px;border-radius:50%;border:1.5px solid var(--purple);color:var(--purple);font-size:7pt;font-weight:800;display:flex;align-items:center;justify-content:center}
+
+/* ---------- on-screen reading: 1 / 2 column switch ---------- */
+.colswitch{position:fixed;right:16px;bottom:16px;display:flex;gap:2px;background:#fff;border:1px solid var(--line);border-radius:100px;padding:3px;box-shadow:0 6px 20px rgba(59,26,58,.12);font:600 11px Montserrat,sans-serif;z-index:5}
+.colswitch button{border:none;background:none;border-radius:100px;padding:5px 11px;cursor:pointer;color:var(--mid);font:inherit}
+.colswitch button.on{background:var(--purple);color:#fff}
+@media print{.colswitch{display:none}}
+body.two .page{max-width:1180px}
+body.two .flow{columns:2;column-gap:40px;column-rule:1px solid var(--line)}
+body.two .flow h2{break-after:avoid;column-span:none}
+@media(max-width:700px){.cols,.cols.three,.fig-side{grid-template-columns:1fr}ul.split,.steps,.timeline,body.two .flow{columns:1}}
