@@ -65,24 +65,28 @@ Answer: True
 - The right option is marked with `*` (or named on an `Answer: B` line); options
   can be `A)` … or `-` …. A statement with only `Answer: True` becomes a
   True/False question. `Explanation:` is optional and shown after marking.
+A question with `Answer:` and **no options** is a **fill in the blank**: the
+student types it, and it is marked on the words — case, spacing and a trailing
+full stop don't count against them. Accept more than one spelling with
+`Answer: Osmosis | osmotic flow`.
+
 **Matching questions** — one list, several statements — are written as they are
-on the paper. Each statement says which option it takes with `= B` after it, or
-`Answer: B` under it:
+on the paper. The list is a `Terms:` line, or options on their own lines under a
+line that says *match*; each statement says which one it takes with `= B` after
+it, or `Answer: B` under it:
 
 ```
-Match the options below:
-A) Population
-B) Community
-C) Ecosystem
-All the organisms of one species in one area = A
-All the organisms living in one area = B
+Match each statement to the correct process
+Terms: Osmosis, Diffusion, Mitosis
+1. Water moves across a membrane = A
+2. Cell division = C
 ```
 
 Each statement becomes its own question carrying the whole list, which is how
 the hand-written banks already did it (one option array shared by a run of
-questions) and means the test page marks them with no changes. The list may be
-lettered or plain, and the lead-in, the list and the statements may each sit in
-their own block with blank lines between — all three layouts read the same.
+questions). The list may be a `Terms:` line, lettered lines or plain lines, and
+the lead-in, the list and the statements may each sit in their own block with
+blank lines between — every layout reads the same.
 
 - Anything that can't be read is **listed as you type and blocks saving**, so a
   test is never quietly saved two questions short. A typed (non-multiple-choice)

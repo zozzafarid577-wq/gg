@@ -94,10 +94,11 @@ test('reports a block with no marked answer instead of guessing one', () => {
   assert.match(problems[0].block, /Bad\?/);
 });
 
-test('reports a typed answer, which the test page cannot mark', () => {
+test('a typed answer makes a fill-in-the-blank question', () => {
   const { questions, problems } = Q.parse('Water crossing a membrane is ___.\nAnswer: Osmosis');
-  assert.equal(questions.length, 0);
-  assert.match(problems[0].why, /options/);
+  assert.deepEqual(problems, []);
+  assert.equal(questions[0].type, 'fill');
+  assert.equal(questions[0].ans, 'Osmosis');
 });
 
 test('reports a block that is only options, with no question', () => {
@@ -308,6 +309,91 @@ test('a group and its questions round trip as ordinary questions', () => {
   const again = Q.parse(Q.toText(first)).questions;
   assert.deepEqual(again.map(q => ({ q: q.q, opts: q.opts, a: q.a })),
                    first.map(q => ({ q: q.q, opts: q.opts, a: q.a })));
+});
+
+test('reads a paper written in the Terms: format, as pasted', () => {
+  const { questions, problems } = Q.parse(
+    'Plants make their own food.\n' +
+    'Answer: True\n\n' +
+    'The movement of water across a membrane is called ___.\n' +
+    'Answer: Osmosis\n\n' +
+    'Match each statement to the correct process\n' +
+    'Terms: Osmosis, Diffusion, Mitosis\n' +
+    '1. Water moves across a membrane = A\n' +
+    '2. Cell division = C');
+  assert.deepEqual(problems, []);
+  assert.equal(questions.length, 4);
+
+  assert.deepEqual(questions[0].opts, ['True', 'False']);
+  assert.equal(questions[0].a, 0);
+
+  assert.equal(questions[1].type, 'fill');
+  assert.equal(questions[1].ans, 'Osmosis');
+  assert.deepEqual(questions[1].opts, []);
+
+  assert.equal(questions[2].q, 'Water moves across a membrane');
+  assert.deepEqual(questions[2].opts, ['Osmosis', 'Diffusion', 'Mitosis']);
+  assert.equal(questions[2].a, 0);
+  assert.equal(questions[3].q, 'Cell division');
+  assert.equal(questions[3].a, 2);
+});
+
+test('a Terms: group can answer on the line below each statement', () => {
+  const { questions, problems } = Q.parse(
+    'Match each statement to the correct process\n' +
+    'Terms: Osmosis, Diffusion, Mitosis\n' +
+    'Water moves across a membrane\n' +
+    'Answer: A\n' +
+    'Cell division\n' +
+    'Answer: C');
+  assert.deepEqual(problems, []);
+  assert.deepEqual(questions.map(q => [q.q, q.a]), [
+    ['Water moves across a membrane', 0],
+    ['Cell division', 2],
+  ]);
+});
+
+test('fill in the blank can accept more than one spelling', () => {
+  const [q] = Q.parse('Water crossing a membrane is ___.\nAnswer: Osmosis | osmotic flow').questions;
+  assert.equal(q.type, 'fill');
+  assert.equal(q.ans, 'Osmosis | osmotic flow');
+});
+
+test('fill in the blank round trips, and keeps its type through withIds', () => {
+  const parsed = Q.parse('Two is ___.\nAnswer: two\nExplanation: it is.').questions;
+  const saved = Q.withIds(parsed, [], 'numbers');
+  assert.equal(saved[0].type, 'fill');
+  assert.equal(saved[0].ans, 'two');
+  assert.equal(saved[0].a, null);
+  const again = Q.parse(Q.toText(saved)).questions;
+  assert.equal(again[0].type, 'fill');
+  assert.equal(again[0].ans, 'two');
+  assert.equal(again[0].q, 'Two is ___.');
+  assert.equal(again[0].ex, 'it is.');
+});
+
+test('marks a typed answer on the words, not the typing', () => {
+  // The bug this pins: stripping the full stop before collapsing the spaces
+  // left "osmosis." for "  osmosis. " — a right answer marked wrong.
+  for (const typed of ['Osmosis', 'osmosis', '  osmosis. ', 'OSMOSIS!', ' osmosis  ']) {
+    assert.equal(Q.marksAs('Osmosis', typed), true, `should accept ${JSON.stringify(typed)}`);
+  }
+  assert.equal(Q.marksAs('Osmosis', 'diffusion'), false);
+  assert.equal(Q.marksAs('Osmosis', ''), false);
+  assert.equal(Q.marksAs('Osmosis', '   '), false);
+});
+
+test('marks any of the spellings a fill question accepts', () => {
+  assert.equal(Q.marksAs('Osmosis | osmotic flow', 'Osmotic Flow'), true);
+  assert.equal(Q.marksAs('Osmosis | osmotic flow', 'osmosis'), true);
+  assert.equal(Q.marksAs('Osmosis | osmotic flow', 'flow'), false);
+  assert.deepEqual(Q.accepts('Osmosis | osmotic flow'), ['osmosis', 'osmotic flow']);
+});
+
+test('a question with no options and no answer at all is still reported', () => {
+  const { questions, problems } = Q.parse('Just a sentence with nothing under it');
+  assert.equal(questions.length, 0);
+  assert.equal(problems.length, 1);
 });
 
 test('slug makes a key a URL can carry', () => {

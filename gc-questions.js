@@ -110,6 +110,8 @@
   var STMT_EQ_RE    = /^(.+?)\s*(?:=|→|->)\s*([A-Za-z])\s*$/;
   var STMT_PAREN_RE = /^(.+?)\s*\(\s*([A-Za-z])\s*\)\s*$/;
   var STAR_RE       = /[ \t][*✓]+[ \t]*$|^[*✓]\s*[A-Ha-h]\s*[).:\-]/;
+  /* "Terms: Osmosis, Diffusion, Mitosis" — the whole list on one line. */
+  var TERMS_RE      = /^terms?\s*[:\-]\s*(.+)$/i;
 
   /* A run of statements over one shared list of options. The list may be
      lettered ("A) Population") or bare ("Population"); a statement says which
@@ -126,9 +128,18 @@
     var isMatch = MATCH_RE.test(lines[0]);
     for (var s = 0; s < lines.length; s++) if (STAR_RE.test(lines[s])) return null;
 
-    var pool = [], stmts = [], poolDone = false, inlineSeen = false, bad = false;
+    var pool = [], stmts = [], poolDone = false, inlineSeen = false, bad = false, termsSeen = false;
     for (var i = 1; i < lines.length && !bad; i++) {
       var line = lines[i];
+      /* A "Terms:" line carries the whole list at once, comma separated. */
+      var terms = line.match(TERMS_RE);
+      if (terms && !poolDone) {
+        terms[1].split(/[,;|]/).forEach(function (t) { if (t.trim()) pool.push(t.trim()); });
+        /* The list is complete on that one line, so everything under it is a
+           statement — including one whose answer is on the next line. */
+        termsSeen = true; poolDone = true;
+        continue;
+      }
       var ans = line.match(ANS_RE);
       if (ans) {
         /* An "Answer:" line answers the line above it. Before any statement,
@@ -147,7 +158,8 @@
       pool.push(line);
     }
     if (bad || pool.length < 2) return null;
-    if (!isMatch && !(inlineSeen && stmts.length >= 2)) return null;
+    /* A "Terms:" line is as plain a signal as the word "match". */
+    if (!isMatch && !termsSeen && !(inlineSeen && stmts.length >= 2)) return null;
     /* Answer lines alone, with nothing said inline, need more than one
        statement to be a group rather than a mis-read ordinary question. */
     if (!inlineSeen && stmts.length === 1) return null;
@@ -236,15 +248,20 @@
       }
       /* A question under a "Match the options below:" list, with the list a
          blank line above it: it answers by letter alone, so borrow that list. */
-      var poolLetter = answerRaw && pool && pool.length > 1 && answerRaw.match(/^([A-Ha-h])\b/);
+      var poolLetter = answerRaw && pool && pool.length > 1 && answerRaw.match(/^([A-Ha-h])\s*$/);
       if (poolLetter) {
         var pa = poolLetter[1].toUpperCase().charCodeAt(0) - 65;
         if (pa >= 0 && pa < pool.length) return { q: { q: q, opts: pool.slice(), a: pa, ex: ex }, usedPool: true };
         return { why: 'it answers ' + poolLetter[1].toUpperCase() + ', but the options above it only go up to ' + LETTERS[pool.length - 1] };
       }
-      return { why: answerRaw
-        ? 'only a typed answer — give it options (A, B, C…) or make it True/False'
-        : 'no options — list them as A) … B) … or - …, and mark the right one with *' };
+      /* Fill in the blank: no options, a typed answer. Several spellings can
+         be accepted, written "Answer: Osmosis | osmotic flow". */
+      if (answerRaw) {
+        var accept = answerRaw.split('|').map(function (x) { return x.trim(); }).filter(Boolean);
+        if (!accept.length) return { why: 'the answer line is empty' };
+        return { q: { q: q, type: 'fill', opts: [], a: null, ans: accept.join(' | '), ex: ex } };
+      }
+      return { why: 'no options — list them as A) … B) … or - …, and mark the right one with *, or give it a typed answer with "Answer: …"' };
     }
 
     var a = -1;
@@ -273,6 +290,12 @@
   function toBlock(raw, n) {
     var q = normalise(raw);
     var lines = [n + '. ' + oneLine(q.q)];
+    /* Fill in the blank: the typed answer, exactly as it was written. */
+    if (q.type === 'fill') {
+      lines.push('Answer: ' + oneLine(q.ans));
+      if (q.ex) lines.push('Explanation: ' + oneLine(q.ex));
+      return lines.join('\n');
+    }
     /* True/False reads better as the answer line it was written as. */
     if (q.opts.length === 2 && /^true$/i.test(q.opts[0]) && /^false$/i.test(q.opts[1])) {
       lines.push('Answer: ' + (q.a === 0 ? 'True' : 'False'));
@@ -290,11 +313,15 @@
   function normalise(raw) {
     raw = raw || {};
     var opts = raw.opts || raw.o || raw.options || [];
+    var ans = raw.ans != null ? String(raw.ans) : '';
     return {
       id: raw.id || '',
       q: raw.q || raw.question || '',
+      /* 'fill' = the student types the answer; anything else is a choice. */
+      type: (raw.type === 'fill' || (!opts.length && ans)) ? 'fill' : 'mcq',
       opts: (Array.isArray(opts) ? opts : []).map(function (o) { return String(o); }),
       a: typeof raw.a === 'number' ? raw.a : (typeof raw.answer === 'number' ? raw.answer : 0),
+      ans: ans,
       ex: raw.ex || raw.explanation || ''
     };
   }
@@ -320,18 +347,41 @@
       var k = idKey(q.q), id = byText[k];
       if (id && !used[id]) { used[id] = true; }
       else { id = prefix + '-' + (++maxN); while (used[id]) id = prefix + '-' + (++maxN); used[id] = true; }
-      return { id: id, q: q.q, opts: q.opts, a: q.a, ex: q.ex || '' };
+      var row = { id: id, q: q.q, opts: q.opts || [], a: q.a, ex: q.ex || '' };
+      if (q.type === 'fill') { row.type = 'fill'; row.ans = q.ans || ''; row.a = null; }
+      return row;
     });
   }
 
   function idKey(s) { return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim(); }
+
+  /* ---- marking a typed answer ------------------------------------------- */
+
+  /* Fill-in-the-blank is marked on the words, not the typing: case, stray
+     spaces and a trailing full stop do not decide it. `ans` may list the
+     spellings to accept, "Osmosis | osmotic flow".
+     Collapse the spaces BEFORE stripping the punctuation — "osmosis. " ends in
+     a space, so stripping first leaves the full stop and marks it wrong. */
+  function tidy(s) {
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/\s+/g, ' ').trim()
+      .replace(/[.,;:!?]+$/, '').trim();
+  }
+  function accepts(ans) {
+    return String(ans == null ? '' : ans).split('|').map(tidy).filter(Boolean);
+  }
+  function marksAs(ans, typed) {
+    var t = tidy(typed);
+    return !!t && accepts(ans).indexOf(t) >= 0;
+  }
 
   function slug(s) {
     return String(s == null ? '' : s).toLowerCase()
       .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
   }
 
-  var API = { parse: parse, toText: toText, withIds: withIds, slug: slug, normalise: normalise, LETTERS: LETTERS };
+  var API = { parse: parse, toText: toText, withIds: withIds, slug: slug, normalise: normalise,
+              marksAs: marksAs, accepts: accepts, LETTERS: LETTERS };
   if (typeof window !== 'undefined') window.GCQuestions = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   if (typeof globalThis !== 'undefined') globalThis.GCQuestions = API;

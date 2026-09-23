@@ -2200,8 +2200,8 @@
       });
     }).catch(function(e){list.innerHTML='';list.appendChild(el('p','hint',esc(missingTableHint(e))));});
   }
-  var QFORMAT='What is the powerhouse of the cell?\nA) Nucleus\nB) Mitochondrion *\nC) Ribosome\nExplanation: It makes the cell’s ATP.\n\nPlants make their own food.\nAnswer: True';
-  var QFORMAT_MATCH='Match the options below:\nA) Population\nB) Community\nC) Ecosystem\nAll the organisms of one species in one area = A\nAll the organisms living in one area = B';
+  var QFORMAT='What is the powerhouse of the cell?\nA) Nucleus\nB) Mitochondrion *\nC) Ribosome\nExplanation: It makes the cell’s ATP.\n\nPlants make their own food.\nAnswer: True\n\nThe movement of water across a membrane is called ___.\nAnswer: Osmosis';
+  var QFORMAT_MATCH='Match each statement to the correct process\nTerms: Osmosis, Diffusion, Mitosis\n1. Water moves across a membrane = A\n2. Cell division = C';
   function openTestModal(bank){
     var isEdit=!!bank,body=el('div');
     body.appendChild(frow(
@@ -2227,9 +2227,9 @@
     var stat=el('p','hint');stat.style.marginTop='.4rem';body.appendChild(stat);
     var fmt=el('details');fmt.style.marginTop='.5rem';
     fmt.innerHTML='<summary class="hint" style="cursor:pointer">How to write them</summary>'+
-      '<p class="hint" style="margin-top:.4rem">Blank line between questions. Mark the right option with <b>*</b>, or add a line <b>Answer: B</b>. Options can be <b>A)</b> … or <b>-</b> …. A statement with just <b>Answer: True</b> becomes a True/False question. <b>Explanation:</b> is optional and shown after marking.</p>'+
+      '<p class="hint" style="margin-top:.4rem">Blank line between questions. Mark the right option with <b>*</b>, or add a line <b>Answer: B</b>. Options can be <b>A)</b> … or <b>-</b> …. <b>Answer: True</b> on its own makes a True/False question, and any other <b>Answer:</b> with no options makes a fill-in-the-blank the student types (case, spacing and a full stop do not count against them; write <b>Answer: Osmosis | osmotic flow</b> to accept more than one). <b>Explanation:</b> is optional and shown after marking.</p>'+
       '<pre class="hint" style="white-space:pre-wrap;margin-top:.4rem;font-family:ui-monospace,monospace">'+esc(QFORMAT)+'</pre>'+
-      '<p class="hint" style="margin-top:.6rem"><b>Matching questions</b> — one list, several statements. Say which option each statement takes with <b>= B</b> after it, or <b>Answer: B</b> under it; each statement becomes its own question carrying the whole list, so students can be marked on it. The list may be lettered or plain, and may sit a blank line above the statements.</p>'+
+      '<p class="hint" style="margin-top:.6rem"><b>Matching questions</b> — one list, several statements. The list is a <b>Terms:</b> line, or options on their own lines under a line that says <b>match</b>. Say which one each statement takes with <b>= B</b> after it, or <b>Answer: B</b> under it; each statement becomes its own question carrying the whole list, so students can be marked on it.</p>'+
       '<pre class="hint" style="white-space:pre-wrap;margin-top:.4rem;font-family:ui-monospace,monospace">'+esc(QFORMAT_MATCH)+'</pre>';
     body.appendChild(fmt);
 

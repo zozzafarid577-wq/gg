@@ -24,6 +24,13 @@
   label.opt input{margin-top:.2rem;accent-color:var(--purple)}
   label.opt.correct{border-color:var(--ok);background:rgba(34,167,69,.1)}
   label.opt.wrong{border-color:var(--bad);background:rgba(217,67,78,.08)}
+  /* fill in the blank: the student types the answer */
+  input.blank{font:inherit;font-size:.92rem;width:100%;max-width:340px;padding:.55rem .75rem;border:1.5px solid var(--line);border-radius:10px;background:var(--cream);color:inherit}
+  input.blank:focus{outline:none;border-color:var(--purple)}
+  input.blank.correct{border-color:var(--ok);background:rgba(34,167,69,.1)}
+  input.blank.wrong{border-color:var(--bad);background:rgba(217,67,78,.08)}
+  .answerline{margin-top:.5rem;font-size:.85rem;color:var(--muted)}
+  .answerline strong{color:var(--ok)}
   .exp{margin-top:.5rem;font-size:.83rem;color:var(--muted);display:none}
   .exp.show{display:block}
   .btn{font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;border-radius:100px;padding:.7rem 1.6rem;border:none;background:var(--purple);color:#fff;transition:.15s}
@@ -62,6 +69,7 @@
   .dots button.at{background:var(--purple);border-color:var(--purple);color:#fff}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/gc-questions.js"></script>
   <script>try{var t=localStorage.getItem('gc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="stylesheet" href="/gc-tokens.css" />
   <link rel="stylesheet" href="/gc-annotate.css" />
@@ -231,7 +239,19 @@
   var WIDTHS={Thin:2,Med:3,Thick:6},widthName='Med';
   var SVGNS='http://www.w3.org/2000/svg';
 
-  function normalize(raw,fid){return {id:(raw.id||fid),q:raw.q,opts:(raw.opts||raw.o||[]).slice(),a:raw.a,ex:raw.ex||''};}
+  /* type 'fill' = the student types the answer; anything else is multiple
+     choice. A fill question's `ans` may list spellings to accept, "a | b". */
+  function normalize(raw,fid){
+    var opts=(raw.opts||raw.o||[]).slice();
+    var ans=raw.ans!=null?String(raw.ans):'';
+    return {id:(raw.id||fid),q:raw.q,opts:opts,a:raw.a,ex:raw.ex||'',
+            type:(raw.type==='fill'||(!opts.length&&ans))?'fill':'mcq',ans:ans};
+  }
+  /* One definition of "is this typed answer right", shared with the paste box
+     in Manage → Practice tests and tested there. */
+  function marksAs(ans,typed){return window.GCQuestions?GCQuestions.marksAs(ans,typed)
+    :String(typed||'').trim().toLowerCase()===String(ans||'').trim().toLowerCase();}
+  function fillInput(qi){return form.querySelector('input.blank[name="q'+qi+'"]');}
 
   /* mode / time_limit_min come with supabase-practice-tests-v4.sql; a bank
      saved before that reads as an untimed practice test, exactly as it used
@@ -267,11 +287,13 @@
     if(!canon)shuffle(order);
     order.forEach(function(idx){
       var Q=bank[idx];
-      if(canon){view.push({id:Q.id,q:Q.q,o:Q.opts.slice(),a:Q.a,ex:Q.ex});return;}
+      /* Nothing to shuffle when there are no options to shuffle. */
+      if(Q.type==='fill'){view.push({id:Q.id,q:Q.q,o:[],a:null,ex:Q.ex,type:'fill',ans:Q.ans});return;}
+      if(canon){view.push({id:Q.id,q:Q.q,o:Q.opts.slice(),a:Q.a,ex:Q.ex,type:'mcq'});return;}
       var pairs=Q.opts.map(function(t,i){return {t:t,c:i===Q.a};});
       shuffle(pairs);
       var na=0;pairs.forEach(function(p,i){if(p.c)na=i;});
-      view.push({id:Q.id,q:Q.q,o:pairs.map(function(p){return p.t;}),a:na,ex:Q.ex});
+      view.push({id:Q.id,q:Q.q,o:pairs.map(function(p){return p.t;}),a:na,ex:Q.ex,type:'mcq'});
     });
   }
 
@@ -280,12 +302,19 @@
     view.forEach(function(item,qi){
       var box=document.createElement('div');box.className='q';box.id='q'+qi;box.setAttribute('data-qid',item.id);
       var h=document.createElement('div');h.className='qh';h.innerHTML='<span class="qn">'+(qi+1)+'.</span>'+item.q;box.appendChild(h);
-      item.o.forEach(function(opt,oi){
-        var lab=document.createElement('label');lab.className='opt';
-        var inp=document.createElement('input');inp.type='radio';inp.name='q'+qi;inp.value=oi;
-        inp.addEventListener('change',onAnswer);
-        lab.appendChild(inp);lab.appendChild(document.createTextNode(opt));box.appendChild(lab);
-      });
+      if(item.type==='fill'){
+        var inp=document.createElement('input');inp.type='text';inp.className='blank';inp.name='q'+qi;
+        inp.placeholder='Type your answer';inp.autocomplete='off';inp.setAttribute('autocapitalize','none');
+        inp.addEventListener('input',onAnswer);
+        box.appendChild(inp);
+      } else {
+        item.o.forEach(function(opt,oi){
+          var lab=document.createElement('label');lab.className='opt';
+          var inp2=document.createElement('input');inp2.type='radio';inp2.name='q'+qi;inp2.value=oi;
+          inp2.addEventListener('change',onAnswer);
+          lab.appendChild(inp2);lab.appendChild(document.createTextNode(opt));box.appendChild(lab);
+        });
+      }
       var ex=document.createElement('div');ex.className='exp';ex.innerHTML=item.ex?('<strong>Why:</strong> '+item.ex):'';box.appendChild(ex);
       form.appendChild(box);
       if(canonical){renderStrokes(box,annot[item.id]); if(isAdmin)enableDrawing(box,item.id);}
@@ -332,8 +361,12 @@
     document.getElementById('save-annot').addEventListener('click',saveAnnotations);
   }
 
-  function answeredCount(){var n=0;view.forEach(function(_,qi){if(form.querySelector('input[name="q'+qi+'"]:checked'))n++;});return n;}
-  function isAnswered(qi){return !!form.querySelector('input[name="q'+qi+'"]:checked');}
+  function answeredCount(){var n=0;view.forEach(function(_,qi){if(isAnswered(qi))n++;});return n;}
+  function isAnswered(qi){
+    var fi=fillInput(qi);
+    if(fi)return !!fi.value.trim();
+    return !!form.querySelector('input[name="q'+qi+'"]:checked');
+  }
   /* Answering also fills in that question's square in the mock's grid. */
   function onAnswer(){updateProg();if(paged)syncPager();}
   function updateProg(){
@@ -395,7 +428,19 @@
     }
     timer=setInterval(tick,500);tick();
   }
-  function revealAnswers(){view.forEach(function(item,qi){var box=document.getElementById('q'+qi);var labels=box.querySelectorAll('label.opt');labels.forEach(function(l){l.querySelector('input').disabled=true;});if(labels[item.a])labels[item.a].classList.add('correct');box.querySelector('.exp').classList.add('show');});}
+  function revealAnswers(){view.forEach(function(item,qi){
+    var box=document.getElementById('q'+qi);
+    if(item.type==='fill'){var fi=fillInput(qi);if(fi)fi.disabled=true;showTypedAnswer(box,item);}
+    else{var labels=box.querySelectorAll('label.opt');labels.forEach(function(l){l.querySelector('input').disabled=true;});if(labels[item.a])labels[item.a].classList.add('correct');}
+    box.querySelector('.exp').classList.add('show');});}
+  /* The accepted spelling(s), under the box the student typed in. */
+  function showTypedAnswer(box,item){
+    if(box.querySelector('.answerline'))return;
+    var d=document.createElement('div');d.className='answerline';
+    d.innerHTML='Answer: <strong>'+String(item.ans||'').split('|').map(function(s){return s.trim();}).filter(Boolean).join('</strong> or <strong>')+'</strong>';
+    var fi=box.querySelector('input.blank');
+    if(fi&&fi.nextSibling)box.insertBefore(d,fi.nextSibling);else box.appendChild(d);
+  }
 
   function gradeAndSave(force){
     if(graded)return;
@@ -406,13 +451,27 @@
     var correct=0,answers=[];
     view.forEach(function(item,qi){
       var box=document.getElementById('q'+qi);
-      var chosen=form.querySelector('input[name="q'+qi+'"]:checked');
-      var ci=chosen?parseInt(chosen.value,10):-1;answers.push(ci);
-      var labels=box.querySelectorAll('label.opt');
-      labels.forEach(function(l){l.querySelector('input').disabled=true;});
-      labels[item.a].classList.add('correct');
-      if(ci===item.a)correct++;else if(ci>=0)labels[ci].classList.add('wrong');
-      var flag=document.createElement('span');flag.className='flag '+(ci===item.a?'c':ci<0?'u':'w');flag.textContent=ci===item.a?'Correct':ci<0?'Skipped':'Incorrect';
+      var ok,skipped;
+      if(item.type==='fill'){
+        /* Typed answers are marked on the words, not the typing: case,
+           spacing and a trailing full stop do not decide it. */
+        var fi=fillInput(qi),typed=fi?fi.value:'';
+        answers.push(typed);
+        skipped=!typed.trim();
+        ok=!skipped&&marksAs(item.ans,typed);
+        if(fi){fi.disabled=true;fi.classList.add(ok?'correct':'wrong');}
+        showTypedAnswer(box,item);
+      }else{
+        var chosen=form.querySelector('input[name="q'+qi+'"]:checked');
+        var ci=chosen?parseInt(chosen.value,10):-1;answers.push(ci);
+        var labels=box.querySelectorAll('label.opt');
+        labels.forEach(function(l){l.querySelector('input').disabled=true;});
+        if(labels[item.a])labels[item.a].classList.add('correct');
+        skipped=ci<0;ok=(ci===item.a);
+        if(!ok&&!skipped)labels[ci].classList.add('wrong');
+      }
+      if(ok)correct++;
+      var flag=document.createElement('span');flag.className='flag '+(ok?'c':skipped?'u':'w');flag.textContent=ok?'Correct':skipped?'Skipped':'Incorrect';
       box.querySelector('.qh').appendChild(flag);
       box.querySelector('.exp').classList.add('show');
     });
