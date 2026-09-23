@@ -75,6 +75,22 @@ Answer: True
 - To put a test in a course: add a **Practice test** lesson (Quick add) and pick
   it from the dropdown, or copy the student link from the Practice tests screen.
 
+### How it is sat
+
+Each test carries two settings (needs **`supabase-practice-tests-v4.sql`**; until
+it is run, tests still save but stay practice/untimed and the screen says so):
+
+| Setting | Effect for the student |
+|---------|------------------------|
+| **Practice** | Every question on one page, answered in any order. |
+| **Mock exam** | One question at a time — Back / Next, plus a numbered grid to jump around, with answered questions marked. |
+| **Time limit** | The clock counts **down**, goes red for the last minute, and **hands the test in by itself at zero**. |
+| *(no limit)* | The clock counts up, as it always did. |
+
+Submitting (or running out of time) shows the whole paper with the right answers,
+explanations and the score, whichever mode it was sat in. Explain mode
+(`?explain=1`, admin) is never paged and never on the clock.
+
 The conversion both ways lives in **`gc-questions.js`** (dependency-free,
 browser + Node). Its tests: `node --test "tests/*.test.mjs"`.
 

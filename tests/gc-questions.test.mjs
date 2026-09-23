@@ -41,6 +41,21 @@ test('reads an "Answer: B" MCQ, and bullets as options', () => {
   assert.equal(questions[0].a, 1);
 });
 
+test('reads options whose letter is bracketed, as papers out of a PDF are', () => {
+  const { questions, problems } = Q.parse('Pick one\n(A) Nucleus\n(B) Mitochondrion *\n(C) Ribosome');
+  assert.deepEqual(problems, []);
+  assert.deepEqual(questions[0].opts, ['Nucleus', 'Mitochondrion', 'Ribosome']);
+  assert.equal(questions[0].a, 1);
+  assert.equal(Q.parse('Pick one\n[A] a\n[B] b\nAnswer: B').questions[0].a, 1);
+});
+
+test('a question that merely starts with a letter is not read as an option', () => {
+  // "A) …" is an option; "A bird's wing …" is a question.
+  const { questions } = Q.parse("A bird's wing and an insect's wing are:\nA) Homologous\nB) Analogous *");
+  assert.equal(questions[0].q, "A bird's wing and an insect's wing are:");
+  assert.equal(questions[0].opts.length, 2);
+});
+
 test('reads an answer named in full rather than by letter', () => {
   const { questions } = Q.parse('Pick one\nA) Nucleus\nB) Ribosome\nAnswer: Ribosome');
   assert.equal(questions[0].a, 1);

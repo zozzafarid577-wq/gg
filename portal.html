@@ -2144,9 +2144,25 @@
      point of gc-questions.js: paste the paper as text, read it back as text. */
   function bankLink(key){return '/textbook/revision.html?t='+encodeURIComponent(key);}
   function bankCount(b){return ((b&&b.questions)||[]).length;}
+  /* mode + time_limit_min arrive with supabase-practice-tests-v4.sql. Asking
+     for a column that isn't there fails the whole read, so fall back to the
+     old shape and remember which it was: saving has to match. */
+  var banksV4=true;
   function loadBanks(){
-    return sb.from('question_banks').select('module_key,title,questions,updated_at').order('module_key')
-      .then(function(r){if(r.error)throw r.error;state.banks=r.data||[];return state.banks;});
+    var base='module_key,title,questions,updated_at';
+    return sb.from('question_banks').select(base+',test_mode,time_limit_min').order('module_key')
+      .then(function(r){
+        if(!r.error){banksV4=true;state.banks=r.data||[];return state.banks;}
+        banksV4=false;
+        return sb.from('question_banks').select(base).order('module_key').then(function(r2){
+          if(r2.error)throw r2.error;state.banks=r2.data||[];return state.banks;});
+      });
+  }
+  function bankMode(b){return (b&&b.test_mode==='mock')?'mock':'practice';}
+  function bankTiming(b){
+    var n=b&&b.time_limit_min;
+    return (bankMode(b)==='mock'?'Mock · one question at a time':'Practice · all questions at once')+
+      ' · '+(n?n+' min':'untimed');
   }
   function bankByKey(k){return (state.banks||[]).filter(function(b){return b.module_key===k;})[0];}
   function missingTableHint(e){
@@ -2167,7 +2183,7 @@
       if(!banks.length){list.appendChild(el('p','hint','No practice tests yet — click “+ New practice test” and paste your questions.'));return;}
       banks.forEach(function(b){
         var n=bankCount(b),card=el('div','acard');
-        card.innerHTML='<div class="acard-main"><strong>'+esc(b.title||b.module_key)+'</strong><span>'+esc(b.module_key)+' · '+n+' question'+(n===1?'':'s')+(b.updated_at?' · edited '+esc(ago(b.updated_at)):'')+'</span>'+(n?' <span class="tag ok">Ready</span>':' <span class="tag warn">No questions yet</span>')+'</div>';
+        card.innerHTML='<div class="acard-main"><strong>'+esc(b.title||b.module_key)+'</strong><span>'+esc(b.module_key)+' · '+n+' question'+(n===1?'':'s')+' · '+esc(bankTiming(b))+(b.updated_at?' · edited '+esc(ago(b.updated_at)):'')+'</span>'+(n?' <span class="tag ok">Ready</span>':' <span class="tag warn">No questions yet</span>')+'</div>';
         var a=el('div','acard-actions');
         var ed=el('button','btn sm','✎ Edit questions');ed.addEventListener('click',function(){openTestModal(b);});
         var op=el('a','btn ghost sm','Open ↗');op.href=bankLink(b.module_key);op.target='_blank';op.rel='noopener';
@@ -2193,6 +2209,14 @@
     var keyIn=body.querySelector('[data-k="key"]'),titleIn=body.querySelector('[data-k="title"]'),keyTouched=isEdit;
     keyIn.addEventListener('input',function(){keyTouched=true;});
     titleIn.addEventListener('input',function(){if(!keyTouched)keyIn.value=GCQuestions.slug(titleIn.value);});
+
+    /* How it is sat: all at once, or one question at a time like the exam. */
+    body.appendChild(frow(
+      fld('How students sit it','mode',bankMode(bank),{select:[
+        ['practice','Practice — all questions on one page'],
+        ['mock','Mock exam — one question at a time']]}),
+      fld('Time limit in minutes (blank = untimed)','mins',(bank&&bank.time_limit_min)||'',{type:'number',ph:'e.g. 45'})));
+    if(!banksV4)body.appendChild(el('p','hint','Run <b>supabase-practice-tests-v4.sql</b> in Supabase → SQL Editor to save these two — until then every test is practice and untimed.'));
 
     var ta=el('textarea','inp');ta.rows=16;ta.style.fontFamily='ui-monospace,SFMono-Regular,Menlo,monospace';
     ta.style.fontSize='.82rem';ta.style.lineHeight='1.55';ta.style.minHeight='300px';
@@ -2238,9 +2262,24 @@
       /* Ids follow the question text, so teacher annotations stay on the
          question they were drawn for even when the paper is reordered. */
       var qs=GCQuestions.withIds(parsed,(bank&&bank.questions)||[],key);
+      var mode=body.querySelector('[data-k="mode"]').value==='mock'?'mock':'practice';
+      var mins=parseInt(body.querySelector('[data-k="mins"]').value,10);
+      if(body.querySelector('[data-k="mins"]').value.trim()&&(!(mins>0)||mins>600)){msg.textContent='The time limit is in minutes — 1 to 600, or leave it blank.';return;}
+      var row={module_key:key,title:title,questions:qs,updated_at:new Date().toISOString()};
+      if(banksV4){row.test_mode=mode;row.time_limit_min=mins>0?mins:null;}
       save.disabled=true;msg.textContent='Saving…';
-      sb.from('question_banks').upsert({module_key:key,title:title,questions:qs,updated_at:new Date().toISOString()},{onConflict:'module_key'})
+      var upsert=function(r){return sb.from('question_banks').upsert(r,{onConflict:'module_key'});};
+      upsert(row)
         .then(function(r){
+          /* The v4 columns may not be there yet: keep the questions rather
+             than lose the paste, and say what to run to keep the rest. */
+          if(r.error&&banksV4&&/mode|time_limit_min|column|schema cache/i.test(r.error.message||'')){
+            banksV4=false;
+            return upsert({module_key:key,title:title,questions:qs,updated_at:row.updated_at}).then(function(r2){
+              if(r2.error)throw r2.error;
+              md.close();toast('Questions saved ✓ — run supabase-practice-tests-v4.sql to keep the mode and time limit',true);renderManageTests();
+            });
+          }
           if(r.error)throw r.error;
           md.close();toast(qs.length+' question'+(qs.length===1?'':'s')+' saved ✓');renderManageTests();
         })

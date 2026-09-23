@@ -50,6 +50,16 @@
   .sw.sel{box-shadow:0 0 0 2px var(--deep)}
   .banner{background:rgba(160,80,159,.1);border:1px solid var(--lavender);color:var(--deep);border-radius:12px;padding:.6rem .9rem;font-size:.85rem;margin:.6rem 0}
   .banner a{color:var(--purple);font-weight:700}
+  /* a timed test: the clock counts down, and goes red for the last minute */
+  .timer.low{color:var(--bad)}
+  /* mock exam: one question at a time */
+  .pager{display:none;align-items:center;justify-content:space-between;gap:.7rem;margin-top:1rem}
+  .pager.show{display:flex}
+  .pager .of{font-size:.82rem;color:var(--muted);font-weight:600}
+  .dots{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.8rem}
+  .dots button{width:26px;height:26px;padding:0;border-radius:8px;border:1.5px solid var(--line);background:var(--white);color:var(--muted);font:inherit;font-size:.7rem;font-weight:700;cursor:pointer}
+  .dots button.done{border-color:var(--purple);color:var(--purple);background:var(--blush)}
+  .dots button.at{background:var(--purple);border-color:var(--purple);color:#fff}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>try{var t=localStorage.getItem('gc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -67,6 +77,12 @@
   <p class="sub" id="sub">Answer every question, then submit to see your score, the correct answers, and explanations. Timed — work at exam pace.</p>
   <div id="result"></div>
   <form id="quiz"></form>
+  <div class="pager" id="pager">
+    <button class="btn ghost" id="prev-q" type="button">← Back</button>
+    <span class="of" id="of"></span>
+    <button class="btn" id="next-q" type="button">Next →</button>
+  </div>
+  <div class="dots" id="dots"></div>
   <div class="actions">
     <button class="btn" id="submit" type="button">Submit test</button>
     <button class="btn ghost" id="review" type="button" style="display:none">See teacher explanations</button>
@@ -203,11 +219,13 @@
   var sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_ANON):null;
 
   var form=document.getElementById('quiz');
-  var titleEl=document.getElementById('title'), tagEl=document.getElementById('tag'), resEl=document.getElementById('result');
+  var titleEl=document.getElementById('title'), tagEl=document.getElementById('tag'), resEl=document.getElementById('result'), subEl=document.getElementById('sub');
+  var mode='practice';          /* 'practice' = all on one page · 'mock' = one at a time */
   var user=null,isAdmin=false;
   var bank=[];                 /* canonical questions [{id,q,opts,a,ex}] */
   var view=[];                 /* rendered questions [{id,q,o,a,ex}] with shuffled options */
   var graded=false,startTime=Date.now(),timer=null,canonical=false;
+  var paged=false,at=0,limitSec=0;   /* mock exam: one question at a time, on the clock */
   var annot={},dirty={};       /* qid -> [{d,color,width}] ; qid -> true */
   var drawMode=false,penColor='#d9434e',penWidth=3,lastQid=null;
   var WIDTHS={Thin:2,Med:3,Thick:6},widthName='Med';
@@ -215,16 +233,30 @@
 
   function normalize(raw,fid){return {id:(raw.id||fid),q:raw.q,opts:(raw.opts||raw.o||[]).slice(),a:raw.a,ex:raw.ex||''};}
 
+  /* mode / time_limit_min come with supabase-practice-tests-v4.sql; a bank
+     saved before that reads as an untimed practice test, exactly as it used
+     to behave. Asking for a column that isn't there fails the whole read, so
+     the narrower select is tried second. */
   function loadQuestions(){
     var fbTitle=(TESTS[key]||{}).title||'Test';
     var fb=function(){return TESTS[key]?TESTS[key].qs.map(function(it,i){return normalize(it,key+'-'+(i+1));}):[];};
-    if(!sb)return Promise.resolve({title:fbTitle,qs:fb()});
-    return sb.from('question_banks').select('title,questions').eq('module_key',moduleKey).maybeSingle()
+    var plain={title:fbTitle,qs:fb(),mode:'practice',limit:0};
+    if(!sb)return Promise.resolve(plain);
+    function shape(row){
+      if(!(row&&row.questions&&row.questions.length))return plain;
+      return {
+        title:row.title||fbTitle,
+        qs:row.questions.map(function(raw){return normalize(raw,raw.id);}),
+        mode:row.test_mode==='mock'?'mock':'practice',
+        limit:parseInt(row.time_limit_min,10)>0?parseInt(row.time_limit_min,10):0
+      };
+    }
+    return sb.from('question_banks').select('title,questions,test_mode,time_limit_min').eq('module_key',moduleKey).maybeSingle()
       .then(function(r){
-        if(r.data&&r.data.questions&&r.data.questions.length)
-          return {title:r.data.title||fbTitle,qs:r.data.questions.map(function(raw){return normalize(raw,raw.id);})};
-        return {title:fbTitle,qs:fb()};
-      }).catch(function(){return {title:fbTitle,qs:fb()};});
+        if(!r.error)return shape(r.data);
+        return sb.from('question_banks').select('title,questions').eq('module_key',moduleKey).maybeSingle()
+          .then(function(r2){return shape(r2.data);});
+      }).catch(function(){return plain;});
   }
 
   /* build the render list: canonical keeps book order & option order (for annotation),
@@ -251,7 +283,7 @@
       item.o.forEach(function(opt,oi){
         var lab=document.createElement('label');lab.className='opt';
         var inp=document.createElement('input');inp.type='radio';inp.name='q'+qi;inp.value=oi;
-        inp.addEventListener('change',updateProg);
+        inp.addEventListener('change',onAnswer);
         lab.appendChild(inp);lab.appendChild(document.createTextNode(opt));box.appendChild(lab);
       });
       var ex=document.createElement('div');ex.className='exp';ex.innerHTML=item.ex?('<strong>Why:</strong> '+item.ex):'';box.appendChild(ex);
@@ -301,14 +333,76 @@
   }
 
   function answeredCount(){var n=0;view.forEach(function(_,qi){if(form.querySelector('input[name="q'+qi+'"]:checked'))n++;});return n;}
-  function updateProg(){var p=document.getElementById('prog');if(p)p.textContent=canonical?'Explanation view':(answeredCount()+' / '+view.length+' answered');}
-  function startTimer(){startTime=Date.now();var el=document.getElementById('timer');timer=setInterval(function(){var s=Math.floor((Date.now()-startTime)/1000);el.textContent=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+(s%60)).slice(-2);},1000);}
+  function isAnswered(qi){return !!form.querySelector('input[name="q'+qi+'"]:checked');}
+  /* Answering also fills in that question's square in the mock's grid. */
+  function onAnswer(){updateProg();if(paged)syncPager();}
+  function updateProg(){
+    var p=document.getElementById('prog');if(!p)return;
+    p.textContent=canonical?'Explanation view'
+      :(paged?'Question '+(at+1)+' of '+view.length+' · '+answeredCount()+' answered'
+             :answeredCount()+' / '+view.length+' answered');
+  }
+
+  /* ---- mock exam paging ----
+     Every question is rendered as usual and all but one hidden, so grading,
+     shuffling and the annotation layer carry on working on the whole form. */
+  function pageTo(i){
+    at=Math.max(0,Math.min(i,view.length-1));
+    var boxes=form.querySelectorAll('.q');
+    for(var k=0;k<boxes.length;k++)boxes[k].style.display=(k===at?'':'none');
+    syncPager();updateProg();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function syncPager(){
+    var pg=document.getElementById('pager'),dots=document.getElementById('dots');
+    if(!paged){pg.classList.remove('show');dots.innerHTML='';return;}
+    pg.classList.add('show');
+    document.getElementById('prev-q').disabled=(at===0);
+    document.getElementById('prev-q').style.visibility=at===0?'hidden':'visible';
+    var last=(at===view.length-1);
+    document.getElementById('next-q').style.visibility=last?'hidden':'visible';
+    document.getElementById('of').textContent=(at+1)+' / '+view.length+(last?' · last one':'');
+    /* Jump straight to any question — answered ones are marked, like the
+       real exam's question grid. */
+    dots.innerHTML='';
+    view.forEach(function(_,qi){
+      var b=document.createElement('button');b.type='button';b.textContent=qi+1;
+      b.className=(qi===at?'at':(isAnswered(qi)?'done':''));
+      b.addEventListener('click',function(){pageTo(qi);});
+      dots.appendChild(b);
+    });
+  }
+  function unpage(){ /* after submitting, the whole paper is there to review */
+    paged=false;
+    var boxes=form.querySelectorAll('.q');
+    for(var k=0;k<boxes.length;k++)boxes[k].style.display='';
+    syncPager();
+  }
+
+  function clock(s){return ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+(s%60)).slice(-2);}
+  /* Untimed tests count up, as they always have. A test with a limit counts
+     down and hands itself in at zero — the point of sitting one on the clock. */
+  function startTimer(){
+    startTime=Date.now();
+    var el=document.getElementById('timer');
+    function tick(){
+      var s=Math.floor((Date.now()-startTime)/1000);
+      if(!limitSec){el.textContent=clock(s);return;}
+      var left=Math.max(0,limitSec-s);
+      el.textContent=clock(left)+' left';
+      el.classList.toggle('low',left<=60);
+      if(left<=0){clearInterval(timer);timer=null;gradeAndSave(true);}
+    }
+    timer=setInterval(tick,500);tick();
+  }
   function revealAnswers(){view.forEach(function(item,qi){var box=document.getElementById('q'+qi);var labels=box.querySelectorAll('label.opt');labels.forEach(function(l){l.querySelector('input').disabled=true;});if(labels[item.a])labels[item.a].classList.add('correct');box.querySelector('.exp').classList.add('show');});}
 
-  function gradeAndSave(){
+  function gradeAndSave(force){
     if(graded)return;
-    if(answeredCount()<view.length && !confirm((view.length-answeredCount())+' question(s) unanswered. Submit anyway?'))return;
-    graded=true;if(timer)clearInterval(timer);
+    /* force = the clock ran out; there is nothing to ask about. */
+    if(!force&&answeredCount()<view.length&&!confirm((view.length-answeredCount())+' question(s) unanswered. Submit anyway?'))return;
+    graded=true;if(timer){clearInterval(timer);timer=null;}
+    if(paged)unpage();
     var correct=0,answers=[];
     view.forEach(function(item,qi){
       var box=document.getElementById('q'+qi);
@@ -341,19 +435,32 @@
     window.scrollTo({top:0,behavior:'smooth'});
   }
 
-  document.getElementById('submit').addEventListener('click',gradeAndSave);
+  /* Not gradeAndSave directly: the click event would arrive as `force` and
+     skip the "questions unanswered" check. */
+  document.getElementById('submit').addEventListener('click',function(){gradeAndSave(false);});
   document.getElementById('retry').addEventListener('click',function(){location.reload();});
   document.getElementById('review').addEventListener('click',showTeacherExplain);
+  document.getElementById('prev-q').addEventListener('click',function(){pageTo(at-1);});
+  document.getElementById('next-q').addEventListener('click',function(){pageTo(at+1);});
 
   /* ---- boot ---- */
   (sb?sb.auth.getSession().then(function(s){user=s&&s.data&&s.data.session?s.data.session.user:null;
       if(!user)return;return sb.from('profiles').select('is_admin').eq('id',user.id).maybeSingle().then(function(p){isAdmin=!!(p.data&&p.data.is_admin);});
     }):Promise.resolve())
   .then(loadQuestions)
-  .then(function(res){titleEl.textContent=res.title;bank=res.qs;return loadAnnotations();})
+  .then(function(res){titleEl.textContent=res.title;bank=res.qs;mode=res.mode;limitSec=res.limit*60;return loadAnnotations();})
   .then(function(){
     var explainMode=explainReq&&isAdmin;
-    tagEl.textContent=(explainMode?'Explain mode · ':'Revision · ')+bank.length+' questions';
+    /* Explain mode is the teacher reading the whole paper — never paged, never
+       on the clock, whatever the test is set to. */
+    if(explainMode){limitSec=0;}
+    var mins=Math.round(limitSec/60);
+    tagEl.textContent=(explainMode?'Explain mode':(mode==='mock'?'Mock exam':'Practice'))+' · '+bank.length+' questions'+(limitSec?' · '+mins+' min':'');
+    subEl.textContent=explainMode?'Every question with its answer and explanation.'
+      :(mode==='mock'?'One question at a time, like the real exam. Move with Back and Next, or jump with the numbers.'
+                     :'Every question is on this page — answer them in any order, then submit.')
+       +(limitSec?' You have '+mins+' minute'+(mins===1?'':'s')+'; it hands itself in when the time is up.'
+                 :' Untimed — the clock just shows how long you have taken.');
     buildView(explainMode);
     render();
     if(explainMode){
@@ -361,6 +468,7 @@
       revealAnswers();setupBar();
       var b=document.createElement('div');b.className='banner';b.textContent='Explain mode — turn on Draw, mark up any question to explain the answer, then Save. Students see these when they review after submitting.';resEl.appendChild(b);
     }else{
+      if(mode==='mock'){paged=true;pageTo(0);}
       startTimer();
       if(isAdmin){var b=document.createElement('div');b.className='banner';b.innerHTML='Admin · <a href="?t='+encodeURIComponent(key)+'&explain=1">Open Explain mode</a> to annotate these questions for students.';resEl.appendChild(b);}
     }

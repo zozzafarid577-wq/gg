@@ -74,6 +74,9 @@
       if (trail && trail.index > 0) { work = work.slice(0, trail.index).replace(/\s+$/, ''); marked = true; }
       if (/^[*✓]\s*[A-Ha-h]\s*[).:\-]/.test(work)) { work = work.replace(/^[*✓]\s*/, ''); marked = true; }
 
+      /* Papers copied out of a PDF often bracket the letter: "(A) Nucleus"
+         or "[A] Nucleus". Same option, so read it as "A) Nucleus". */
+      work = work.replace(/^[(\[]\s*([A-Ha-h])\s*[)\]]/, '$1)');
       var letter = work.match(LETTER_RE);
       var bullet = letter ? null : work.match(BULLET_RE);
       var body   = letter ? letter[2].trim() : (bullet ? bullet[1].trim() : null);
