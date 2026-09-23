@@ -47,23 +47,153 @@
 
   /* ---- text -> questions ------------------------------------------------ */
 
-  /* Every blank-line-separated block is one question. A block that cannot be
-     read is reported rather than dropped: a test quietly two questions short
-     is worse than being told which paragraph to fix. */
+  /* Every blank-line-separated block is one question — except a matching group
+     ("Match the options below:" and a shared list), which becomes one question
+     per statement, all sharing that list. That is how the hand-written banks
+     already do it: one option array reused by a run of questions.
+
+     A block that cannot be read is reported rather than dropped: a test quietly
+     two questions short is worse than being told which paragraph to fix. */
   function parse(text) {
     var blocks = String(text == null ? '' : text).replace(/\r\n/g, '\n').split(/\n\s*\n/);
-    var questions = [], problems = [];
+    var questions = [], problems = [], pool = null, poolBlock = null, poolUsed = false, awaitPool = false;
+    function flushPool() {
+      /* A list nothing below it ever answered is not a list — say so rather
+         than swallowing the block. */
+      if (poolBlock && !poolUsed) {
+        problems.push({ block: poolBlock, why: 'these look like shared options, but no question under them answers by letter — write “= B” after each statement, or “Answer: B” under it', at: questions.length + 1 });
+      }
+      poolBlock = null; poolUsed = false; pool = null;
+    }
     blocks.forEach(function (raw) {
       var block = raw.trim();
       if (!block) return;
-      var res = parseBlock(block);
-      if (res.q) questions.push(res.q);
+
+      /* "1. Match the options below:" all by itself, with the list a blank line
+         under it — and then the list, also alone. Neither is a question, so
+         neither is an error; together they are the group's options. */
+      if (/^(?:\d+\s*[).:\-]\s*)?[^\n]*$/.test(block) && block.indexOf('\n') < 0 && MATCH_RE.test(block)) {
+        flushPool(); awaitPool = true; return;
+      }
+      if (awaitPool) {
+        var bare = blockAsPool(block);
+        if (bare) { awaitPool = false; pool = bare; poolBlock = block; poolUsed = false; return; }
+        awaitPool = false;
+      }
+
+      var grp = parseGroupBlock(block);
+      if (grp) {
+        /* A list with its statements in the same block; or, when the paper puts
+           a blank line after the list, a list on its own — held for the blocks
+           that follow, which answer by letter alone. */
+        if (grp.questions) { flushPool(); grp.questions.forEach(function (q) { questions.push(q); }); pool = grp.pool; poolUsed = true; return; }
+        if (grp.why) { flushPool(); problems.push({ block: block, why: grp.why, at: questions.length + 1 }); return; }
+        flushPool();
+        pool = grp.pool; poolBlock = block; poolUsed = false;
+        return;
+      }
+      var res = parseBlock(block, pool);
+      if (res.q) { questions.push(res.q); if (res.usedPool) poolUsed = true; }
       else problems.push({ block: block, why: res.why, at: questions.length + 1 });
     });
+    flushPool();
     return { questions: questions, problems: problems };
   }
 
-  function parseBlock(block) {
+  /* ---- matching groups --------------------------------------------------- */
+
+  /* "Match the options below:" and the like. A stem ending in a colon is NOT
+     enough — most questions end that way ("A bird's wing and an insect's wing
+     are:"), and reading their options as a shared list would eat the question. */
+  var MATCH_RE = /\bmatch(?:es|ing)?\b/i;
+  /* "… = B", "… → B", "… (B)" — a statement naming its option. */
+  var STMT_EQ_RE    = /^(.+?)\s*(?:=|→|->)\s*([A-Za-z])\s*$/;
+  var STMT_PAREN_RE = /^(.+?)\s*\(\s*([A-Za-z])\s*\)\s*$/;
+  var STAR_RE       = /[ \t][*✓]+[ \t]*$|^[*✓]\s*[A-Ha-h]\s*[).:\-]/;
+
+  /* A run of statements over one shared list of options. The list may be
+     lettered ("A) Population") or bare ("Population"); a statement says which
+     option is right with "= B", "(B)" or an "Answer: B" line under it.
+
+     Read as a group only on an unmistakable signal — the lead-in says "match",
+     or two or more statements name their option inline — and never when an
+     option is starred, which makes it an ordinary question. Everything else
+     falls through to parseBlock, which is what the other ~45 blocks of a paper
+     are. */
+  function parseGroupBlock(block) {
+    var lines = block.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+    if (lines.length < 3) return null;
+    var isMatch = MATCH_RE.test(lines[0]);
+    for (var s = 0; s < lines.length; s++) if (STAR_RE.test(lines[s])) return null;
+
+    var pool = [], stmts = [], poolDone = false, inlineSeen = false, bad = false;
+    for (var i = 1; i < lines.length && !bad; i++) {
+      var line = lines[i];
+      var ans = line.match(ANS_RE);
+      if (ans) {
+        /* An "Answer:" line answers the line above it. Before any statement,
+           that line was taken for an option — it was a statement all along. */
+        var letter = ans[1].trim().match(/^([A-Za-z])\b/);
+        if (!letter) { bad = true; break; }
+        if (stmts.length && !stmts[stmts.length - 1].letter) stmts[stmts.length - 1].letter = letter[1];
+        else if (!stmts.length && pool.length && isMatch) stmts.push({ text: stripOptLetter(pool.pop()), letter: letter[1] });
+        else { bad = true; break; }
+        poolDone = true;
+        continue;
+      }
+      var m = line.match(STMT_EQ_RE) || line.match(STMT_PAREN_RE);
+      if (m) { stmts.push({ text: m[1].replace(NUM_RE, '').trim(), letter: m[2] }); poolDone = true; inlineSeen = true; continue; }
+      if (poolDone) { stmts.push({ text: line.replace(NUM_RE, '').trim(), letter: null }); continue; }
+      pool.push(line);
+    }
+    if (bad || pool.length < 2) return null;
+    if (!isMatch && !(inlineSeen && stmts.length >= 2)) return null;
+    /* Answer lines alone, with nothing said inline, need more than one
+       statement to be a group rather than a mis-read ordinary question. */
+    if (!inlineSeen && stmts.length === 1) return null;
+
+    var opts = pool.map(stripOptLetter);
+    /* Held for the blocks below it: a list with nothing to answer yet. */
+    if (!stmts.length) return { pool: opts };
+
+    var out = [], why = '';
+    stmts.forEach(function (s) {
+      if (why) return;
+      if (!s.text) { why = 'a statement with no text — every line under the options should be a statement'; return; }
+      if (!s.letter) { why = 'the statement “' + s.text.slice(0, 40) + '” has no answer — write “= B” after it, or “Answer: B” under it'; return; }
+      var a = s.letter.toUpperCase().charCodeAt(0) - 65;
+      if (a < 0 || a >= opts.length) {
+        why = 'the statement “' + s.text.slice(0, 40) + '” answers ' + s.letter.toUpperCase() +
+              ', but there ' + (opts.length === 1 ? 'is only 1 option' : 'are only ' + opts.length + ' options') + ' to choose from';
+        return;
+      }
+      out.push({ q: s.text, opts: opts.slice(), a: a, ex: '' });
+    });
+    if (why) return { why: why, pool: opts };
+    return { questions: out, pool: opts };
+  }
+
+  /* A block that is nothing but a list of options — what follows a lead-in of
+     its own. Any answer, marker or star means it is a question, not a list. */
+  function blockAsPool(block) {
+    var lines = block.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+    if (lines.length < 2) return null;
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i];
+      if (ANS_RE.test(l) || EXPL_RE.test(l) || STAR_RE.test(l)) return null;
+      if (STMT_EQ_RE.test(l) || STMT_PAREN_RE.test(l)) return null;
+    }
+    return lines.map(stripOptLetter);
+  }
+
+  /* "A) Population" and "- Population" in a pool are just "Population". */
+  function stripOptLetter(line) {
+    var s = String(line == null ? '' : line).trim().replace(/^[(\[]\s*([A-Ha-h])\s*[)\]]/, '$1)');
+    var m = s.match(LETTER_RE) || s.match(BULLET_RE);
+    return (m ? (m[2] != null ? m[2] : m[1]) : s).trim();
+  }
+
+  function parseBlock(block, pool) {
     var lines = block.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
     var qLines = [], opts = [], answerRaw = null, ex = '', starIndex = -1;
 
@@ -103,6 +233,14 @@
     if (opts.length < 2) {
       if (answerRaw && /^(true|false)$/i.test(answerRaw)) {
         return { q: { q: q, opts: ['True', 'False'], a: /^t/i.test(answerRaw) ? 0 : 1, ex: ex } };
+      }
+      /* A question under a "Match the options below:" list, with the list a
+         blank line above it: it answers by letter alone, so borrow that list. */
+      var poolLetter = answerRaw && pool && pool.length > 1 && answerRaw.match(/^([A-Ha-h])\b/);
+      if (poolLetter) {
+        var pa = poolLetter[1].toUpperCase().charCodeAt(0) - 65;
+        if (pa >= 0 && pa < pool.length) return { q: { q: q, opts: pool.slice(), a: pa, ex: ex }, usedPool: true };
+        return { why: 'it answers ' + poolLetter[1].toUpperCase() + ', but the options above it only go up to ' + LETTERS[pool.length - 1] };
       }
       return { why: answerRaw
         ? 'only a typed answer — give it options (A, B, C…) or make it True/False'

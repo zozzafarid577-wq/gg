@@ -168,6 +168,148 @@ test('withIds gives two questions with the same text different ids', () => {
   assert.equal(new Set(out.map(q => q.id)).size, 2);
 });
 
+/* "Match the options below:" — one shared list, several statements. The papers
+   these banks come from are full of them, and the hand-written banks already
+   express them as a run of questions sharing one option array (O.ecoTerms). */
+
+test('expands a matching group into one question per statement, sharing the list', () => {
+  const { questions, problems } = Q.parse(
+    '1. Match the options below:\n' +
+    'A) Population\n' +
+    'B) Community\n' +
+    'C) Ecosystem\n' +
+    '1. All the organisms of one species in one area = A\n' +
+    '2. All the organisms living in one area = B');
+  assert.deepEqual(problems, []);
+  assert.equal(questions.length, 2);
+  assert.equal(questions[0].q, 'All the organisms of one species in one area');
+  assert.deepEqual(questions[0].opts, ['Population', 'Community', 'Ecosystem']);
+  assert.equal(questions[0].a, 0);
+  assert.equal(questions[1].a, 1);
+  // Both questions carry the whole list, so each can be sat on its own.
+  assert.deepEqual(questions[1].opts, questions[0].opts);
+});
+
+test('reads a matching list written without letters', () => {
+  const { questions, problems } = Q.parse(
+    'Match the options below:\n' +
+    'Producer\n' +
+    'Herbivore\n' +
+    'Decomposer\n' +
+    'Converts solar energy to chemical bonds = A\n' +
+    'Fungi are an example (C)');
+  assert.deepEqual(problems, []);
+  assert.deepEqual(questions.map(q => q.a), [0, 2]);
+  assert.deepEqual(questions[0].opts, ['Producer', 'Herbivore', 'Decomposer']);
+});
+
+test('reads statements answered on an "Answer:" line under them', () => {
+  const { questions, problems } = Q.parse(
+    '37. Match the options below:\n' +
+    'A) Mutualism\n' +
+    'B) Parasitism\n' +
+    'Both organisms benefit\n' +
+    'Answer: A\n' +
+    'One benefits, the other is harmed\n' +
+    'Answer: B');
+  assert.deepEqual(problems, []);
+  assert.deepEqual(questions.map(q => [q.q, q.a]), [
+    ['Both organisms benefit', 0],
+    ['One benefits, the other is harmed', 1],
+  ]);
+});
+
+test('carries a shared list down to the blocks under it', () => {
+  // The same group with a blank line after the list, which splits it into
+  // separate blocks: the questions answer by letter with no options of their own.
+  const { questions, problems } = Q.parse(
+    'Match the options below:\n' +
+    'A) Tundra\n' +
+    'B) Taiga\n' +
+    'C) Marine\n\n' +
+    '1. Called the permafrost\nAnswer: A\n\n' +
+    '2. The largest biome\nAnswer: C');
+  assert.deepEqual(problems, []);
+  assert.deepEqual(questions.map(q => q.a), [0, 2]);
+  assert.deepEqual(questions[1].opts, ['Tundra', 'Taiga', 'Marine']);
+  assert.equal(questions[1].q, 'The largest biome');
+});
+
+test('reads a lead-in, its list, and its questions as three separate blocks', () => {
+  // "Match the options below:" alone, the list alone, then the questions —
+  // what you get when the paper has a blank line after each part.
+  const { questions, problems } = Q.parse(
+    '1. Match the options below:\n\n' +
+    'A) Nitrogen-fixing bacteria\n' +
+    'B) Denitrifying bacteria\n' +
+    'C) Nitrifying bacteria\n\n' +
+    'These live in the roots of legumes\nAnswer: A\n\n' +
+    'Convert the ammonium ion into nitrates\nAnswer: C');
+  assert.deepEqual(problems, []);
+  assert.equal(questions.length, 2);
+  assert.deepEqual(questions.map(q => q.a), [0, 2]);
+  assert.deepEqual(questions[0].opts,
+    ['Nitrogen-fixing bacteria', 'Denitrifying bacteria', 'Nitrifying bacteria']);
+});
+
+test('a lead-in followed by a real question does not eat the question', () => {
+  const { questions, problems } = Q.parse(
+    'Match the options below:\n\n' +
+    'Which organelle makes ATP?\nA) Nucleus\nB) Mitochondrion *');
+  assert.equal(questions.length, 1);
+  assert.deepEqual(questions[0].opts, ['Nucleus', 'Mitochondrion']);
+  assert.equal(questions[0].a, 1);
+  assert.deepEqual(problems, []);
+});
+
+test('a normal starred MCQ after a group keeps its own options', () => {
+  const { questions, problems } = Q.parse(
+    'Match the options below:\nA) One\nB) Two\nFirst = A\n\n' +
+    'Which organelle?\nA) Nucleus\nB) Ribosome *');
+  assert.deepEqual(problems, []);
+  assert.deepEqual(questions[1].opts, ['Nucleus', 'Ribosome']);
+  assert.equal(questions[1].a, 1);
+});
+
+test('a statement answering past the end of the list is reported', () => {
+  const { questions, problems } = Q.parse(
+    'Match the options below:\nA) One\nB) Two\nFirst = A\nSecond = E');
+  assert.equal(questions.length, 0);
+  assert.equal(problems.length, 1);
+  assert.match(problems[0].why, /only 2 options/);
+});
+
+test('a statement with no answer is reported, naming it', () => {
+  const { problems } = Q.parse(
+    'Match the options below:\nA) One\nB) Two\nFirst = A\nSecond with no answer');
+  assert.equal(problems.length, 1);
+  assert.match(problems[0].why, /Second with no answer/);
+});
+
+test('a shared list nothing answers is reported, not swallowed', () => {
+  const { questions, problems } = Q.parse(
+    'Match the options below:\nA) One\nB) Two\n\nSomething else?\nA) a *\nB) b');
+  assert.equal(questions.length, 1);          // the normal MCQ still parses
+  assert.equal(problems.length, 1);
+  assert.match(problems[0].why, /shared options/);
+});
+
+test('an ordinary question is not mistaken for a matching group', () => {
+  // Starts with a word LEADIN_RE looks for, and ends with a colon.
+  const { questions, problems } = Q.parse(
+    'Choose the structure that does the following:\nA) Nucleus\nB) Ribosome *\nC) Golgi');
+  assert.deepEqual(problems, []);
+  assert.equal(questions.length, 1);
+  assert.equal(questions[0].a, 1);
+});
+
+test('a group and its questions round trip as ordinary questions', () => {
+  const first = Q.parse('Match the options below:\nA) One\nB) Two\nFirst = A\nSecond = B').questions;
+  const again = Q.parse(Q.toText(first)).questions;
+  assert.deepEqual(again.map(q => ({ q: q.q, opts: q.opts, a: q.a })),
+                   first.map(q => ({ q: q.q, opts: q.opts, a: q.a })));
+});
+
 test('slug makes a key a URL can carry', () => {
   assert.equal(Q.slug('Chapter 1 · Evolution — Practice!'), 'chapter-1-evolution-practice');
 });

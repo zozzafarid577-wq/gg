@@ -65,6 +65,25 @@ Answer: True
 - The right option is marked with `*` (or named on an `Answer: B` line); options
   can be `A)` … or `-` …. A statement with only `Answer: True` becomes a
   True/False question. `Explanation:` is optional and shown after marking.
+**Matching questions** — one list, several statements — are written as they are
+on the paper. Each statement says which option it takes with `= B` after it, or
+`Answer: B` under it:
+
+```
+Match the options below:
+A) Population
+B) Community
+C) Ecosystem
+All the organisms of one species in one area = A
+All the organisms living in one area = B
+```
+
+Each statement becomes its own question carrying the whole list, which is how
+the hand-written banks already did it (one option array shared by a run of
+questions) and means the test page marks them with no changes. The list may be
+lettered or plain, and the lead-in, the list and the statements may each sit in
+their own block with blank lines between — all three layouts read the same.
+
 - Anything that can't be read is **listed as you type and blocks saving**, so a
   test is never quietly saved two questions short. A typed (non-multiple-choice)
   answer is refused: the test page marks a chosen option, so there is nothing to

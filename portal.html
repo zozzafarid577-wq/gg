@@ -2201,6 +2201,7 @@
     }).catch(function(e){list.innerHTML='';list.appendChild(el('p','hint',esc(missingTableHint(e))));});
   }
   var QFORMAT='What is the powerhouse of the cell?\nA) Nucleus\nB) Mitochondrion *\nC) Ribosome\nExplanation: It makes the cell’s ATP.\n\nPlants make their own food.\nAnswer: True';
+  var QFORMAT_MATCH='Match the options below:\nA) Population\nB) Community\nC) Ecosystem\nAll the organisms of one species in one area = A\nAll the organisms living in one area = B';
   function openTestModal(bank){
     var isEdit=!!bank,body=el('div');
     body.appendChild(frow(
@@ -2227,7 +2228,9 @@
     var fmt=el('details');fmt.style.marginTop='.5rem';
     fmt.innerHTML='<summary class="hint" style="cursor:pointer">How to write them</summary>'+
       '<p class="hint" style="margin-top:.4rem">Blank line between questions. Mark the right option with <b>*</b>, or add a line <b>Answer: B</b>. Options can be <b>A)</b> … or <b>-</b> …. A statement with just <b>Answer: True</b> becomes a True/False question. <b>Explanation:</b> is optional and shown after marking.</p>'+
-      '<pre class="hint" style="white-space:pre-wrap;margin-top:.4rem;font-family:ui-monospace,monospace">'+esc(QFORMAT)+'</pre>';
+      '<pre class="hint" style="white-space:pre-wrap;margin-top:.4rem;font-family:ui-monospace,monospace">'+esc(QFORMAT)+'</pre>'+
+      '<p class="hint" style="margin-top:.6rem"><b>Matching questions</b> — one list, several statements. Say which option each statement takes with <b>= B</b> after it, or <b>Answer: B</b> under it; each statement becomes its own question carrying the whole list, so students can be marked on it. The list may be lettered or plain, and may sit a blank line above the statements.</p>'+
+      '<pre class="hint" style="white-space:pre-wrap;margin-top:.4rem;font-family:ui-monospace,monospace">'+esc(QFORMAT_MATCH)+'</pre>';
     body.appendChild(fmt);
 
     var parsed=[],problems=[],t=0;
@@ -2237,7 +2240,12 @@
       if(problems.length){
         stat.style.color='var(--err)';
         stat.innerHTML=problems.length+' block'+(problems.length===1?'':'s')+' could not be read ('+parsed.length+' fine so far):<br>'+
-          problems.slice(0,4).map(function(p){return '• “'+esc(p.block.split('\n')[0].slice(0,60))+'” — '+esc(p.why);}).join('<br>')+
+          problems.slice(0,4).map(function(p){
+            /* Two lines, not one: the first line of a block is rarely enough
+               to see what is wrong with it. */
+            var head=p.block.split('\n').slice(0,2).map(function(l){return l.trim();}).join(' ⏎ ');
+            return '• “'+esc(head.slice(0,90))+(head.length>90?'…':'')+'” — '+esc(p.why);
+          }).join('<br>')+
           (problems.length>4?'<br>…and '+(problems.length-4)+' more':'');
         return;
       }
