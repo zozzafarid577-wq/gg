@@ -42,6 +42,42 @@ The files under `api/` and the magic-link `login.html` are **legacy** and no
 longer used by the portal; they can be removed once you confirm no other page
 depends on them.
 
+## Practice tests (bulk questions)
+
+**Manage → Practice tests** (admin) creates and edits the multiple-choice tests
+students sit at `/textbook/revision.html?t=<key>`. One test = one row of
+`question_banks`; they used to be written by hand in SQL
+(`supabase-seed-questions.sql`), which is what this screen replaces.
+
+Questions are written as **plain text**, one blank line between them:
+
+```
+1. What is the powerhouse of the cell?
+A) Nucleus
+B) Mitochondrion *
+C) Ribosome
+Explanation: It makes the cell's ATP.
+
+Plants make their own food.
+Answer: True
+```
+
+- The right option is marked with `*` (or named on an `Answer: B` line); options
+  can be `A)` … or `-` …. A statement with only `Answer: True` becomes a
+  True/False question. `Explanation:` is optional and shown after marking.
+- Anything that can't be read is **listed as you type and blocks saving**, so a
+  test is never quietly saved two questions short. A typed (non-multiple-choice)
+  answer is refused: the test page marks a chosen option, so there is nothing to
+  mark.
+- **Editing shows the test back as the same text** — fix twenty questions in one
+  paste. Question ids follow the question text, so teacher annotations
+  (`annotations.question_id`) stay attached even when the paper is reordered.
+- To put a test in a course: add a **Practice test** lesson (Quick add) and pick
+  it from the dropdown, or copy the student link from the Practice tests screen.
+
+The conversion both ways lives in **`gc-questions.js`** (dependency-free,
+browser + Node). Its tests: `node --test "tests/*.test.mjs"`.
+
 ## Gamification
 
 The student course view is gamified to make working through modules more

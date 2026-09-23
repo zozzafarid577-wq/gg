@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,600;1,400&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/gc-experience.css" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/gc-questions.js"></script>
   <style>
     :root{--purple:#a0509f;--lavender:#dab5d5;--blush:#f3e7f3;--deep:#3b1a3a;--mid:#6b3569;--text:#2e1a2e;--muted:#8a6a88;--white:#fdfafd;--line:rgba(218,181,213,.4);--ok:#3f9d6b;--err:#c0506a;--r:13px;}
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -581,9 +582,9 @@
     <div class="cbar">
       <button class="btn ghost sm" id="manage-back">&larr; Portal</button>
       <span class="cbar-title">Manage</span>
-      <div class="tabs"><button class="tab on" data-tab="courses">Courses</button><button class="tab" data-tab="students">Students</button><button class="tab" data-tab="results">Student progress</button></div>
+      <div class="tabs"><button class="tab on" data-tab="courses">Courses</button><button class="tab" data-tab="tests">Practice tests</button><button class="tab" data-tab="students">Students</button><button class="tab" data-tab="results">Student progress</button></div>
     </div>
-    <div class="wrap"><div id="tab-courses"></div><div id="tab-students" style="display:none"></div><div id="tab-results" style="display:none"></div></div>
+    <div class="wrap"><div id="tab-courses"></div><div id="tab-tests" style="display:none"></div><div id="tab-students" style="display:none"></div><div id="tab-results" style="display:none"></div></div>
   </div>
 </div>
 
@@ -1907,6 +1908,9 @@
     test:function(){return {id:id(),type:'pdf',title:'Test Your Knowledge',description:'Solve it right here on the page, then submit your work.',url:'',text:'',assignment:true};},
     video:function(m){return {id:id(),type:'video',title:videoName(m),description:'Lesson explanation',url:'',text:''};},
     interactive:function(){return {id:id(),type:'interactive',title:'Interactive lesson',description:'',url:'',text:''};},
+    /* A practice test is an interactive lesson pointed at a question bank —
+       pick which one in the lesson's Content panel. */
+    quiz:function(){return {id:id(),type:'interactive',title:'Practice test',description:'Answer the questions and get your score right away.',url:'',text:''};},
     link:function(){return {id:id(),type:'link',title:'Extra resource',description:'',url:'',text:''};}
   };
   function standardModule(title){var m={id:id(),title:title||'New module',lessons:[]};m.lessons=[TEMPLATES.video(m),TEMPLATES.notes(),TEMPLATES.test()];return m;}
@@ -2032,7 +2036,7 @@
       p.appendChild(lc);
       var t2=icard('Quick add');var g2=el('div','tmpl');
       var nv=m.lessons.filter(function(l){return l.type==='video';}).length;
-      [['video','video',nv?'Add another video':'Video','Lesson explanation — Google Drive, YouTube…'],['notes','text','Notes','PDF or written notes'],['test','test','Test Your Knowledge','Students solve & submit'],['interactive','interactive','Interactive','Simulation page'],['link','link','Link','Any web resource']].forEach(function(x){var b=el('button',null,'<b>'+ICON[x[1]]+x[2]+'</b><span>'+x[3]+'</span>');b.addEventListener('click',function(){var at;if(x[0]==='video')at=addVideo(m);else{m.lessons.push(TEMPLATES[x[0]]());at=m.lessons.length-1;}markDirty();select({k:'les',ci:s.ci,mi:s.mi,li:at});});g2.appendChild(b);});
+      [['video','video',nv?'Add another video':'Video','Lesson explanation — Google Drive, YouTube…'],['notes','text','Notes','PDF or written notes'],['test','test','Test Your Knowledge','Students solve & submit'],['quiz','test','Practice test','Multiple choice, marked instantly'],['interactive','interactive','Interactive','Simulation page'],['link','link','Link','Any web resource']].forEach(function(x){var b=el('button',null,'<b>'+ICON[x[1]]+x[2]+'</b><span>'+x[3]+'</span>');b.addEventListener('click',function(){var at;if(x[0]==='video')at=addVideo(m);else{m.lessons.push(TEMPLATES[x[0]]());at=m.lessons.length-1;}markDirty();select({k:'les',ci:s.ci,mi:s.mi,li:at});});g2.appendChild(b);});
       var tb=el('button','btn ghost sm','Put in order: videos → notes → test');tb.style.marginTop='.7rem';tb.addEventListener('click',function(){tidyModule(m);markDirty();renderEditor();toast('Module re-ordered');});t2.appendChild(g2);t2.appendChild(tb);p.appendChild(t2);return;
     }
     /* lesson */
@@ -2064,6 +2068,9 @@
       var sb2=el('div');sb2.style.marginTop='.4rem';sb2.appendChild(sw);cc.appendChild(sb2);
       cc.appendChild(el('p','hint','Writing on the page works for PDFs uploaded here (or stored on this site). For Google Drive links, students download the test and upload their work.'));
     } else if(l.type==='interactive'){
+      /* Practice tests live in Manage → Practice tests; picking one here fills
+         in its link, so a test made there is two clicks from being a lesson. */
+      cc.appendChild(practiceTestPicker(l,function(){renderEditor();}));
       cc.appendChild(field('Interactive page URL (e.g. /textbook/evolution.html)',urlInput('/textbook/evolution.html')));
     } else if(l.type==='link'){
       cc.appendChild(field('Resource URL',urlInput('https://…')));
@@ -2097,6 +2104,26 @@
   function inputFor(o,k,ph){var i=el('input');i.value=o[k]||'';if(ph)i.placeholder=ph;i.addEventListener('input',function(){o[k]=i.value;markDirty();});return i;}
   function textareaFor(o,k){var t=el('textarea');t.value=o[k]||'';t.addEventListener('input',function(){o[k]=t.value;markDirty();});return t;}
   function iconBtn(lab,title,fn,extra){var b=el('button','icon-btn'+(extra?' '+extra:''),lab);b.type='button';b.title=title;b.addEventListener('click',fn);return b;}
+  /* Dropdown of the practice tests that exist, for an interactive lesson.
+     The list is fetched once per visit, and is quiet about failing: it is a
+     shortcut for the URL field below it, not the only way to set one. */
+  function practiceTestPicker(l,onPick){
+    var sel=el('select','inp');
+    function fill(){
+      var here=String(l.url||'');
+      sel.innerHTML='<option value="">— pick a practice test —</option>'+(state.banks||[]).map(function(b){
+        var link=bankLink(b.module_key);
+        return '<option value="'+esc(link)+'"'+(here===link?' selected':'')+'>'+esc((b.title||b.module_key)+' · '+bankCount(b)+' questions')+'</option>';
+      }).join('');
+    }
+    fill();
+    if(!state.banks)loadBanks().then(fill,function(){});
+    sel.addEventListener('change',function(){if(!sel.value)return;l.url=sel.value;markDirty();onPick();});
+    var w=el('div');
+    w.appendChild(field('Practice test (from Manage → Practice tests)',sel));
+    w.appendChild(el('p','hint','Make one in Manage → Practice tests, then pick it here. Or paste any page’s URL below.'));
+    return w;
+  }
   function move(a,i,d){var j=i+d;if(j<0||j>=a.length)return;var t=a[i];a[i]=a[j];a[j]=t;markDirty();}
 
   /* ---------- MANAGE (admin) ---------- */
@@ -2104,9 +2131,121 @@
     only('manage'); railSet('r-manage');
     [].forEach.call(document.querySelectorAll('.tab'),function(t){t.classList.toggle('on',t.getAttribute('data-tab')===tab);});
     $('#tab-courses').style.display=tab==='courses'?'block':'none';
+    $('#tab-tests').style.display=tab==='tests'?'block':'none';
     $('#tab-students').style.display=tab==='students'?'block':'none';
     $('#tab-results').style.display=tab==='results'?'block':'none';
-    if(tab==='courses')renderManageCourses(); else if(tab==='students')renderManageStudents(); else renderManageResults();
+    if(tab==='courses')renderManageCourses(); else if(tab==='tests')renderManageTests(); else if(tab==='students')renderManageStudents(); else renderManageResults();
+  }
+
+  /* ---------- PRACTICE TESTS (admin) ----------
+     A practice test is one row of question_banks: a key, a title, and the
+     questions as JSON. Students sit it at /textbook/revision.html?t=<key>.
+     Banks used to be written by hand in SQL, so this screen is the whole
+     point of gc-questions.js: paste the paper as text, read it back as text. */
+  function bankLink(key){return '/textbook/revision.html?t='+encodeURIComponent(key);}
+  function bankCount(b){return ((b&&b.questions)||[]).length;}
+  function loadBanks(){
+    return sb.from('question_banks').select('module_key,title,questions,updated_at').order('module_key')
+      .then(function(r){if(r.error)throw r.error;state.banks=r.data||[];return state.banks;});
+  }
+  function bankByKey(k){return (state.banks||[]).filter(function(b){return b.module_key===k;})[0];}
+  function missingTableHint(e){
+    var m=(e&&e.message)||String(e||'');
+    return /does not exist|relation|schema cache/i.test(m)
+      ? 'Run supabase-portal-v2.sql in Supabase → SQL Editor first — it creates the question_banks table this screen saves to.'
+      : m;
+  }
+  function renderManageTests(){
+    var w=$('#tab-tests');w.innerHTML='';
+    var head=el('div','mgr-head');
+    head.innerHTML='<div><h2>Practice tests</h2><p>Paste a whole paper as text — question, options, and a <b>*</b> on the right one — and students can sit it straight away, marked instantly. Editing a test shows it back as the same text, so fixing twenty questions is one paste.</p></div>';
+    var nb=el('button','btn','+ New practice test');nb.addEventListener('click',function(){openTestModal(null);});
+    head.appendChild(nb);w.appendChild(head);
+    var list=el('div');list.innerHTML='<p class="hint">Loading practice tests…</p>';w.appendChild(list);
+    loadBanks().then(function(banks){
+      list.innerHTML='';
+      if(!banks.length){list.appendChild(el('p','hint','No practice tests yet — click “+ New practice test” and paste your questions.'));return;}
+      banks.forEach(function(b){
+        var n=bankCount(b),card=el('div','acard');
+        card.innerHTML='<div class="acard-main"><strong>'+esc(b.title||b.module_key)+'</strong><span>'+esc(b.module_key)+' · '+n+' question'+(n===1?'':'s')+(b.updated_at?' · edited '+esc(ago(b.updated_at)):'')+'</span>'+(n?' <span class="tag ok">Ready</span>':' <span class="tag warn">No questions yet</span>')+'</div>';
+        var a=el('div','acard-actions');
+        var ed=el('button','btn sm','✎ Edit questions');ed.addEventListener('click',function(){openTestModal(b);});
+        var op=el('a','btn ghost sm','Open ↗');op.href=bankLink(b.module_key);op.target='_blank';op.rel='noopener';
+        var cp=el('button','btn ghost sm','Copy student link');
+        cp.addEventListener('click',function(){var u=location.origin+bankLink(b.module_key);
+          try{navigator.clipboard.writeText(u);}catch(e){}cp.textContent='Copied ✓';setTimeout(function(){cp.textContent='Copy student link';},1500);});
+        var del=el('button','btn danger sm','Delete');
+        del.addEventListener('click',function(){
+          if(!confirm('Delete “'+(b.title||b.module_key)+'” and its '+n+' question'+(n===1?'':'s')+'?\n\nScores students already got are kept.'))return;
+          sb.from('question_banks').delete().eq('module_key',b.module_key).then(function(r){
+            if(r.error){toast(r.error.message,true);return;}toast('Deleted');renderManageTests();});
+        });
+        a.appendChild(ed);a.appendChild(op);a.appendChild(cp);a.appendChild(del);card.appendChild(a);list.appendChild(card);
+      });
+    }).catch(function(e){list.innerHTML='';list.appendChild(el('p','hint',esc(missingTableHint(e))));});
+  }
+  var QFORMAT='What is the powerhouse of the cell?\nA) Nucleus\nB) Mitochondrion *\nC) Ribosome\nExplanation: It makes the cell’s ATP.\n\nPlants make their own food.\nAnswer: True';
+  function openTestModal(bank){
+    var isEdit=!!bank,body=el('div');
+    body.appendChild(frow(
+      fld('Test title','title',bank&&bank.title,{ph:'e.g. Evolution — Practice Questions'}),
+      fld('Key — the ?t= in the student’s link','key',bank&&bank.module_key,{ph:'evolution-practice',ro:isEdit})));
+    var keyIn=body.querySelector('[data-k="key"]'),titleIn=body.querySelector('[data-k="title"]'),keyTouched=isEdit;
+    keyIn.addEventListener('input',function(){keyTouched=true;});
+    titleIn.addEventListener('input',function(){if(!keyTouched)keyIn.value=GCQuestions.slug(titleIn.value);});
+
+    var ta=el('textarea','inp');ta.rows=16;ta.style.fontFamily='ui-monospace,SFMono-Regular,Menlo,monospace';
+    ta.style.fontSize='.82rem';ta.style.lineHeight='1.55';ta.style.minHeight='300px';
+    ta.value=isEdit?GCQuestions.toText(bank.questions||[]):'';
+    ta.placeholder=QFORMAT;
+    var qw=el('div');qw.innerHTML='<label class="lbl">Questions</label>';qw.appendChild(ta);body.appendChild(qw);
+    var stat=el('p','hint');stat.style.marginTop='.4rem';body.appendChild(stat);
+    var fmt=el('details');fmt.style.marginTop='.5rem';
+    fmt.innerHTML='<summary class="hint" style="cursor:pointer">How to write them</summary>'+
+      '<p class="hint" style="margin-top:.4rem">Blank line between questions. Mark the right option with <b>*</b>, or add a line <b>Answer: B</b>. Options can be <b>A)</b> … or <b>-</b> …. A statement with just <b>Answer: True</b> becomes a True/False question. <b>Explanation:</b> is optional and shown after marking.</p>'+
+      '<pre class="hint" style="white-space:pre-wrap;margin-top:.4rem;font-family:ui-monospace,monospace">'+esc(QFORMAT)+'</pre>';
+    body.appendChild(fmt);
+
+    var parsed=[],problems=[],t=0;
+    function review(){
+      var r=GCQuestions.parse(ta.value);parsed=r.questions;problems=r.problems;
+      if(!ta.value.trim()){stat.style.color='';stat.textContent='Paste the paper above — one question per block.';return;}
+      if(problems.length){
+        stat.style.color='var(--err)';
+        stat.innerHTML=problems.length+' block'+(problems.length===1?'':'s')+' could not be read ('+parsed.length+' fine so far):<br>'+
+          problems.slice(0,4).map(function(p){return '• “'+esc(p.block.split('\n')[0].slice(0,60))+'” — '+esc(p.why);}).join('<br>')+
+          (problems.length>4?'<br>…and '+(problems.length-4)+' more':'');
+        return;
+      }
+      stat.style.color='var(--ok)';
+      stat.textContent='✓ '+parsed.length+' question'+(parsed.length===1?'':'s')+' ready.';
+    }
+    ta.addEventListener('input',function(){clearTimeout(t);t=setTimeout(review,300);});
+    review();
+
+    var msg=el('span','hint');msg.style.marginRight='auto';
+    var cancel=el('button','btn ghost','Cancel'),save=el('button','btn',isEdit?'Save questions':'Create test');
+    var md=modal(isEdit?'Edit practice test':'New practice test',body,[msg,cancel,save]);
+    cancel.addEventListener('click',md.close);
+    save.addEventListener('click',function(){
+      clearTimeout(t);review();
+      var title=titleIn.value.trim(),key=GCQuestions.slug(keyIn.value)||GCQuestions.slug(title);
+      if(!title){msg.textContent='Give it a title.';return;}
+      if(!key){msg.textContent='Give it a key — letters, numbers and dashes.';return;}
+      if(!isEdit&&bankByKey(key)){msg.textContent='“'+key+'” is already used by another test — pick a different key.';return;}
+      if(problems.length){msg.textContent='Fix the blocks listed above first.';return;}
+      if(!parsed.length){msg.textContent='No questions could be read from the text.';return;}
+      /* Ids follow the question text, so teacher annotations stay on the
+         question they were drawn for even when the paper is reordered. */
+      var qs=GCQuestions.withIds(parsed,(bank&&bank.questions)||[],key);
+      save.disabled=true;msg.textContent='Saving…';
+      sb.from('question_banks').upsert({module_key:key,title:title,questions:qs,updated_at:new Date().toISOString()},{onConflict:'module_key'})
+        .then(function(r){
+          if(r.error)throw r.error;
+          md.close();toast(qs.length+' question'+(qs.length===1?'':'s')+' saved ✓');renderManageTests();
+        })
+        .catch(function(e){save.disabled=false;msg.textContent=missingTableHint(e);});
+    });
   }
   function renderManageCourses(){
     var w=$('#tab-courses');w.innerHTML='';
