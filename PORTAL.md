@@ -106,13 +106,19 @@ it is run, tests still save but stay practice/untimed and the screen says so):
 | Setting | Effect for the student |
 |---------|------------------------|
 | **Practice** | Every question on one page, answered in any order. |
-| **Mock exam** | One question at a time — Back / Next, plus a numbered grid to jump around, with answered questions marked. |
+| **Mock exam** | One question at a time, laid out like the public `mock-test.html`: progress bar, **⚑ Flag** to come back to a question, **⊞ All questions** to jump (answered / unanswered / current / flagged), Back, and Next that reads *Skip* when nothing is chosen and *See results* on the last one. The scratch layer does **not** open with the paper — it is offered as **✎ Scratch pad** and mounts only if the student asks. |
 | **Time limit** | The clock counts **down**, goes red for the last minute, and **hands the test in by itself at zero**. |
 | *(no limit)* | The clock counts up, as it always did. |
 
 Submitting (or running out of time) shows the whole paper with the right answers,
 explanations and the score, whichever mode it was sat in. Explain mode
 (`?explain=1`, admin) is never paged and never on the clock.
+
+**Every sitting is recorded** in `test_results` — the student's own history and
+the only thing Manage → Student progress reads. The result card says whether it
+saved: *Saved to your progress ✓*, or the reason it did not, with a **Try again**
+button. Someone who opens a test without being signed in is told their score is
+not being recorded rather than being left to assume it was.
 
 The conversion both ways lives in **`gc-questions.js`** (dependency-free,
 browser + Node). Its tests: `node --test "tests/*.test.mjs"`.

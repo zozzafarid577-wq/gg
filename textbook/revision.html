@@ -59,14 +59,40 @@
   .banner a{color:var(--purple);font-weight:700}
   /* a timed test: the clock counts down, and goes red for the last minute */
   .timer.low{color:var(--bad)}
-  /* mock exam: one question at a time */
+  /* mock exam: one question at a time, laid out like the public mock test */
   .pager{display:none;align-items:center;justify-content:space-between;gap:.7rem;margin-top:1rem}
   .pager.show{display:flex}
   .pager .of{font-size:.82rem;color:var(--muted);font-weight:600}
-  .dots{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.8rem}
-  .dots button{width:26px;height:26px;padding:0;border-radius:8px;border:1.5px solid var(--line);background:var(--white);color:var(--muted);font:inherit;font-size:.7rem;font-weight:700;cursor:pointer}
-  .dots button.done{border-color:var(--purple);color:var(--purple);background:var(--blush)}
-  .dots button.at{background:var(--purple);border-color:var(--purple);color:#fff}
+  .btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+  .mockbar{display:none;align-items:center;justify-content:space-between;gap:.8rem;margin:.2rem 0 .6rem}
+  .mockbar.show{display:flex}
+  .mockbar button{font:inherit;font-size:.78rem;font-weight:600;border:1.5px solid var(--lavender);background:var(--white);color:var(--purple);border-radius:100px;padding:.35rem .8rem;cursor:pointer}
+  .flag-btn.on{background:#e79a2b;border-color:#e79a2b;color:#fff}
+  .progress-track{height:6px;border-radius:100px;background:var(--blush);overflow:hidden;margin-bottom:.35rem}
+  .progress-fill{height:100%;background:var(--purple);width:0;transition:width .2s}
+  /* jump-to-question sheet */
+  .nav-overlay{position:fixed;inset:0;background:rgba(59,26,58,.45);z-index:60;display:none;align-items:center;justify-content:center;padding:1rem}
+  .nav-overlay.open{display:flex}
+  .nav-sheet{background:var(--white);border-radius:16px;padding:1.1rem 1.2rem;max-width:460px;width:100%;max-height:82vh;overflow:auto;box-shadow:0 20px 60px rgba(59,26,58,.3)}
+  .nav-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.6rem}
+  .nav-sheet-head h3{font-size:1rem;margin:0}
+  .nav-close{font:inherit;border:none;background:none;font-size:1.1rem;cursor:pointer;color:var(--muted)}
+  .nav-legend{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.74rem;color:var(--muted);margin-bottom:.7rem}
+  .nav-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;border:1.5px solid var(--line);margin-right:.25rem;vertical-align:-1px}
+  .nav-legend i.done{background:var(--blush);border-color:var(--purple)}
+  .nav-legend i.cur{background:var(--purple);border-color:var(--purple)}
+  .nav-legend i.flag{background:#e79a2b;border-color:#e79a2b}
+  .nav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:.4rem}
+  .nav-cell{font:inherit;font-size:.78rem;font-weight:700;height:38px;border-radius:9px;border:1.5px solid var(--line);background:var(--white);color:var(--muted);cursor:pointer}
+  .nav-cell.done{border-color:var(--purple);color:var(--purple);background:var(--blush)}
+  .nav-cell.cur{background:var(--purple);border-color:var(--purple);color:#fff}
+  .nav-cell.flag{border-color:#e79a2b;color:#a8641a}
+  .nav-cell.cur.flag{background:#e79a2b;border-color:#e79a2b;color:#fff}
+  .nav-count{font-size:.78rem;color:var(--muted);margin-top:.7rem;text-align:center}
+  /* was the score recorded? */
+  .saved{font-size:.82rem;margin-top:.6rem}
+  .saved.ok{color:var(--ok)} .saved.bad{color:var(--bad)}
+  .saved button{font:inherit;font-size:.78rem;font-weight:600;border:1.5px solid var(--lavender);background:var(--white);color:var(--purple);border-radius:100px;padding:.25rem .7rem;margin-left:.4rem;cursor:pointer}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/gc-questions.js"></script>
@@ -84,17 +110,40 @@
   <h1 id="title">Test</h1>
   <p class="sub" id="sub">Answer every question, then submit to see your score, the correct answers, and explanations. Timed — work at exam pace.</p>
   <div id="result"></div>
+  <div class="mockbar" id="mockbar">
+    <button id="nav-open" type="button">⊞ All questions</button>
+    <button class="flag-btn" id="flag-btn" type="button">⚑ Flag</button>
+  </div>
+  <div id="mockprog" style="display:none">
+    <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+  </div>
   <form id="quiz"></form>
   <div class="pager" id="pager">
     <button class="btn ghost" id="prev-q" type="button">← Back</button>
     <span class="of" id="of"></span>
     <button class="btn" id="next-q" type="button">Next →</button>
   </div>
-  <div class="dots" id="dots"></div>
   <div class="actions">
     <button class="btn" id="submit" type="button">Submit test</button>
     <button class="btn ghost" id="review" type="button" style="display:none">See teacher explanations</button>
     <button class="btn ghost" id="retry" type="button" style="display:none">Retry</button>
+  </div>
+</div>
+
+<div class="nav-overlay" id="nav-overlay">
+  <div class="nav-sheet">
+    <div class="nav-sheet-head">
+      <h3>Jump to a question</h3>
+      <button class="nav-close" id="nav-close" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="nav-legend">
+      <span><i class="done"></i> Answered</span>
+      <span><i></i> Unanswered</span>
+      <span><i class="cur"></i> Current</span>
+      <span><i class="flag"></i> Flagged</span>
+    </div>
+    <div class="nav-grid" id="nav-grid"></div>
+    <p class="nav-count" id="nav-count"></p>
   </div>
 </div>
 
@@ -234,6 +283,7 @@
   var view=[];                 /* rendered questions [{id,q,o,a,ex}] with shuffled options */
   var graded=false,startTime=Date.now(),timer=null,canonical=false;
   var paged=false,at=0,limitSec=0;   /* mock exam: one question at a time, on the clock */
+  var flags={};                      /* question index -> flagged for a second look */
   var annot={},dirty={};       /* qid -> [{d,color,width}] ; qid -> true */
   var drawMode=false,penColor='#d9434e',penWidth=3,lastQid=null;
   var WIDTHS={Thin:2,Med:3,Thick:6},widthName='Med';
@@ -387,29 +437,56 @@
     window.scrollTo({top:0,behavior:'smooth'});
   }
   function syncPager(){
-    var pg=document.getElementById('pager'),dots=document.getElementById('dots');
-    if(!paged){pg.classList.remove('show');dots.innerHTML='';return;}
-    pg.classList.add('show');
+    var pg=document.getElementById('pager'),bar=document.getElementById('mockbar'),pr=document.getElementById('mockprog');
+    if(!paged){pg.classList.remove('show');bar.classList.remove('show');pr.style.display='none';closeNav();return;}
+    pg.classList.add('show');bar.classList.add('show');pr.style.display='';
     document.getElementById('prev-q').disabled=(at===0);
-    document.getElementById('prev-q').style.visibility=at===0?'hidden':'visible';
     var last=(at===view.length-1);
-    document.getElementById('next-q').style.visibility=last?'hidden':'visible';
-    document.getElementById('of').textContent=(at+1)+' / '+view.length+(last?' · last one':'');
-    /* Jump straight to any question — answered ones are marked, like the
-       real exam's question grid. */
-    dots.innerHTML='';
+    /* Same wording as the mock test on the site: a question can be skipped,
+       and the last one finishes the paper. */
+    document.getElementById('next-q').textContent=last?'See results →':(isAnswered(at)?'Next →':'Skip →');
+    document.getElementById('of').textContent=(at+1)+' / '+view.length;
+    document.getElementById('prog-fill').style.width=Math.round((at+1)/view.length*100)+'%';
+    var fb=document.getElementById('flag-btn');
+    fb.classList.toggle('on',!!flags[at]);
+    fb.textContent=flags[at]?'⚑ Flagged':'⚑ Flag';
+    if(document.getElementById('nav-overlay').classList.contains('open'))drawNav();
+  }
+  /* The jump-to grid, with the same four states as the public mock test. */
+  function drawNav(){
+    var g=document.getElementById('nav-grid');g.innerHTML='';
     view.forEach(function(_,qi){
       var b=document.createElement('button');b.type='button';b.textContent=qi+1;
-      b.className=(qi===at?'at':(isAnswered(qi)?'done':''));
-      b.addEventListener('click',function(){pageTo(qi);});
-      dots.appendChild(b);
+      b.className='nav-cell'+(qi===at?' cur':(isAnswered(qi)?' done':''))+(flags[qi]?' flag':'');
+      b.addEventListener('click',function(){closeNav();pageTo(qi);});
+      g.appendChild(b);
     });
+    var done=view.filter(function(_,qi){return isAnswered(qi);}).length;
+    var fl=view.filter(function(_,qi){return !!flags[qi];}).length;
+    document.getElementById('nav-count').textContent=done+' of '+view.length+' answered'+(fl?' · '+fl+' flagged':'');
   }
+  function openNav(){drawNav();document.getElementById('nav-overlay').classList.add('open');}
+  function closeNav(){document.getElementById('nav-overlay').classList.remove('open');}
   function unpage(){ /* after submitting, the whole paper is there to review */
     paged=false;
     var boxes=form.querySelectorAll('.q');
     for(var k=0;k<boxes.length;k++)boxes[k].style.display='';
     syncPager();
+  }
+
+  /* ---- scratch layer ----
+     GCAnnotate lets a student scribble anywhere while solving. In a practice
+     test it comes up with the page, as it always has. In a mock it does not:
+     the exam should open as the paper and nothing else, so it is offered as a
+     button and mounted only if the student asks for it. */
+  function mountScratch(){
+    try{ if(window.GCAnnotate)GCAnnotate.mount({surfaceId:'test:'+key}); }catch(e){}
+  }
+  function offerScratch(){
+    var b=document.createElement('button');
+    b.type='button';b.id='scratch-btn';b.textContent='✎ Scratch pad';
+    b.addEventListener('click',function(){b.remove();mountScratch();});
+    document.getElementById('mockbar').appendChild(b);
   }
 
   function clock(s){return ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+(s%60)).slice(-2);}
@@ -482,7 +559,34 @@
     document.getElementById('retry').style.display='inline-block';
     if(Object.keys(annot).length)document.getElementById('review').style.display='inline-block';
     resEl.scrollIntoView({behavior:'smooth'});
-    if(sb&&user)sb.from('test_results').insert({user_id:user.id,user_email:user.email,test_key:moduleKey,score:correct,total:view.length,percent:pct,answers:answers,duration_seconds:secs});
+    saveResult({user_id:user&&user.id,user_email:user&&user.email,test_key:moduleKey,score:correct,total:view.length,percent:pct,answers:answers,duration_seconds:secs});
+  }
+
+  /* Every sitting belongs in test_results: it is the student's record and the
+     only thing the teacher's Student progress screen reads. It used to be sent
+     and forgotten — a failed insert (an expired session, no signal) lost the
+     score without a word. Now it says so and offers to send it again. */
+  function saveResult(row){
+    var note=document.createElement('div');note.className='saved';
+    resEl.appendChild(note);
+    function attempt(){
+      if(!sb||!row.user_id){
+        note.className='saved bad';
+        note.textContent='You are not signed in, so this score was not saved to your progress. Sign in and take it again to record it.';
+        return;
+      }
+      note.className='saved';note.textContent='Saving your score…';
+      sb.from('test_results').insert(row).then(function(r){
+        if(r.error)throw r.error;
+        note.className='saved ok';note.textContent='Saved to your progress ✓';
+      }).catch(function(e){
+        note.className='saved bad';
+        note.textContent='Your score could not be saved ('+(e.message||e)+').';
+        var b=document.createElement('button');b.type='button';b.textContent='Try again';
+        b.addEventListener('click',attempt);note.appendChild(b);
+      });
+    }
+    attempt();
   }
 
   /* student review: re-render in canonical order so teacher annotations line up */
@@ -500,7 +604,15 @@
   document.getElementById('retry').addEventListener('click',function(){location.reload();});
   document.getElementById('review').addEventListener('click',showTeacherExplain);
   document.getElementById('prev-q').addEventListener('click',function(){pageTo(at-1);});
-  document.getElementById('next-q').addEventListener('click',function(){pageTo(at+1);});
+  /* Last question: Next finishes the paper, as "See results →" says it will. */
+  document.getElementById('next-q').addEventListener('click',function(){
+    if(at===view.length-1)gradeAndSave(false);else pageTo(at+1);});
+  document.getElementById('flag-btn').addEventListener('click',function(){
+    flags[at]=!flags[at];syncPager();});
+  document.getElementById('nav-open').addEventListener('click',openNav);
+  document.getElementById('nav-close').addEventListener('click',closeNav);
+  document.getElementById('nav-overlay').addEventListener('click',function(e){
+    if(e.target===this)closeNav();});
 
   /* ---- boot ---- */
   (sb?sb.auth.getSession().then(function(s){user=s&&s.data&&s.data.session?s.data.session.user:null;
@@ -516,7 +628,7 @@
     var mins=Math.round(limitSec/60);
     tagEl.textContent=(explainMode?'Explain mode':(mode==='mock'?'Mock exam':'Practice'))+' · '+bank.length+' questions'+(limitSec?' · '+mins+' min':'');
     subEl.textContent=explainMode?'Every question with its answer and explanation.'
-      :(mode==='mock'?'One question at a time, like the real exam. Move with Back and Next, or jump with the numbers.'
+      :(mode==='mock'?'One question at a time, like the real exam. Back and Next move you along, ⚑ Flag marks one to come back to, and ⊞ All questions jumps anywhere.'
                      :'Every question is on this page — answer them in any order, then submit.')
        +(limitSec?' You have '+mins+' minute'+(mins===1?'':'s')+'; it hands itself in when the time is up.'
                  :' Untimed — the clock just shows how long you have taken.');
@@ -527,7 +639,8 @@
       revealAnswers();setupBar();
       var b=document.createElement('div');b.className='banner';b.textContent='Explain mode — turn on Draw, mark up any question to explain the answer, then Save. Students see these when they review after submitting.';resEl.appendChild(b);
     }else{
-      if(mode==='mock'){paged=true;pageTo(0);}
+      if(mode==='mock'){paged=true;pageTo(0);offerScratch();}
+      else mountScratch();
       startTimer();
       if(isAdmin){var b=document.createElement('div');b.className='banner';b.innerHTML='Admin · <a href="?t='+encodeURIComponent(key)+'&explain=1">Open Explain mode</a> to annotate these questions for students.';resEl.appendChild(b);}
     }
@@ -536,6 +649,9 @@
 </script>
   <script defer src="/gc-theme.js"></script>
   <script defer src="/gc-annotate.js"></script>
-  <script>document.addEventListener("DOMContentLoaded",function(){try{var q=new URLSearchParams(location.search);if(!q.get("explain")&&window.GCAnnotate)GCAnnotate.mount({surfaceId:"test:"+(q.get("t")||"revision")});}catch(e){}});</script>
+  <!-- The scratch layer is mounted from the boot sequence instead of on load:
+       until the bank has been read we do not know whether this is a mock, and a
+       mock should not open a drawing toolbar over the paper the moment it
+       starts. See mountScratch() / offerScratch() above. -->
 </body>
 </html>
