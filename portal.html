@@ -2180,6 +2180,10 @@
     var list=el('div');list.innerHTML='<p class="hint">Loading practice tests…</p>';w.appendChild(list);
     loadBanks().then(function(banks){
       list.innerHTML='';
+      /* Without the v4 columns every test is practice and untimed however it
+         was set, which looks exactly like nothing happening. Say so here, in
+         front of the tests, not only inside the dialog. */
+      if(!banksV4)list.appendChild(v4Banner());
       if(!banks.length){list.appendChild(el('p','hint','No practice tests yet — click “+ New practice test” and paste your questions.'));return;}
       banks.forEach(function(b){
         var n=bankCount(b),card=el('div','acard');
@@ -2199,6 +2203,19 @@
         a.appendChild(ed);a.appendChild(op);a.appendChild(cp);a.appendChild(del);card.appendChild(a);list.appendChild(card);
       });
     }).catch(function(e){list.innerHTML='';list.appendChild(el('p','hint',esc(missingTableHint(e))));});
+  }
+  var V4SQL='alter table public.question_banks add column if not exists test_mode text not null default \'practice\';\nalter table public.question_banks add column if not exists time_limit_min int;';
+  /* The whole of supabase-practice-tests-v4.sql that matters, ready to paste. */
+  function v4Banner(){
+    var b=el('div','acard');
+    b.style.cssText='display:block;border-color:#e79a2b;background:rgba(231,154,43,.07)';
+    b.innerHTML='<strong>Mock mode and time limits are switched off</strong>'+
+      '<p class="hint" style="margin:.35rem 0 .6rem">Your database does not have the two columns they live in yet, so every test opens as a practice test with no clock, however it is set here. Run <b>supabase-practice-tests-v4.sql</b> in Supabase → SQL Editor (or paste the two lines below), then reload this page.</p>'+
+      '<pre class="hint" style="white-space:pre-wrap;font-family:ui-monospace,monospace;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:.6rem .7rem">'+esc(V4SQL)+'</pre>';
+    var cp=el('button','btn sm','Copy the SQL');cp.style.marginTop='.5rem';
+    cp.addEventListener('click',function(){try{navigator.clipboard.writeText(V4SQL);}catch(e){}cp.textContent='Copied ✓';setTimeout(function(){cp.textContent='Copy the SQL';},1600);});
+    b.appendChild(cp);
+    return b;
   }
   var QFORMAT='What is the powerhouse of the cell?\nA) Nucleus\nB) Mitochondrion *\nC) Ribosome\nExplanation: It makes the cell’s ATP.\n\nPlants make their own food.\nAnswer: True\n\nThe movement of water across a membrane is called ___.\nAnswer: Osmosis';
   var QFORMAT_MATCH='Match each statement to the correct process\nTerms: Osmosis, Diffusion, Mitosis\n1. Water moves across a membrane = A\n2. Cell division = C';

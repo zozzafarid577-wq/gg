@@ -89,6 +89,12 @@
   .nav-cell.flag{border-color:#e79a2b;color:#a8641a}
   .nav-cell.cur.flag{background:#e79a2b;border-color:#e79a2b;color:#fff}
   .nav-count{font-size:.78rem;color:var(--muted);margin-top:.7rem;text-align:center}
+  /* the "start mock" card */
+  .startcard{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:1.4rem 1.4rem 1.5rem;margin:1rem 0;box-shadow:0 12px 40px rgba(59,26,58,.08)}
+  .startcard h2{font-size:1.25rem;margin:0 0 .3rem}
+  .startcard p{color:var(--muted);font-size:.9rem;margin:0 0 .9rem}
+  .startcard ul{margin:0 0 1.1rem 1.1rem;padding:0;color:var(--muted);font-size:.87rem}
+  .startcard li{margin:.25rem 0}
   /* was the score recorded? */
   .saved{font-size:.82rem;margin-top:.6rem}
   .saved.ok{color:var(--ok)} .saved.bad{color:var(--bad)}
@@ -110,6 +116,14 @@
   <h1 id="title">Test</h1>
   <p class="sub" id="sub">Answer every question, then submit to see your score, the correct answers, and explanations. Timed — work at exam pace.</p>
   <div id="result"></div>
+  <!-- A mock waits to be started, like the mock test on the site: the clock
+       does not run while the student is still reading the page. -->
+  <div class="startcard" id="startcard" style="display:none">
+    <h2 id="start-title">Mock exam</h2>
+    <p id="start-meta"></p>
+    <ul id="start-points"></ul>
+    <button class="btn" id="start-mock" type="button">Start mock →</button>
+  </div>
   <div class="mockbar" id="mockbar">
     <button id="nav-open" type="button">⊞ All questions</button>
     <button class="flag-btn" id="flag-btn" type="button">⚑ Flag</button>
@@ -489,6 +503,34 @@
     document.getElementById('mockbar').appendChild(b);
   }
 
+  /* ---- starting a mock ----
+     The paper and the clock wait behind a Start button, so nothing is running
+     while the student is still reading what they are about to sit. */
+  function showStartCard(){
+    var mins=Math.round(limitSec/60),card=document.getElementById('startcard');
+    document.getElementById('start-title').textContent=titleEl.textContent||'Mock exam';
+    document.getElementById('start-meta').textContent=
+      view.length+' question'+(view.length===1?'':'s')+(limitSec?' · '+mins+' minute'+(mins===1?'':'s'):' · untimed');
+    var pts=['One question at a time — Back and Next move you along.',
+             '⚑ Flag marks a question to come back to, ⊞ All questions jumps anywhere.',
+             limitSec?'The clock starts when you press Start, and the paper hands itself in when it runs out.'
+                     :'There is no time limit — the clock only shows how long you take.',
+             'Your score is saved to your progress when you submit.'];
+    var ul=document.getElementById('start-points');ul.innerHTML='';
+    pts.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li);});
+    card.style.display='';
+    form.style.display='none';
+    document.querySelector('.actions').style.display='none';
+    document.getElementById('timer').textContent=limitSec?clock(limitSec)+' left':'00:00';
+    document.getElementById('prog').textContent=view.length+' questions';
+  }
+  function startMock(){
+    document.getElementById('startcard').style.display='none';
+    form.style.display='';
+    document.querySelector('.actions').style.display='';
+    paged=true;pageTo(0);offerScratch();startTimer();
+  }
+
   function clock(s){return ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+(s%60)).slice(-2);}
   /* Untimed tests count up, as they always have. A test with a limit counts
      down and hands itself in at zero — the point of sitting one on the clock. */
@@ -609,6 +651,7 @@
     if(at===view.length-1)gradeAndSave(false);else pageTo(at+1);});
   document.getElementById('flag-btn').addEventListener('click',function(){
     flags[at]=!flags[at];syncPager();});
+  document.getElementById('start-mock').addEventListener('click',startMock);
   document.getElementById('nav-open').addEventListener('click',openNav);
   document.getElementById('nav-close').addEventListener('click',closeNav);
   document.getElementById('nav-overlay').addEventListener('click',function(e){
@@ -639,9 +682,8 @@
       revealAnswers();setupBar();
       var b=document.createElement('div');b.className='banner';b.textContent='Explain mode — turn on Draw, mark up any question to explain the answer, then Save. Students see these when they review after submitting.';resEl.appendChild(b);
     }else{
-      if(mode==='mock'){paged=true;pageTo(0);offerScratch();}
-      else mountScratch();
-      startTimer();
+      if(mode==='mock'){showStartCard();}
+      else {mountScratch();startTimer();}
       if(isAdmin){var b=document.createElement('div');b.className='banner';b.innerHTML='Admin · <a href="?t='+encodeURIComponent(key)+'&explain=1">Open Explain mode</a> to annotate these questions for students.';resEl.appendChild(b);}
     }
   });

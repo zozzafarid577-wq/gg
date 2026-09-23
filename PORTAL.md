@@ -106,7 +106,7 @@ it is run, tests still save but stay practice/untimed and the screen says so):
 | Setting | Effect for the student |
 |---------|------------------------|
 | **Practice** | Every question on one page, answered in any order. |
-| **Mock exam** | One question at a time, laid out like the public `mock-test.html`: progress bar, **⚑ Flag** to come back to a question, **⊞ All questions** to jump (answered / unanswered / current / flagged), Back, and Next that reads *Skip* when nothing is chosen and *See results* on the last one. The scratch layer does **not** open with the paper — it is offered as **✎ Scratch pad** and mounts only if the student asks. |
+| **Mock exam** | Opens on a **Start mock** card — title, how many questions, how long, what to expect — and nothing runs until it is pressed. Then one question at a time, laid out like the public `mock-test.html`: progress bar, **⚑ Flag** to come back to a question, **⊞ All questions** to jump (answered / unanswered / current / flagged), Back, and Next that reads *Skip* when nothing is chosen and *See results* on the last one. The scratch layer does **not** open with the paper — it is offered as **✎ Scratch pad** and mounts only if the student asks. |
 | **Time limit** | The clock counts **down**, goes red for the last minute, and **hands the test in by itself at zero**. |
 | *(no limit)* | The clock counts up, as it always did. |
 
