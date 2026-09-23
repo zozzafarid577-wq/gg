@@ -292,7 +292,7 @@
   var form=document.getElementById('quiz');
   var titleEl=document.getElementById('title'), tagEl=document.getElementById('tag'), resEl=document.getElementById('result'), subEl=document.getElementById('sub');
   var mode='practice';          /* 'practice' = all on one page · 'mock' = one at a time */
-  var user=null,isAdmin=false;
+  var user=null,isAdmin=false,fullName='';
   var bank=[];                 /* canonical questions [{id,q,opts,a,ex}] */
   var view=[];                 /* rendered questions [{id,q,o,a,ex}] with shuffled options */
   var graded=false,startTime=Date.now(),timer=null,canonical=false;
@@ -602,6 +602,42 @@
     if(Object.keys(annot).length)document.getElementById('review').style.display='inline-block';
     resEl.scrollIntoView({behavior:'smooth'});
     saveResult({user_id:user&&user.id,user_email:user&&user.email,test_key:moduleKey,score:correct,total:view.length,percent:pct,answers:answers,duration_seconds:secs});
+    /* A mock is the one students sit like the real thing, so it is the one
+       that comes with a report in their inbox (the teacher is bcc'd by the
+       endpoint). Practice tests stay quiet. */
+    if(mode==='mock')emailReport(correct,pct,missedTexts());
+  }
+
+  /* The questions they got wrong, for the "go back over" list in the email. */
+  function missedTexts(){
+    var out=[];
+    view.forEach(function(item,qi){
+      var box=document.getElementById('q'+qi);
+      if(box&&box.querySelector('.flag.c'))return;
+      out.push(item.q);
+    });
+    return out.slice(0,8);
+  }
+
+  function emailReport(correct,pct,missed){
+    if(!user||!user.email)return;   /* saveResult already says they are signed out */
+    var note=document.createElement('div');note.className='saved';
+    note.textContent='Emailing your results…';resEl.appendChild(note);
+    fetch('/api/send-report',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        /* "Hi Salma" beats "Hi salma@gmail.com" when the profile has no name. */
+        name:fullName||String(user.email).split('@')[0],email:user.email,
+        overall:pct,correct:correct,total:view.length,
+        missed:missed,title:titleEl.textContent||'Mock exam',retakeUrl:location.href
+      })
+    }).then(function(r){return r.json().catch(function(){return {};}).then(function(d){
+      if(r.ok&&d.success!==false){note.className='saved ok';note.textContent='Your results were emailed to '+user.email+' ✓';return;}
+      throw new Error(d.error||('the mail server said '+r.status));
+    });}).catch(function(e){
+      note.className='saved bad';
+      note.textContent='The results email did not go out ('+String(e.message||e).slice(0,120)+').';
+    });
   }
 
   /* Every sitting belongs in test_results: it is the student's record and the
@@ -659,7 +695,7 @@
 
   /* ---- boot ---- */
   (sb?sb.auth.getSession().then(function(s){user=s&&s.data&&s.data.session?s.data.session.user:null;
-      if(!user)return;return sb.from('profiles').select('is_admin').eq('id',user.id).maybeSingle().then(function(p){isAdmin=!!(p.data&&p.data.is_admin);});
+      if(!user)return;return sb.from('profiles').select('is_admin,full_name').eq('id',user.id).maybeSingle().then(function(p){isAdmin=!!(p.data&&p.data.is_admin);fullName=(p.data&&p.data.full_name)||'';});
     }):Promise.resolve())
   .then(loadQuestions)
   .then(function(res){titleEl.textContent=res.title;bank=res.qs;mode=res.mode;limitSec=res.limit*60;return loadAnnotations();})

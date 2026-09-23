@@ -114,6 +114,13 @@ Submitting (or running out of time) shows the whole paper with the right answers
 explanations and the score, whichever mode it was sat in. Explain mode
 (`?explain=1`, admin) is never paged and never on the clock.
 
+**Submitting a mock emails the student their report** — score, how many right,
+and the questions to go back over — through `/api/send-report` (Brevo), which
+also bcc's `OWNER_EMAIL`, so the teacher gets a copy. It needs `BREVO_API_KEY`
+and a verified `SENDER_EMAIL` in Vercel; without them the result card says the
+email did not go out and why, and the score is still saved. Practice tests do
+not send anything.
+
 **Every sitting is recorded** in `test_results` — the student's own history and
 the only thing Manage → Student progress reads. The result card says whether it
 saved: *Saved to your progress ✓*, or the reason it did not, with a **Try again**
