@@ -160,7 +160,7 @@
   /* RESPONSIVE */
 
 
-  .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 78vh; max-width: 1400px; margin: 0 auto; padding: 2rem 2.5rem; gap: 2rem; position: relative; overflow: hidden; }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); max-width: 1400px; margin: 0 auto; padding: 2rem 2.5rem; gap: 2rem; position: relative; overflow: hidden; }
   .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 55% 65% at 72% 40%, rgba(218,181,213,0.3) 0%, transparent 65%); pointer-events: none; }
   .hero-eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(160,80,159,0.08); border: 1px solid rgba(160,80,159,0.18); border-radius: 100px; padding: 0.3rem 1rem; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--purple); margin-bottom: 1.4rem; }
   .hero-eyebrow::before { content: '✦'; font-size: 0.55rem; }
@@ -292,7 +292,7 @@
     nav { padding: 0.8rem 1.5rem; }
     .section-wrap { padding: 3rem 1.2rem; }
     footer { flex-direction: column; gap: 1rem; text-align: center; }
-    .hero { grid-template-columns: 1fr; padding: 2rem 1.2rem; min-height: unset; gap: 1.5rem; }
+    .hero { grid-template-columns: 1fr; padding: 2rem 1.2rem; min-height: calc(100svh - 64px); gap: 1.5rem; }
     .hero-visual { display: flex !important; width: 100%; max-width: 100%; overflow: hidden; }
     .hero-visual > div { max-width: 100% !important; width: 100% !important; }
     .hero-card-inner { padding: 1.3rem !important; overflow: hidden; }
@@ -407,7 +407,7 @@
   <div class="hero-visual fade-up-2" style="justify-content:center;">
     <div style="position:relative;max-width:660px; width:100%;">
       <div class="hero-card-inner" style="background:radial-gradient(130% 120% at 0% 0%,var(--white) 0%,var(--white) 52%,var(--blush) 100%);border-radius:22px;padding:2.4rem 2.6rem 2.1rem 2.6rem;box-shadow:0 8px 44px rgba(160,80,159,0.18);border:1px solid rgba(218,181,213,0.45);position:relative;overflow:hidden;">
-        <style id="hj-css">.hj{--c:#a0509f;--l:#dab5d5;position:relative;}.hj-tag{display:inline-block;font-size:0.66rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--purple);font-weight:700;margin-bottom:1.1rem;}.hj-rail{position:relative;display:flex;justify-content:space-between;align-items:center;margin:0 2px 1.5rem;}.hj-rail-line{position:absolute;left:15px;right:15px;top:50%;height:3px;background:rgba(160,80,159,0.16);border-radius:3px;transform:translateY(-50%);overflow:hidden;}.hj-rail-line span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--l));border-radius:3px;transition:width .55s cubic-bezier(.65,0,.35,1);}.hj-dot{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;border:2px solid var(--l);background:var(--white);color:var(--c);font-size:.72rem;font-weight:700;font-family:'Montserrat',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.3s;flex:0 0 auto;padding:0;}.hj-dot.is-done{background:var(--c);border-color:var(--c);color:#fff;}.hj-dot.is-active{transform:scale(1.3);background:var(--white);border-color:var(--c);color:var(--c);box-shadow:0 0 0 5px rgba(160,80,159,0.15),0 6px 16px rgba(160,80,159,0.34);}.hj-stage{position:relative;min-height:122px;}.hj-stage-kicker{font-size:0.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--purple);font-weight:700;margin-bottom:.4rem;}.hj-stage-title{font-family:'Lato',sans-serif;font-size:1.85rem;font-weight:700;line-height:1.12;color:var(--deep);margin:0 0 .85rem;}.hj-chips{display:flex;flex-wrap:wrap;gap:.45rem;}.hj-chips span{font-size:.74rem;font-weight:500;background:rgba(160,80,159,0.08);color:var(--mid);border:1px solid rgba(160,80,159,0.22);border-radius:100px;padding:.32rem .8rem;}.hj-stage.swap .hj-stage-kicker,.hj-stage.swap .hj-stage-title,.hj-stage.swap .hj-chips{animation:hj-in .5s ease both;}.hj-stage.swap .hj-stage-title{animation-delay:.04s;}.hj-stage.swap .hj-chips{animation-delay:.08s;}@keyframes hj-in{from{opacity:0;transform:translateY(9px);}to{opacity:1;transform:none;}}.hj-foot{display:flex;align-items:center;gap:1rem;margin-top:1.5rem;}.hj-bar{flex:1;height:6px;background:rgba(160,80,159,0.1);border-radius:100px;overflow:hidden;}.hj-bar span{display:block;height:100%;width:12%;background:linear-gradient(90deg,var(--c),var(--l));border-radius:100px;transition:width .55s ease;}.hj-cta{font-size:.78rem;font-weight:600;color:var(--purple);text-decoration:none;white-space:nowrap;}.hj-cta:hover{text-decoration:underline;}@media(max-width:560px){.hj-dot{width:25px;height:25px;font-size:.62rem;}.hj-stage-title{font-size:1.45rem;}}</style><div class="hj" id="hj"><span class="hj-tag"> The Curriculum Journey</span><div class="hj-rail" id="hj-rail"><div class="hj-rail-line"><span id="hj-rail-fill"></span></div><button class="hj-dot" data-i="0" aria-label="Chapter 1">1</button><button class="hj-dot" data-i="1" aria-label="Chapter 2">2</button><button class="hj-dot" data-i="2" aria-label="Chapter 3">3</button><button class="hj-dot" data-i="3" aria-label="Chapter 4">4</button><button class="hj-dot" data-i="4" aria-label="Chapter 5">5</button><button class="hj-dot" data-i="5" aria-label="Chapter 6">6</button><button class="hj-dot" data-i="6" aria-label="Chapter 7">7</button><button class="hj-dot" data-i="7" aria-label="Chapter 8">8</button></div><div class="hj-stage" id="hj-stage"><div class="hj-stage-kicker">Chapter <span id="hj-num">01</span> &middot; of 8</div><h3 class="hj-stage-title" id="hj-name">Evolution &amp; Adaptation</h3><div class="hj-chips" id="hj-chips"></div></div><div class="hj-foot"><div class="hj-bar"><span id="hj-fill"></span></div><a class="hj-cta" href="curriculum.html">Full curriculum &rarr;</a></div></div>
+        <style id="hj-css">.hj{position:relative;overflow:hidden;touch-action:pan-y;}.hj-track{display:flex;transition:transform .7s cubic-bezier(.65,0,.35,1);will-change:transform;}.hj-slide{flex:0 0 100%;min-width:0;padding:.2rem .1rem;}.hj-kicker{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--purple);font-weight:700;margin-bottom:.5rem;}.hj-title{font-family:'Lato',sans-serif;font-size:2rem;font-weight:700;line-height:1.12;color:var(--deep);margin:0 0 1rem;}.hj-chips{display:flex;flex-wrap:wrap;gap:.45rem;}.hj-chips span{font-size:.76rem;font-weight:500;background:rgba(160,80,159,0.08);color:var(--mid);border:1px solid rgba(160,80,159,0.22);border-radius:100px;padding:.34rem .85rem;}.hj-dots{display:flex;gap:.4rem;margin-top:1.6rem;}.hj-dots button{width:7px;height:7px;border-radius:100px;border:none;padding:0;background:rgba(160,80,159,0.22);cursor:pointer;transition:width .35s,background .35s;}.hj-dots button.on{width:22px;background:var(--purple);}@media(max-width:560px){.hj-title{font-size:1.5rem;}}@media(prefers-reduced-motion:reduce){.hj-track{transition:none;}}</style><div class="hj" id="hj" aria-roledescription="carousel" aria-label="ACT Biology chapters"><div class="hj-track" id="hj-track"></div><div class="hj-dots" id="hj-dots"></div></div>
       </div>
     </div>
   </div>
@@ -599,31 +599,27 @@
     {n:'07',t:'Classification & Taxonomy',m:['Taxonomy & Classification Systems','Kingdoms & Domains']},
     {n:'08',t:'Mastery & Full Review',m:['Full Course Review','Targeted ACT & EST Practice','Mock Exam Walkthrough']}
   ];
-  var rail=document.getElementById('hj-rail'); if(!rail) return;
-  var hj=document.getElementById('hj');
-  var dots=[].slice.call(rail.querySelectorAll('.hj-dot'));
-  var fill=document.getElementById('hj-rail-fill');
-  var bar=document.getElementById('hj-fill');
-  var stage=document.getElementById('hj-stage');
-  var elNum=document.getElementById('hj-num'), elName=document.getElementById('hj-name'), elChips=document.getElementById('hj-chips');
-  var i=0, timer=null, paused=false;
-  var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hj=document.getElementById('hj'), track=document.getElementById('hj-track'), dotsEl=document.getElementById('hj-dots');
+  if(!hj||!track) return;
   function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
-  function render(idx){
+  track.innerHTML=data.map(function(d){
+    return '<div class="hj-slide" role="group" aria-label="Chapter '+(+d.n)+' of '+data.length+'"><div class="hj-kicker">Chapter '+d.n+'</div><h3 class="hj-title">'+esc(d.t)+'</h3><div class="hj-chips">'+d.m.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div></div>';
+  }).join('');
+  dotsEl.innerHTML=data.map(function(d,j){return '<button type="button" aria-label="Chapter '+(j+1)+'"></button>';}).join('');
+  var dots=[].slice.call(dotsEl.children), i=0, timer=null, paused=false;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(idx){
     i=((idx%data.length)+data.length)%data.length;
-    var d=data[i];
-    elNum.textContent=d.n; elName.innerHTML=esc(d.t);
-    elChips.innerHTML=d.m.map(function(x){return '<span>'+esc(x)+'</span>';}).join('');
-    dots.forEach(function(dot,j){ dot.classList.toggle('is-active',j===i); dot.classList.toggle('is-done',j<i); });
-    var pct=data.length>1 ? (i/(data.length-1))*100 : 0;
-    if(fill) fill.style.width=pct+'%';
-    if(bar) bar.style.width=Math.round(((i+1)/data.length)*100)+'%';
-    if(!reduce && stage){ stage.classList.remove('swap'); void stage.offsetWidth; stage.classList.add('swap'); }
+    track.style.transform='translateX('+(-100*i)+'%)';
+    dots.forEach(function(d,j){d.classList.toggle('on',j===i);});
   }
-  function restart(){ if(timer) clearInterval(timer); if(!reduce) timer=setInterval(function(){ if(!paused) render(i+1); },2800); }
-  dots.forEach(function(dot,j){ dot.addEventListener('click',function(){ render(j); restart(); }); });
-  if(hj){ hj.addEventListener('mouseenter',function(){paused=true;}); hj.addEventListener('mouseleave',function(){paused=false;}); }
-  render(0); restart();
+  function restart(){ if(timer) clearInterval(timer); if(!reduce) timer=setInterval(function(){ if(!paused&&!document.hidden) go(i+1); },3200); }
+  dots.forEach(function(d,j){ d.addEventListener('click',function(){ go(j); restart(); }); });
+  hj.addEventListener('mouseenter',function(){paused=true;}); hj.addEventListener('mouseleave',function(){paused=false;});
+  var x0=null;
+  hj.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  hj.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40){ go(i+(dx<0?1:-1)); restart(); } x0=null; });
+  go(0); restart();
 })();
 </script>
 <script id="gc-nav-auth">
